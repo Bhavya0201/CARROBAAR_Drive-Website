@@ -214,4 +214,39 @@
         <priority>0.8</priority>
     </url>
 
+    <url>
+        <loc>https://www.carrobaardrive.com/blog/check-car-vin-number-under-30-secs</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+
+    <url>
+        <loc>https://www.carrobaardrive.com/blog/mahindra-tata-vin-decoder-quick-guide</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+
+    <url>
+        <loc>https://www.carrobaardrive.com/blog/maruti-hyundai-kia-vin-quick-lookup</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+
+    <url>
+        <loc>https://www.carrobaardrive.com/blog/when-should-you-reject-brand-new-car-stockyard-trap</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+
+    <url>
+        <loc>https://www.carrobaardrive.com/blog/dealer-vin-4-step-verification-checklist</loc>
+        <lastmod>2026-12-06</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.85</priority>
+    </url>
+
 </urlset>

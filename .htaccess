@@ -30,7 +30,7 @@ RewriteRule ^vin-decoder/([^/]+)\.html$ /vin-decoder/$1 [R=301,L]
 RewriteRule ^sample-report/?$ sample-pdi-report.html [L]
 
 # Fallback: If an article is requested at the root domain, redirect to /blog/:slug
-RewriteRule ^(10-real-problems-found-in-pdi|15-things-to-check-new-car-pdi|car-resale-value-factors|check-used-car-accident-history|dealer-trust-independent-pdi|ev-vs-petrol-vs-diesel-hybrid|hidden-costs-of-car-ownership|new-car-vs-used-car-financials|pdi-necessary-before-delivery|used-car-buying-checklist-mistakes)(\.html)?/?$ /blog/$1 [R=301,L]
+RewriteRule ^(10-real-problems-found-in-pdi|15-things-to-check-new-car-pdi|car-resale-value-factors|check-used-car-accident-history|dealer-trust-independent-pdi|ev-vs-petrol-vs-diesel-hybrid|hidden-costs-of-car-ownership|new-car-vs-used-car-financials|pdi-necessary-before-delivery|used-car-buying-checklist-mistakes|check-car-vin-number-under-30-secs|mahindra-tata-vin-decoder-quick-guide|maruti-hyundai-kia-vin-quick-lookup|when-should-you-reject-brand-new-car-stockyard-trap|dealer-vin-4-step-verification-checklist)(\.html)?/?$ /blog/$1 [R=301,L]
 
 # 4. Internally resolve /page to /page.html
 RewriteCond %{REQUEST_FILENAME} !-f

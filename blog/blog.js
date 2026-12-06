@@ -16,13 +16,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 </button>
                 <div class="quick-nav-header">
                     <a href="/" class="logo">
-                        <span class="logo-text-purple">CARROBAAR</span><span class="logo-text-orange">_Drive</span>
+                        <span class="logo-text-purple">CARROBAAR</span><span class="logo-text-orange"> Drive</span>
                     </a>
                     <p class="quick-nav-subtitle">Quick Navigator</p>
                 </div>
                 <nav class="quick-nav-links">
                     <a href="/" class="quick-nav-item"><i data-lucide="home"></i> Home</a>
-                    <a href="/sample-pdi-report" class="quick-nav-item"><i data-lucide="file-text"></i> Sample PDI Report</a>
+                    <a href="/sample-report" class="quick-nav-item"><i data-lucide="file-text"></i> Sample PDI Report</a>
                     <a href="/my-story" class="quick-nav-item"><i data-lucide="user"></i> My Story</a>
                     <a href="/vin-decoder" class="quick-nav-item"><i data-lucide="search"></i> VIN Decoder</a>
                     <a href="/emi-calculator" class="quick-nav-item"><i data-lucide="calculator"></i> Car Loan EMI Calculator</a>

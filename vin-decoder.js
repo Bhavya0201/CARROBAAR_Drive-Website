@@ -297,9 +297,21 @@
         function initVinDecoderState() {
             const urlParams = new URLSearchParams(window.location.search);
             const paramBrand = urlParams.get("brand");
+            const paramVin = (urlParams.get("vin") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
             const defaultBrand = (brandSelect && brandSelect.getAttribute("data-default-brand")) || paramBrand;
             if (brandSelect && defaultBrand && brandSelect.querySelector(`option[value="${defaultBrand}"]`)) {
                 brandSelect.value = defaultBrand;
+            }
+
+            if (paramVin && paramVin.length >= 17) {
+                vinInput.value = paramVin;
+                if (charCount) {
+                    charCount.textContent = `${paramVin.length} / 17+`;
+                    charCount.classList.add("valid-length");
+                }
+                renderVinPreview(paramVin);
+                decodeVin(false);
+                return;
             }
 
             const sampleAttr = vinInput.getAttribute("data-sample-vin");
