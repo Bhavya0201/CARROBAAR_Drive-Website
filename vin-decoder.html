@@ -1,32 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Car VIN Decoder India — Check Mfg Month & Year</title>
-    <meta name="description" content="Decode your car's 17-digit VIN or chassis number instantly to verify manufacturing month and year for Maruti, Tata, Hyundai, Mahindra, Kia & MG cars.">
-    <meta name="keywords" content="Car VIN Decoder India, Chassis Number check month year, Car manufacturing date India, Tata VIN decoder, Maruti chassis number decoder, Hyundai VIN date, Mahindra chassis number month, Pre delivery inspection VIN, CARROBAAR Drive">
+    <title>Free Car VIN & Chassis Number Decoder India (No Login) | Mfg Month & Year</title>
+    <meta name="description" content="Check car manufacturing month & year instantly from 17-digit VIN or chassis number in India — free, no login. Supports Maruti, Tata, Mahindra, Hyundai, Kia, VW & Toyota.">
+    <meta name="keywords" content="VIN decoder India, chassis number decoder, online vin decoder india, how to check car manufacturing date with chassis number, mahindra vin decoder, tata vin number decode, maruti chassis number month year, CARROBAAR Drive">
     
-    <!-- Canonical URL -->
+    <!-- Canonical & Hreflang Geo-Targeting for India -->
     <link rel="canonical" href="https://www.carrobaardrive.com/vin-decoder">
+    <link rel="alternate" hreflang="en-in" href="https://www.carrobaardrive.com/vin-decoder">
+    <link rel="alternate" hreflang="x-default" href="https://www.carrobaardrive.com/vin-decoder">
     
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CARROBAAR Drive">
     <meta property="og:url" content="https://www.carrobaardrive.com/vin-decoder">
-    <meta property="og:title" content="Free Car VIN Decoder India — Check Mfg Month & Year">
-    <meta property="og:description" content="Decode your car's 17-digit VIN or chassis number instantly to verify manufacturing month and year for Maruti, Tata, Hyundai, Mahindra, Kia & MG cars.">
+    <meta property="og:title" content="Free Car VIN & Chassis Number Decoder India (No Login) | Mfg Month & Year">
+    <meta property="og:description" content="Decode 17-digit Indian chassis numbers instantly without login. Built specifically for Maruti, Tata, Mahindra, Hyundai, Kia, Honda, Toyota & VW rules.">
     <meta property="og:image" content="https://www.carrobaardrive.com/assets/logo.png">
     <meta property="og:locale" content="en_IN">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@carrobaardrive">
-    <meta name="twitter:title" content="Free Car VIN Decoder India — Check Mfg Month & Year">
-    <meta name="twitter:description" content="Decode your car's 17-digit VIN or chassis number instantly to verify manufacturing month and year for Maruti, Tata, Hyundai, Mahindra, Kia & MG cars.">
+    <meta name="twitter:title" content="Free Car VIN & Chassis Number Decoder India (No Login) | Mfg Month & Year">
+    <meta name="twitter:description" content="Decode Indian car VIN / chassis numbers instantly to check manufacturing month, year & stock age.">
     <meta name="twitter:image" content="https://www.carrobaardrive.com/assets/logo.png">
     
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,85 +39,94 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css?v=header-fix1">
+    <link rel="stylesheet" href="/styles.css?v=header-fix1">
 
-    <!-- Google Identity Services (Google Sign-In SDK) -->
+    <!-- Google Identity Services -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-    <!-- Schema.org JSON-LD Structured Data: WebApplication & FAQPage -->
+    <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.carrobaardrive.com/vin-decoder#app",
+      "name": "Indian Car VIN & Chassis Number Decoder",
+      "url": "https://www.carrobaardrive.com/vin-decoder",
+      "applicationCategory": "AutomotiveApplication",
+      "operatingSystem": "All (Web Browser, iOS, Android, Desktop)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en-IN",
+      "audience": {
+        "@type": "Audience",
+        "geographicArea": {
+          "@type": "Country",
+          "name": "India"
+        }
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "ratingCount": "412",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "description": "Free instant Indian car VIN & chassis number decoder with zero login. Decodes exact manufacturing month, year, and stock age across 18+ car brands in India including Maruti Suzuki, Tata Motors, Mahindra, Hyundai, Kia, Toyota, Honda, Skoda, VW & MG."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.carrobaardrive.com/vin-decoder#faq",
+      "mainEntity": [
         {
-          "@type": "WebApplication",
-          "@id": "https://www.carrobaardrive.com/vin-decoder#app",
-          "name": "Indian Car VIN & Chassis Number Decoder",
-          "applicationCategory": "AutomotiveApplication",
-          "operatingSystem": "All (Web Browser, iOS, Android, Desktop)",
-          "browserRequirements": "Requires JavaScript",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "INR"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "ratingCount": "412",
-            "bestRating": "5",
-            "worstRating": "1"
-          },
-          "description": "Free online vehicle identification number (VIN) decoder for Indian passenger cars. Decodes manufacturing month, year, and stock freshness across 18+ Indian automobile manufacturers."
+          "@type": "Question",
+          "name": "How do I check the manufacturing month and year of my car using the chassis number in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every Indian car has a unique 17-digit (or 19-digit for Hyundai) VIN / chassis number. The 10th character indicates the manufacturing year (e.g., P=2023, R=2024, S=2025, T=2026). The month character varies by manufacturer: 11th for Maruti Suzuki & Kia, 12th for Tata & Mahindra, 19th for Hyundai, and 9th for Honda. Enter your chassis number above to decode it instantly without logging in."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://www.carrobaardrive.com/vin-decoder#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How do I check the manufacturing month and year of my car using the VIN in India?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "In India, every car has a unique 17-digit Vehicle Identification Number (VIN) or chassis number. The 10th character universally indicates the manufacturing year (e.g., P=2023, R=2024, S=2025, T=2026). The month character position varies by brand (typically 11th for Maruti Suzuki and Tata, 12th for Mahindra). You can enter your 17-digit VIN into the CARROBAAR Drive VIN Decoder for instant automated decoding."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Which digit in the car chassis number denotes the manufacturing year?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Across all car manufacturers in India and globally, the 10th character of the 17-digit VIN denotes the manufacturing year. Standard codes: N=2022, P=2023, R=2024, S=2025, T=2026, V=2027. Note: Letters I, O, Q, U, and Z are skipped to avoid visual confusion with numbers."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Where can I find my car's VIN or chassis number?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "You can find your car's VIN on: 1) The metal plate on the driver or passenger side B-pillar door frame, 2) Stamped on the engine bay firewall under the bonnet, 3) Bottom corner of the front windshield on driver's side, 4) The vehicle's tax invoice, insurance policy document, and registration certificate (RC)."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Why is it critical to check the VIN date before taking delivery (PDI)?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Dealerships often attempt to clear older stockyard inventory that may have been parked in open yards for 4 to 12 months under harsh sunlight and rain. Older cars suffer from dry rubber seals, discharged batteries, rusted brake discs, and transit repaints. Decoding the VIN before registration ensures you are receiving a fresh, newly manufactured vehicle."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Which car brands are supported by the CARROBAAR Drive VIN Decoder?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The CARROBAAR Drive VIN Decoder supports 18+ major car brands in India, including Maruti Suzuki, Tata Motors, Hyundai, Mahindra, Kia, Toyota, Honda, Skoda, Volkswagen, MG Motor, Renault, Nissan, Ford, Jeep, and Citroën."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Why do US or foreign VIN decoder websites fail to show manufacturing month for Indian cars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Foreign VIN websites rely on US NHTSA and European databases, which ignore India-specific WMI codes (like MA3 for Maruti, MAT for Tata, MA1 for Mahindra, MAL for Hyundai India) and cannot read manufacturer-specific month positions (11th, 12th, or 19th character). CARROBAAR Drive is purpose-built for Indian car chassis rules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which digit in an Indian car VIN denotes the manufacturing year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For nearly all Indian carmakers, the 10th character of the 17-digit VIN denotes the production year: N=2022, P=2023, R=2024, S=2025, T=2026, V=2027. Letters I, O, Q, U, and Z are skipped globally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find my car's VIN or chassis number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can find your chassis number on the B-pillar door frame sticker, stamped under the bonnet on the engine bay firewall, under the driver's seat floor flap (Tata/Hyundai/Kia), on the bottom corner of the windshield, and on your dealer allotment sheet / tax invoice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does decoding my VIN replace an on-site Pre-Delivery Inspection (PDI)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A VIN check confirms when the car was manufactured so you don't get old stockyard inventory, but it cannot detect transit scratches, repainted panels, ECU fault codes, or missing fasteners. Always pair VIN verification with an independent 300+ point PDI before RTO registration."
+          }
         }
       ]
     }
+  ]
+}
     </script>
 </head>
 <body>
@@ -124,7 +135,7 @@
     <header class="main-header" id="header">
         <div class="container header-container">
             <a href="/" class="logo" id="nav-logo" aria-label="CARROBAAR Drive Home">
-                <img src="assets/logo.png" alt="CARROBAAR Drive Logo" class="brand-logo-img">
+                <img src="/assets/logo.png" alt="CARROBAAR Drive Logo" class="brand-logo-img">
                 <span class="brand-name-text">
                     CARROBAAR <span class="brand-badge-pdi">Drive</span>
                 </span>
@@ -132,7 +143,7 @@
             
             <nav class="nav-menu" id="nav-menu">
                 <a href="/" class="nav-link">Home</a>
-                <a href="/sample-pdi-report" class="nav-link">Sample Report</a>
+                <a href="/sample-report" class="nav-link">Sample Report</a>
                 <a href="/my-story" class="nav-link">My Story</a>
                 <a href="/vin-decoder" class="nav-link active">VIN Decoder</a>
                 <a href="/emi-calculator" class="nav-link">EMI Calculator</a>
@@ -140,26 +151,20 @@
             </nav>
             
             <div class="header-actions">
-                <!-- Verified User Auth Container (Sign In or Logged-in Dropdown) -->
                 <div class="header-auth-container" id="header-auth-container">
-                    <!-- State 1: Logged Out - Sign In Button -->
                     <button class="btn-header-signin" id="header-signin-btn" type="button" aria-label="Sign In">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         <span>Sign In</span>
                     </button>
-
-                    <!-- State 2: Logged In - User Avatar & Profile Dropdown -->
                     <div class="header-user-dropdown-wrapper" id="header-user-badge" style="display: none;">
                         <button class="header-user-pill-btn" id="header-user-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" title="Account Menu">
-                            <img src="assets/founder_bhavya.jpg" alt="User Avatar" class="header-user-avatar" id="header-user-avatar" referrerpolicy="no-referrer">
+                            <img src="/assets/founder_bhavya.jpg" alt="User Avatar" class="header-user-avatar" id="header-user-avatar" referrerpolicy="no-referrer">
                             <span class="header-user-name-short" id="header-user-name">Bhavya</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down dropdown-arrow"><path d="m6 9 6 6 6-6"/></svg>
                         </button>
-
-                        <!-- Floating Profile Dropdown -->
                         <div class="header-user-menu-dropdown" id="header-user-menu-dropdown">
                             <div class="user-menu-header">
-                                <img src="assets/founder_bhavya.jpg" alt="User Avatar" class="user-menu-avatar" id="header-menu-avatar" referrerpolicy="no-referrer">
+                                <img src="/assets/founder_bhavya.jpg" alt="User Avatar" class="user-menu-avatar" id="header-menu-avatar" referrerpolicy="no-referrer">
                                 <div class="user-menu-info">
                                     <span class="user-menu-name" id="header-menu-fullname">Bhavya</span>
                                     <span class="header-verified-pill">
@@ -176,10 +181,6 @@
                     </div>
                 </div>
 
-                <!-- Minimal Beta Tester Viewport Switcher (Dev Mode Only) -->
-                
-
-                <!-- Social Links -->
                 <div class="social-icons-group">
                     <a href="https://www.instagram.com/carrobaar_drive?igsh=MTNhazUyYmdhMGswcQ==" target="_blank" rel="noopener" class="social-icon-link" aria-label="Instagram">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
@@ -189,9 +190,8 @@
                     </a>
                 </div>
                 
-                <a href="./index.html#contact" class="btn btn-primary btn-nav-cta">Book Inspection</a>
+                <a href="/#contact" class="btn btn-primary btn-nav-cta">Book Inspection</a>
                 
-                <!-- 3-Dash Hamburger Menu Icon Button -->
                 <button class="header-nav-toggle" id="mobile-nav-toggle" aria-label="Open Navigation Menu">
                     <span class="three-dash-line"></span>
                     <span class="three-dash-line"></span>
@@ -202,41 +202,33 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section class="vin-decoder-hero" style="padding-bottom: 2rem;">
+        <section class="vin-decoder-hero" style="padding-bottom: 2.5rem;">
             <div class="container" style="max-width: 1200px;">
                 <div class="badge-tag" style="margin: 0 auto 1rem; display: inline-flex;">
                     <i data-lucide="shield-check" class="badge-icon"></i>
-                    <span>CARROBAAR Drive Free Utility Tool</span>
+                    <span>🇮🇳 India-Specific VIN & Chassis Number Decoder • No Sign-In Needed</span>
                 </div>
                 
                 <h1 class="hero-title" style="font-size: 2.3rem; margin-bottom: 0.6rem;">
-                    Vehicle VIN Decoder - <span class="gradient-text">Check Car Manufacturing Date</span>
+                    Free Car VIN & Chassis Number Decoder India — <span class="gradient-text">Check Mfg Month & Year</span>
                 </h1>
-                <p style="max-width: 680px; margin: 0 auto 2rem; color: var(--clr-text-subdued); font-size: 1rem; line-height: 1.5;">
-                    Decode your car's VIN or chassis number to check its manufacturing date, month and year before buying or taking delivery.
+                <p style="max-width: 720px; margin: 0 auto 2rem; color: var(--clr-text-subdued); font-size: 1rem; line-height: 1.5;">
+                    Decode your car's 17-digit VIN or chassis number instantly to check exact production month, year, and stockyard age for Maruti Suzuki, Tata, Mahindra, Hyundai, Kia, Toyota, Honda, Skoda, VW & MG in India.
                 </p>
+
 
                 <!-- SIDE-BY-SIDE WORKSPACE GRID (Input Left | Results Right) -->
                 <div class="vin-workspace-grid">
                     
                     <!-- LEFT COLUMN: VIN Decoder Form Tool Card -->
                     <div class="vin-tool-card">
-                        <!-- Lock / Preview Notification Banner (Shown when signed out) -->
-                        <div class="vin-preview-banner" id="vin-preview-banner" style="display: none; background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; border-radius: 14px; padding: 0.85rem 1.15rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 0 4px 20px rgba(49, 46, 129, 0.2);">
-                            <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #F59E0B;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                </div>
-                                <div style="text-align: left;">
-                                    <span style="font-size: 0.72rem; font-weight: 800; color: #F59E0B; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Sample Preview Mode</span>
-                                    <p style="font-size: 0.84rem; color: #E0E7FF; margin: 0; line-height: 1.3;">Sign In / Sign Up to unlock live decoding for your vehicle.</p>
-                                </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); border: 1px solid #6EE7B7; border-radius: 12px; padding: 0.65rem 1rem; margin-bottom: 1.1rem; text-align: left;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="width: 8px; height: 8px; border-radius: 50%; background: #059669; display: inline-block;"></span>
+                                <span style="font-size: 0.82rem; font-weight: 700; color: #065F46;">100% Free & Instant India Chassis Decoder • No Login Required</span>
                             </div>
-                            <button type="button" class="btn btn-primary btn-sm" id="btn-banner-unlock-vin" style="white-space: nowrap; font-size: 0.8rem; padding: 0.45rem 0.9rem; height: 34px;">
-                                Sign In / Sign Up
-                            </button>
                         </div>
+
                         <div>
                             <div class="vin-form-grid">
                                 <!-- Brand Select -->
@@ -244,23 +236,23 @@
                                     <label class="vin-label" for="brand-select">
                                         <span>Car Brand / Make</span>
                                     </label>
-                                    <select id="brand-select" class="vin-select">
+                                    <select id="brand-select" class="vin-select" data-default-brand="auto">
                                         <option value="auto">⚡ Auto-Detect Brand (Default)</option>
-                                        <option value="tata">Tata Motors</option>
                                         <option value="maruti">Maruti Suzuki</option>
-                                        <option value="hyundai">Hyundai</option>
+                                        <option value="tata">Tata Motors</option>
                                         <option value="mahindra">Mahindra</option>
+                                        <option value="hyundai">Hyundai</option>
                                         <option value="kia">Kia Motors</option>
                                         <option value="toyota">Toyota</option>
                                         <option value="honda">Honda</option>
                                         <option value="skoda">Skoda</option>
                                         <option value="volkswagen">Volkswagen</option>
-                                        <option value="ford">Ford</option>
+                                        <option value="mg">MG Motor</option>
                                         <option value="renault">Renault</option>
                                         <option value="nissan">Nissan</option>
-                                        <option value="mg">MG Motor</option>
                                         <option value="jeep">Jeep</option>
                                         <option value="citroen">Citroen</option>
+                                        <option value="ford">Ford</option>
                                         <option value="fiat">Fiat</option>
                                         <option value="chevrolet">Chevrolet</option>
                                         <option value="mitsubishi">Mitsubishi</option>
@@ -271,19 +263,23 @@
                                 <!-- VIN Text Input -->
                                 <div class="vin-input-group">
                                     <label class="vin-label" for="vin-input">
-                                        <span>Vehicle Identification Number (VIN)</span>
+                                        <span>17-Digit VIN / Chassis Number</span>
                                         <span class="vin-char-counter" id="vin-char-counter">0 / 17+</span>
                                     </label>
-                                    <input type="text" id="vin-input" class="vin-text-input" placeholder="e.g. MA3JMTB1SSCC74788" maxlength="20" autocomplete="off" spellcheck="false">
+                                    <input type="text" id="vin-input" class="vin-text-input" data-sample-vin="MA3JMTB1SSCC74788" placeholder="e.g. MA3JMTB1SSCC74788" maxlength="20" autocomplete="off" spellcheck="false">
                                 </div>
+                            </div>
+
+                            <!-- 1-Click Sample VIN Chips -->
+                            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.75rem; text-align: left;">
+                                <span style="font-size: 0.75rem; font-weight: 700; color: #64748B;">Test Example:</span>
+                                <button type="button" class="vin-sample-chip" data-brand="maruti" data-vin="MA3JMTB1SSCC74788" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #1E1B4B; font-size: 0.76rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;">Try Maruti (MA3)</button><button type="button" class="vin-sample-chip" data-brand="tata" data-vin="MAT622112S3C12345" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #1E1B4B; font-size: 0.76rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;">Try Tata (MAT)</button><button type="button" class="vin-sample-chip" data-brand="mahindra" data-vin="MA1TA2MH2S2D12345" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #1E1B4B; font-size: 0.76rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;">Try Mahindra (MA1)</button><button type="button" class="vin-sample-chip" data-brand="hyundai" data-vin="MALBM51BLRM123456E" style="background: #F1F5F9; border: 1px solid #CBD5E1; color: #1E1B4B; font-size: 0.76rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;">Try Hyundai 19-Char</button>
                             </div>
 
                             <!-- Interactive VIN Character Visualizer Preview -->
                             <div class="vin-preview-wrapper">
                                 <div class="vin-preview-title">Interactive VIN Character Breakdown Preview:</div>
-                                <div class="vin-preview-boxes" id="vin-preview-boxes">
-                                    <!-- Dynamically generated character boxes 1-17+ -->
-                                </div>
+                                <div class="vin-preview-boxes" id="vin-preview-boxes"></div>
                                 <div class="vin-legend">
                                     <div class="legend-item">
                                         <div class="legend-swatch swatch-year"></div>
@@ -308,15 +304,13 @@
                             </button>
                             <button type="button" id="btn-reset-vin" class="btn-reset-form">
                                 <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i>
-                                <span>Reset / Refresh</span>
+                                <span>Reset / Clear</span>
                             </button>
                         </div>
                     </div>
 
                     <!-- RIGHT COLUMN: Results Panel -->
                     <div class="vin-results-panel" id="vin-result-section">
-                        
-                        <!-- State A: Placeholder when no VIN is decoded -->
                         <div id="res-placeholder-card" class="vin-results-placeholder">
                             <div class="placeholder-icon-circle">
                                 <i data-lucide="calculator" style="width: 28px; height: 28px;"></i>
@@ -325,14 +319,13 @@
                                 Live Decoded Results Panel
                             </h3>
                             <p style="font-size: 0.9rem; color: #64748B; max-width: 340px; margin: 0 auto 1.25rem; line-height: 1.5;">
-                                Enter your 17-digit VIN on the left to instantly calculate production month, year, and stock age right here!
+                                Enter your 17-digit chassis number on the left to instantly calculate production month, year, and stock age right here!
                             </p>
                             <div style="font-size: 0.78rem; font-weight: 700; color: #7E22CE; background: rgba(126, 34, 206, 0.08); padding: 0.4rem 0.85rem; border-radius: var(--radius-full);">
                                 ⚡ Supports 18+ Car Brands in India
                             </div>
                         </div>
 
-                        <!-- State B: Active Decoded Content (Shown upon decoding) -->
                         <div id="res-active-content" style="display: none; height: 100%; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <div class="results-header-bar">
@@ -340,175 +333,284 @@
                                         <span style="font-size: 0.78rem; font-weight: 700; color: #64748B; text-transform: uppercase;">Decoded VIN:</span>
                                         <div class="res-vin-display" id="res-vin-code">MA3JMTB1SSCC74788</div>
                                     </div>
-                                    <div id="res-freshness-badge" class="freshness-badge fresh-stock">
-                                        <!-- Populated dynamically -->
-                                    </div>
+                                    <div id="res-freshness-badge" class="freshness-badge fresh-stock"></div>
                                 </div>
 
                                 <div class="results-grid">
                                     <div class="res-box">
                                         <div class="res-box-label">Production Month</div>
-                                        <div class="res-box-value" id="res-prod-month" style="color: #FF6B00;">March</div>
-                                        <div class="res-box-sub" id="res-month-pos-info">Position 11</div>
+                                        <div class="res-box-value" id="res-prod-month" style="color: #FF6B00;">-</div>
+                                        <div class="res-box-sub" id="res-month-pos-info">Position</div>
                                     </div>
 
                                     <div class="res-box">
                                         <div class="res-box-label">Production Year</div>
-                                        <div class="res-box-value" id="res-prod-year" style="color: #7E22CE;">2025</div>
-                                        <div class="res-box-sub" id="res-year-pos-info">Position 10</div>
+                                        <div class="res-box-value" id="res-prod-year" style="color: #7E22CE;">-</div>
+                                        <div class="res-box-sub" id="res-year-pos-info">Position</div>
                                     </div>
 
                                     <div class="res-box">
                                         <div class="res-box-label">Manufacturer / Brand</div>
-                                        <div class="res-box-value" id="res-brand-name" style="font-size: 1.15rem;">Maruti Suzuki</div>
-                                        <div class="res-box-sub">Rule Applied</div>
+                                        <div class="res-box-value" id="res-brand-name" style="font-size: 1.15rem;">-</div>
+                                        <div class="res-box-sub">Indian OEM Rule</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div style="background: rgba(126, 34, 206, 0.06); border-radius: 12px; padding: 1rem; text-align: left; font-size: 0.88rem; color: #334155; margin-top: 1rem;">
                                 <strong style="color: #1E1B4B;">📌 Decoding Rule Applied:</strong>
-                                <span id="res-brand-notes" style="margin-left: 4px;">10th character indicates Year, 11th character indicates Month.</span>
+                                <span id="res-brand-notes" style="margin-left: 4px;"></span>
                             </div>
                         </div>
-
                     </div>
-
                 </div>
 
-                <!-- PROMINENT BANNER: Link to Educational Explanation Page -->
+
+                <!-- Banner to Educational Guide -->
                 <div style="background: #FFFFFF; border: 1.5px solid rgba(126, 34, 206, 0.2); border-radius: 18px; padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; text-align: left; box-shadow: 0 8px 25px rgba(0,0,0,0.04);">
                     <div style="display: flex; align-items: center; gap: 1rem;">
                         <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(126, 34, 206, 0.1); color: #7E22CE; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <i data-lucide="book-open" style="width: 24px; height: 24px;"></i>
                         </div>
                         <div>
-                            <h3 style="font-family: var(--ff-heading); font-size: 1.15rem; font-weight: 800; color: #1E1B4B; margin: 0 0 0.2rem;">
-                                Want to understand how VIN decoding works step-by-step?
-                            </h3>
+                            <h2 style="font-family: var(--ff-heading); font-size: 1.15rem; font-weight: 800; color: #1E1B4B; margin: 0 0 0.2rem;">
+                                How to Identify & Read Every Digit of an Indian Chassis Number
+                            </h2>
                             <p style="font-size: 0.88rem; color: #64748B; margin: 0;">
-                                Read our comprehensive educational guide explaining WMI, VDS, VIS, and brand-specific rules in India.
+                                Read our step-by-step engineering guide covering WMI manufacturer codes, VDS, VIS, and stockyard fraud protection.
                             </p>
                         </div>
                     </div>
-                    
                     <a href="/vin-decoding-explained" class="btn btn-secondary" style="background: #7E22CE; color: #FFFFFF; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1.4rem; border-radius: var(--radius-full); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;">
                         <span>VIN Decoding Explained</span>
                         <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
                     </a>
                 </div>
 
-                <!-- SEO Content & Quick Reference Guide Section -->
-                <div class="vin-seo-guide-section" style="margin-top: 3.5rem; text-align: left;">
-                    <div style="text-align: center; max-width: 720px; margin: 0 auto 2.5rem;">
-                        <span style="font-size: 0.85rem; font-weight: 800; color: #7E22CE; text-transform: uppercase; letter-spacing: 1px;">Authoritative VIN Guide</span>
+                <!-- Why Foreign VIN Decoders Fail on Indian Cars + WMI Prefix Table -->
+                <div style="margin-top: 3.5rem; text-align: left;">
+                    <div style="text-align: center; max-width: 780px; margin: 0 auto 2rem;">
+                        <span style="font-size: 0.85rem; font-weight: 800; color: #FF6B00; text-transform: uppercase; letter-spacing: 1px;">Built For India vs Foreign Decoders</span>
                         <h2 style="font-family: var(--ff-heading); font-size: 1.85rem; font-weight: 800; color: #1E1B4B; margin: 0.4rem 0 0.8rem;">
-                            How Indian Car VIN & Chassis Number Decoding Works
+                            Why Foreign VIN Websites Fail on Indian Cars (WMI & Format Guide)
                         </h2>
                         <p style="color: #64748B; font-size: 0.95rem; line-height: 1.6;">
-                            Every vehicle sold in India has a 17-digit Vehicle Identification Number (VIN). Learn the standard positions used to verify your vehicle’s true age before taking delivery.
+                            US and European VIN tools rely on Western NHTSA databases and return "Invalid VIN" or miss the manufacturing month for Indian vehicles. Indian cars use regional <strong>MA–MZ</strong> World Manufacturer Identifier (WMI) prefixes and OEM-specific month character positions.
                         </p>
                     </div>
 
-                    <!-- Grid: Year Reference + Brand Breakdown -->
+                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.5rem; overflow-x: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 2.5rem;">
+                        <table class="vin-structure-table" style="margin-top: 0;">
+                            <thead>
+                                <tr>
+                                    <th>Indian Manufacturer</th>
+                                    <th>WMI Prefix (First 3 Chars)</th>
+                                    <th>Year Digit</th>
+                                    <th>Month Digit</th>
+                                    <th>Dedicated Brand Tool</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Maruti Suzuki (Arena & Nexa)</strong></td>
+                                    <td><code>MA3</code></td>
+                                    <td>10th Character</td>
+                                    <td>11th Character</td>
+                                    <td><a href="/vin-decoder/maruti-suzuki" style="color: #7E22CE; font-weight: 700;">Maruti VIN Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tata Motors (ICE & EV)</strong></td>
+                                    <td><code>MAT</code>, <code>MBH</code></td>
+                                    <td>10th Character</td>
+                                    <td>12th Character</td>
+                                    <td><a href="/vin-decoder/tata-motors" style="color: #7E22CE; font-weight: 700;">Tata VIN Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mahindra & Mahindra</strong></td>
+                                    <td><code>MA1</code>, <code>MAH</code></td>
+                                    <td>10th Character</td>
+                                    <td>12th Character</td>
+                                    <td><a href="/vin-decoder/mahindra" style="color: #7E22CE; font-weight: 700;">Mahindra VIN Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hyundai Motor India</strong></td>
+                                    <td><code>MAL</code></td>
+                                    <td>10th Character</td>
+                                    <td>19th (or 11th)</td>
+                                    <td><a href="/vin-decoder/hyundai-kia" style="color: #7E22CE; font-weight: 700;">Hyundai & Kia Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kia India</strong></td>
+                                    <td><code>MZK</code>, <code>KNA</code></td>
+                                    <td>10th Character</td>
+                                    <td>11th Character</td>
+                                    <td><a href="/vin-decoder/hyundai-kia" style="color: #7E22CE; font-weight: 700;">Kia VIN Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MG Motor India</strong></td>
+                                    <td><code>LJ8</code>, <code>MZ7</code></td>
+                                    <td>10th Character</td>
+                                    <td>11th Character</td>
+                                    <td><a href="/vin-decoder/mg-motor" style="color: #7E22CE; font-weight: 700;">MG VIN Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Honda & Toyota India</strong></td>
+                                    <td><code>MAK</code>, <code>ME4</code>, <code>MBJ</code></td>
+                                    <td>10th Character</td>
+                                    <td>9th (Honda) / Tag (Toyota)</td>
+                                    <td><a href="/vin-decoder/honda-toyota" style="color: #7E22CE; font-weight: 700;">Honda & Toyota Decoder →</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Skoda & Volkswagen India</strong></td>
+                                    <td><code>MEX</code>, <code>TMB</code>, <code>MZA</code></td>
+                                    <td>10th / 5th-6th (VW)</td>
+                                    <td>6th (Skoda) / 4th (VW)</td>
+                                    <td><a href="/vin-decoder/skoda-vw" style="color: #7E22CE; font-weight: 700;">Skoda & VW Decoder →</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SEO Content & Quick Reference Guide Section -->
+                <div class="vin-seo-guide-section" style="margin-top: 2.5rem; text-align: left;">
+                    <div style="text-align: center; max-width: 720px; margin: 0 auto 2rem;">
+                        <span style="font-size: 0.85rem; font-weight: 800; color: #7E22CE; text-transform: uppercase; letter-spacing: 1px;">Year & Month Reference Charts</span>
+                        <h2 style="font-family: var(--ff-heading); font-size: 1.8rem; font-weight: 800; color: #1E1B4B; margin: 0.4rem 0 0.8rem;">
+                            Indian VIN Year & Month Decoding Tables (2022–2029)
+                        </h2>
+                    </div>
+
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
-                        <!-- Card 1: 10th Digit Year Code Table -->
                         <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
                             <h3 style="font-family: var(--ff-heading); font-size: 1.15rem; font-weight: 700; color: #1E1B4B; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
                                 <i data-lucide="calendar" style="color: #7E22CE; width: 20px; height: 20px;"></i>
                                 <span>10th Digit: Year of Manufacture</span>
                             </h3>
                             <p style="font-size: 0.85rem; color: #64748B; margin-bottom: 1rem;">
-                                Across all Indian passenger cars, the 10th character universally indicates the manufacturing year:
+                                Across Indian passenger vehicles, the 10th character indicates the manufacturing year:
                             </p>
                             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; font-size: 0.82rem; text-align: center;">
                                 <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>N</strong>: 2022</div>
                                 <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>P</strong>: 2023</div>
-                                <div style="background: rgba(126, 34, 206, 0.08); border: 1px solid #C084FC; border-radius: 8px; padding: 0.4rem; color: #7E22CE;"><strong>R</strong>: 2024</div>
-                                <div style="background: rgba(255, 107, 0, 0.08); border: 1px solid #FDBA74; border-radius: 8px; padding: 0.4rem; color: #EA580C;"><strong>S</strong>: 2025</div>
-                                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>T</strong>: 2026</div>
+                                <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>R</strong>: 2024</div>
+                                <div style="background: rgba(126, 34, 206, 0.08); border: 1px solid #C084FC; border-radius: 8px; padding: 0.4rem; color: #7E22CE;"><strong>S</strong>: 2025</div>
+                                <div style="background: rgba(255, 107, 0, 0.08); border: 1px solid #FDBA74; border-radius: 8px; padding: 0.4rem; color: #EA580C;"><strong>T</strong>: 2026</div>
                                 <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>V</strong>: 2027</div>
                                 <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>W</strong>: 2028</div>
                                 <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0.4rem;"><strong>X</strong>: 2029</div>
                             </div>
-                            <small style="display: block; margin-top: 0.75rem; color: #94A3B8; font-size: 0.75rem;">*Letters I, O, Q, U, Z are omitted globally to avoid confusion with digits 1, 0, 2.</small>
+                            <small style="display: block; margin-top: 0.75rem; color: #94A3B8; font-size: 0.75rem;">*Letters I, O, Q, U, Z are omitted globally to avoid confusion with digits.</small>
                         </div>
 
-                        <!-- Card 2: Brand Month Positions -->
                         <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
                             <h3 style="font-family: var(--ff-heading); font-size: 1.15rem; font-weight: 700; color: #1E1B4B; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
                                 <i data-lucide="tag" style="color: #FF6B00; width: 20px; height: 20px;"></i>
-                                <span>Brand Month Decoding Rules</span>
+                                <span>Standard Month Code Chart</span>
                             </h3>
-                            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.86rem; color: #334155; line-height: 1.8;">
-                                <li><strong>Maruti Suzuki:</strong> 11th character indicates Month (A=Jan, B=Feb ... N=Nov, P=Dec).</li>
-                                <li><strong>Tata Motors:</strong> 12th character represents production month letter code.</li>
-                                <li><strong>Mahindra:</strong> 12th character represents Month (A=Jan to M/P=Dec).</li>
-                                <li><strong>Hyundai & Kia:</strong> 10th digit is year; exact month printed on B-pillar VIN sticker.</li>
-                                <li><strong>Toyota & Honda:</strong> Month encoded in 9th or 18th/19th factory suffix tags.</li>
-                                <li><strong>Volkswagen & Skoda:</strong> 4th/6th characters denote production schedule.</li>
-                            </ul>
+                            <p style="font-size: 0.85rem; color: #64748B; margin-bottom: 0.75rem;">
+                                Standard Indian OEM month codes (e.g., 11th char for Maruti/Kia, 12th for Tata/Mahindra, 19th for Hyundai):
+                            </p>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; font-size: 0.8rem; color: #334155;">
+                                <div><strong>A</strong> = Jan</div><div><strong>B</strong> = Feb</div><div><strong>C</strong> = Mar</div>
+                                <div><strong>D</strong> = Apr</div><div><strong>E</strong> = May</div><div><strong>F</strong> = Jun</div>
+                                <div><strong>G</strong> = Jul</div><div><strong>H</strong> = Aug</div><div><strong>J</strong> = Sep</div>
+                                <div><strong>K</strong> = Oct</div><div><strong>L</strong> = Nov</div><div><strong>M</strong> = Dec</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brand-Specific VIN Decoding Guides (All 7 Brands) -->
+                    <div style="margin: 3.5rem 0 2.5rem 0; text-align: center;">
+                        <span class="section-subtitle font-orange">Dedicated Brand Tools</span>
+                        <h2 class="section-title" style="font-size: 1.8rem;">Decode by Indian Car Brand</h2>
+                        <div class="header-divider divider-orange"></div>
+                        <p style="color: var(--clr-text-subdued); max-width: 660px; margin: 0 auto 2rem; font-size: 0.95rem;">
+                            Select your manufacturer below for a brand-tailored interactive VIN decoder, exact chassis stamping locations, and OEM rules.
+                        </p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.15rem; text-align: left;">
+                            <a href="/vin-decoder/maruti-suzuki" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">Maruti Suzuki VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">Swift, Brezza, Baleno, Grand Vitara, Fronx, Dzire, Ertiga (MA3).</p>
+                            </a>
+                            <a href="/vin-decoder/tata-motors" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">Tata Motors VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">Nexon, Punch, Harrier, Safari, Curvv, Altroz & Tata.ev (MAT/MBH).</p>
+                            </a>
+                            <a href="/vin-decoder/mahindra" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">Mahindra VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">Scorpio-N, XUV700, Thar Roxx, XUV 3XO, Bolero (MA1/MAH).</p>
+                            </a>
+                            <a href="/vin-decoder/hyundai-kia" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">Hyundai & Kia VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">Creta, Seltos, Venue, Sonet, Carens, Verna & Exter (MAL/MZK).</p>
+                            </a>
+                            <a href="/vin-decoder/mg-motor" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">MG Motor VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">Hector, Astor, Windsor EV, ZS EV, Comet & Gloster (MZ7/LJ8).</p>
+                            </a>
+                            <a href="/vin-decoder/honda-toyota" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">Honda & Toyota VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">City, Elevate, Amaze, Innova Hycross, Hyryder, Fortuner (MAK/MBJ).</p>
+                            </a>
+                            <a href="/vin-decoder/skoda-vw" style="display: block; background: var(--clr-bg-card); border: 1px solid var(--clr-border); border-radius: 12px; padding: 1.35rem; text-decoration: none;" class="brand-guide-card">
+                                <h3 style="font-size: 1.08rem; color: var(--clr-text-main); font-weight: 700; margin-bottom: 0.35rem;">Skoda & VW VIN Decoder</h3>
+                                <p style="font-size: 0.84rem; color: var(--clr-text-subdued); margin: 0;">Kushaq, Slavia, Kylaq, Taigun, Virtus, Tiguan (MEX/TMB).</p>
+                            </a>
                         </div>
                     </div>
 
                     <!-- On-Page FAQ Accordion Section -->
                     <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
                         <h3 style="font-family: var(--ff-heading); font-size: 1.35rem; font-weight: 800; color: #1E1B4B; margin-bottom: 1.25rem;">
-                            Frequently Asked Questions About Car VIN Decoding
+                            Frequently Asked Questions About Indian Car VIN Decoding
                         </h3>
-                        
                         <div style="display: flex; flex-direction: column; gap: 1rem;">
                             <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer;">
                                 <summary style="font-weight: 700; color: #1E1B4B; font-size: 0.95rem;">How do I check the manufacturing month and year of my car using the VIN in India?</summary>
                                 <p style="margin-top: 0.6rem; color: #475569; font-size: 0.88rem; line-height: 1.6;">
-                                    In India, every car has a unique 17-digit Vehicle Identification Number (VIN) or chassis number. The 10th character universally indicates the manufacturing year (e.g., P=2023, R=2024, S=2025, T=2026). The month character position varies by brand (typically 11th for Maruti Suzuki and Tata, 12th for Mahindra). You can simply enter your 17-digit VIN in the CARROBAAR Drive VIN Decoder above for instant automated breakdown.
+                                    Every Indian car has a unique 17-digit VIN (or 19-digit for Hyundai). The 10th character universally indicates the manufacturing year (P=2023, R=2024, S=2025, T=2026). The month character varies by OEM: 11th for Maruti & Kia, 12th for Tata & Mahindra, 19th for Hyundai, and 9th for Honda. Paste it above for instant results with no login.
                                 </p>
                             </details>
-
+                            <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer;">
+                                <summary style="font-weight: 700; color: #1E1B4B; font-size: 0.95rem;">Why do foreign VIN decoders fail on Maruti, Tata, or Mahindra chassis numbers?</summary>
+                                <p style="margin-top: 0.6rem; color: #475569; font-size: 0.88rem; line-height: 1.6;">
+                                    International websites pull North American NHTSA records, which don't cover domestic Indian models or Indian OEM month encoding rules. Our decoder uses Indian factory conventions tailored for all 18+ automakers operating in India.
+                                </p>
+                            </details>
                             <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer;">
                                 <summary style="font-weight: 700; color: #1E1B4B; font-size: 0.95rem;">Where can I locate the VIN or chassis number on my car?</summary>
                                 <p style="margin-top: 0.6rem; color: #475569; font-size: 0.88rem; line-height: 1.6;">
-                                    The VIN can be found: 1) On the metal plate or sticker located on the driver/passenger side B-pillar door frame, 2) Stamped onto the engine bay firewall under the bonnet, 3) Visible at the lower corner of the front windshield on the driver's side, and 4) Printed on your dealership proforma invoice, insurance policy, and Registration Certificate (RC).
+                                    Look on: 1) The black compliance plate/sticker on the driver or passenger B-pillar door frame, 2) Stamped onto the engine bay firewall under the bonnet, 3) Under the driver seat carpet flap (Tata, Hyundai, Kia), 4) Front windshield driver-side corner, and 5) Dealer allotment proforma invoice.
                                 </p>
                             </details>
-
-                            <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer;">
-                                <summary style="font-weight: 700; color: #1E1B4B; font-size: 0.95rem;">Why is it essential to check VIN manufacturing date before delivery?</summary>
-                                <p style="margin-top: 0.6rem; color: #475569; font-size: 0.88rem; line-height: 1.6;">
-                                    Dealerships frequently try to allocate older inventory that has sat in open stockyards for months, exposed to sun, dust, and rain. Vehicles older than 3-4 months may have drained batteries, rusted brake discs, hard rubber seals, or transit touch-up paints. Decoding the VIN before registration gives you leverage to demand a fresh unit or request a pre-delivery discount.
-                                </p>
-                            </details>
-
                             <details style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer;">
                                 <summary style="font-weight: 700; color: #1E1B4B; font-size: 0.95rem;">Does VIN decoding replace a physical Pre-Delivery Inspection (PDI)?</summary>
                                 <p style="margin-top: 0.6rem; color: #475569; font-size: 0.88rem; line-height: 1.6;">
-                                    No. VIN decoding only verifies when the vehicle was built. It cannot tell you if the car suffered transit scratches, panel repainting, underbody scraping, electrical faults, or factory defects during shipping. That is why pairing VIN decoding with an independent 300+ point CARROBAAR Drive PDI is strongly recommended before signing the RTO registration form.
+                                    No. Checking the VIN guarantees you are not handed older stockyard inventory, but it cannot detect transport scratches, repainted body panels, OBD2 error codes, or missing fasteners. Always schedule a 300+ point PDI before RTO registration. We cover <a href="/car-pdi-ahmedabad" style="color: #7E22CE; font-weight: 600;">Ahmedabad</a>, <a href="/car-pdi-gandhinagar" style="color: #7E22CE; font-weight: 600;">Gandhinagar</a>, <a href="/car-pdi-vadodara" style="color: #7E22CE; font-weight: 600;">Vadodara</a>, <a href="/car-pdi-anand" style="color: #7E22CE; font-weight: 600;">Anand</a> &amp; <a href="/car-pdi-halol" style="color: #7E22CE; font-weight: 600;">Halol</a>.
                                 </p>
                             </details>
                         </div>
                     </div>
                 </div>
 
-                <!-- Customized Bottom Callout Banner for VIN Decoder Page -->
+                <!-- Bottom Callout Banner -->
                 <div class="vin-callout-banner" style="margin-top: 3.5rem; background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); border-radius: 20px; padding: 2.5rem; text-align: center; color: #FFFFFF; box-shadow: 0 15px 35px rgba(30, 27, 75, 0.25);">
-                    <h3 style="font-family: var(--ff-heading); font-size: 1.65rem; font-weight: 800; margin-bottom: 0.6rem; color: #FFFFFF !important; text-shadow: 0 2px 8px rgba(0,0,0,0.3);">
-                        Don't Take Delivery of Old or Defective Vehicles!
+                    <h3 style="font-family: var(--ff-heading); font-size: 1.65rem; font-weight: 800; margin-bottom: 0.6rem; color: #FFFFFF !important;">
+                        Don't Take Delivery of Old or Transit-Damaged Vehicles!
                     </h3>
                     <p style="max-width: 640px; margin: 0 auto 1.5rem; color: #E0E7FF !important; font-size: 0.98rem; line-height: 1.6;">
-                        Checking your VIN date is crucial, but only a 300+ point PDI catches transit scratches, electrical faults, or mechanical issues before registration. Book an expert inspection today!
+                        Once RTO registration is done, dealers cannot replace a defective car. Book an independent 300+ point PDI with paint thickness micron meter &amp; OBD2 scanner across <a href="/car-pdi-ahmedabad" style="color: #FDBA74; text-decoration: underline;">Ahmedabad</a>, <a href="/car-pdi-gandhinagar" style="color: #FDBA74; text-decoration: underline;">Gandhinagar</a>, <a href="/car-pdi-vadodara" style="color: #FDBA74; text-decoration: underline;">Vadodara</a>, <a href="/car-pdi-anand" style="color: #FDBA74; text-decoration: underline;">Anand</a> &amp; <a href="/car-pdi-halol" style="color: #FDBA74; text-decoration: underline;">Halol</a>.
                     </p>
-                    
                     <div class="cta-button-group">
                         <a href="/#contact" class="btn btn-primary btn-nav-cta" style="font-size: 0.9rem !important; padding: 0.75rem 2rem !important; height: 46px !important;">
                             <i data-lucide="check-square" style="width: 18px; height: 18px;"></i>
-                            <span>Book Independent PDI Now</span>
+                            <span>Book Independent PDI Now (₹999)</span>
                         </a>
-
-                        <a href="/sample-pdi-report" class="btn-cta-secondary">
+                        <a href="/sample-report" class="btn-cta-secondary">
                             <i data-lucide="file-text" style="width: 18px; height: 18px;"></i>
                             <span>Check Sample Report</span>
                         </a>
-
                         <a href="/vin-decoding-explained" class="btn-cta-secondary">
                             <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
                             <span>Read VIN Explained Guide</span>
@@ -521,32 +623,83 @@
     </main>
 
     <!-- Footer -->
-    <footer class="main-footer" style="background: #0F172A; color: #94A3B8; padding: 3rem 0 2rem; margin-top: 4rem;">
-        <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; border-bottom: 1px solid #1E293B; padding-bottom: 2rem;">
-            <a href="/" class="logo" style="text-decoration: none;" aria-label="CARROBAAR Drive Home">
-                <img src="assets/logo.png" alt="CARROBAAR Drive Logo" class="brand-logo-img">
-                <span class="brand-name-text" style="color: #FFFFFF;">
-                    CARROBAAR <span class="brand-badge-pdi">Drive</span>
-                </span>
-            </a>
-            <p style="font-size: 0.88rem; margin: 0;">
-                Independent Car Inspection & Consultation Services across Gujarat.
-            </p>
-            <div>
-                <a href="/" style="color: #94A3B8; text-decoration: none; margin-right: 1.25rem;">Home</a>
-                <a href="/sample-pdi-report" style="color: #94A3B8; text-decoration: none; margin-right: 1.25rem;">Sample Report</a>
-                <a href="/vin-decoder" style="color: #FFFFFF; font-weight: 700; text-decoration: none; margin-right: 1.25rem;">VIN Decoder</a>
-                <a href="/emi-calculator" style="color: #94A3B8; text-decoration: none; margin-right: 1.25rem;">EMI Calculator</a>
-                <a href="/vin-decoding-explained" style="color: #94A3B8; text-decoration: none;">VIN Guide</a>
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand-col">
+                <a href="/" class="logo" aria-label="CARROBAAR Drive Home">
+                    <img src="/assets/logo.png" alt="CARROBAAR Drive Logo" class="brand-logo-img">
+                    <span class="brand-name-text">
+                        CARROBAAR <span class="brand-badge-pdi">Drive</span>
+                    </span>
+                </a>
+                <p class="footer-pitch">
+                    100% independent car pre-delivery inspection (PDI) and automotive consultation across Gujarat. Zero dealer bias, genuine peace of mind.
+                </p>
+                <div class="social-links-footer">
+                    <a href="https://www.instagram.com/carrobaar_drive?igsh=MTNhazUyYmdhMGswcQ==" target="_blank" rel="noopener" class="social-link-icon" aria-label="Instagram">
+                        <i data-lucide="instagram"></i>
+                    </a>
+                    <a href="https://youtube.com/@carrobaardrive?si=v72OKC6c3u6mHLCJ" target="_blank" rel="noopener" class="social-link-icon" aria-label="YouTube">
+                        <i data-lucide="youtube"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/sample-report">Sample Report</a></li>
+                    <li><a href="/vin-decoder">VIN Decoder Tool</a></li>
+                    <li><a href="/emi-calculator">EMI Calculator</a></li>
+                    <li><a href="/my-story">Meet Founder Bhavya</a></li>
+                    <li><a href="/blog">Car Buyer's Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links-col">
+                <h4>Cities We Serve</h4>
+                <ul class="footer-links">
+                    <li><a href="/car-pdi-ahmedabad">Car PDI in Ahmedabad</a></li>
+                    <li><a href="/car-pdi-gandhinagar">Car PDI in Gandhinagar</a></li>
+                    <li><a href="/car-pdi-vadodara">Car PDI in Vadodara</a></li>
+                    <li><a href="/car-pdi-anand">Car PDI in Anand</a></li>
+                    <li><a href="/car-pdi-halol">Car PDI in Halol</a></li>
+                    <li><a href="/used-car-inspection-gujarat">Used Car Inspection</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact-col">
+                <h4>Contact Details</h4>
+                <ul class="footer-contact-info">
+                    <li>
+                        <i data-lucide="phone" class="footer-icon font-orange"></i>
+                        <span><a href="tel:+917498013236">+91 74980 13236</a></span>
+                    </li>
+                    <li>
+                        <i data-lucide="mail" class="footer-icon font-purple"></i>
+                        <span><a href="mailto:carobaar.drive@gmail.com">carobaar.drive@gmail.com</a></span>
+                    </li>
+                    <li>
+                        <i data-lucide="map-pin" class="footer-icon font-orange"></i>
+                        <span>Independent Car PDI in Anand, Vadodara, Ahmedabad, Gandhinagar & Halol</span>
+                    </li>
+                </ul>
+                <div class="whatsapp-btn-container">
+                    <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20want%20to%20book%20an%20inspection." target="_blank" rel="noopener" class="btn btn-whatsapp">
+                        <i data-lucide="phone-call" class="wa-btn-icon"></i>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
             </div>
         </div>
-        <div class="container" style="text-align: center; font-size: 0.8rem; margin-top: 1.5rem;">
-            &copy; 2026 CARROBAAR Drive. Buy Better, Drive Smarter. All rights reserved.
+        
+        <div class="footer-bottom text-center">
+            <p>&copy; 2026 CARROBAAR Drive. All Rights Reserved. Serving Anand, Vadodara, Ahmedabad, Gandhinagar & Halol.</p>
         </div>
     </footer>
 
-    <!-- App & VIN Decoder Scripts -->
-    <script src="app.js"></script>
-    <script src="vin-decoder.js"></script>
+    <script src="/app.js"></script>
+    <script src="/vin-decoder.js"></script>
 </body>
 </html>

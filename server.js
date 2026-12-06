@@ -83,11 +83,23 @@ app.get('/vin-decoder/maruti-suzuki', (req, res) => {
 app.get('/vin-decoder/tata-motors', (req, res) => {
     res.sendFile(path.join(__dirname, 'vin-decoder', 'tata-motors.html'));
 });
+app.get('/vin-decoder/mahindra', (req, res) => {
+    res.sendFile(path.join(__dirname, 'vin-decoder', 'mahindra.html'));
+});
 app.get('/vin-decoder/hyundai-kia', (req, res) => {
     res.sendFile(path.join(__dirname, 'vin-decoder', 'hyundai-kia.html'));
 });
+app.get('/vin-decoder/mg-motor', (req, res) => {
+    res.sendFile(path.join(__dirname, 'vin-decoder', 'mg-motor.html'));
+});
+app.get('/vin-decoder/honda-toyota', (req, res) => {
+    res.sendFile(path.join(__dirname, 'vin-decoder', 'honda-toyota.html'));
+});
+app.get('/vin-decoder/skoda-vw', (req, res) => {
+    res.sendFile(path.join(__dirname, 'vin-decoder', 'skoda-vw.html'));
+});
 app.get('/vin-decoder/mg-mahindra', (req, res) => {
-    res.sendFile(path.join(__dirname, 'vin-decoder', 'mg-mahindra.html'));
+    res.redirect(301, '/vin-decoder/mahindra');
 });
 
 app.get('/sample-pdi-report', (req, res) => {

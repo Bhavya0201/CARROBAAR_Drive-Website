@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/vin-decoder/mg-mahindra",
+      "destination": "/vin-decoder/mahindra",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

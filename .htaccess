@@ -11,6 +11,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 
 # Redirect legacy /sample-pdi-report to clean /sample-report
 RewriteRule ^sample-pdi-report(\.html)?/?$ /sample-report [R=301,L]
+RewriteRule ^vin-decoder/mg-mahindra(\.html)?/?$ /vin-decoder/mahindra [R=301,L]
 
 # 2. Redirect any /page.html URL to clean extensionless /page URL (except blog & vin-decoder subpages)
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+)\.html\ HTTP/

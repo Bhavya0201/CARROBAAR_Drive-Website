@@ -168,7 +168,7 @@
         '6': 2006, '7': 2007, '8': 2008, '9': 2009, '0': 2010
     };
 
-    // Standard Month Mapping
+    // Standard Month Mapping (Matches VIN Decoder.csv Indian OEM rules)
     const MONTH_MAP = {
         'A': 'January',
         'B': 'February',
@@ -182,6 +182,8 @@
         'K': 'October',
         'L': 'November',
         'M': 'December',
+        'N': 'November',
+        'P': 'December',
         '1': 'January',
         '2': 'February',
         '3': 'March',
@@ -193,9 +195,7 @@
         '9': 'September',
         '0': 'October',
         'X': 'October',
-        'O': 'October',
-        'N': 'November',
-        'D': 'December'
+        'O': 'October'
     };
 
     // Initialize VIN Decoder DOM events
@@ -244,20 +244,9 @@
             renderVinPreview(val);
         });
 
-        // Intercept decode request when signed out vs signed in
+        // Decode immediately with ZERO login gate
         function handleDecodeRequest(e) {
             if (e) e.preventDefault();
-            const isVerified = localStorage.getItem("carrobaar_google_verified") === "true";
-            if (!isVerified) {
-                if (typeof window.openLeadModal === 'function') {
-                    window.openLeadModal(
-                        "Sign In / Sign Up to Decode VIN",
-                        "Create a free account or sign in with Google to unlock live 17-digit VIN decoding for all vehicle makes.",
-                        { triggerDownload: false }
-                    );
-                }
-                return;
-            }
             decodeVin(false);
         }
 
@@ -272,53 +261,61 @@
             decodeBtn.addEventListener("click", handleDecodeRequest);
         }
 
-        const unlockBtn = document.getElementById("btn-banner-unlock-vin");
-        if (unlockBtn) {
-            unlockBtn.addEventListener("click", () => {
-                if (typeof window.openLeadModal === 'function') {
-                    window.openLeadModal(
-                        "Sign In / Sign Up to Decode VIN",
-                        "Create a free account or sign in with Google to unlock live 17-digit VIN decoding for all vehicle makes.",
-                        { triggerDownload: false }
-                    );
+        if (brandSelect) {
+            brandSelect.addEventListener("change", () => {
+                renderVinPreview(vinInput.value.trim().toUpperCase());
+                if (vinInput.value.trim().length >= 17) {
+                    decodeVin(false);
                 }
             });
         }
+
+        // Support 1-click sample VIN chips
+        document.querySelectorAll(".vin-sample-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                const sampleVin = (chip.getAttribute("data-vin") || "").toUpperCase();
+                const sampleBrand = chip.getAttribute("data-brand") || "auto";
+                if (brandSelect && brandSelect.querySelector(`option[value="${sampleBrand}"]`)) {
+                    brandSelect.value = sampleBrand;
+                }
+                vinInput.value = sampleVin;
+                if (charCount) {
+                    charCount.textContent = `${sampleVin.length} / 17+`;
+                    charCount.classList.add("valid-length");
+                }
+                const hint = document.getElementById("brand-autodetect-hint");
+                if (hint) hint.style.display = "none";
+                renderVinPreview(sampleVin);
+                decodeVin(false);
+            });
+        });
 
         if (resetBtn) {
             resetBtn.addEventListener("click", resetVinForm);
         }
 
-        function checkAuthStateAndInit() {
-            const isVerified = localStorage.getItem("carrobaar_google_verified") === "true";
-            const previewBanner = document.getElementById("vin-preview-banner");
+        function initVinDecoderState() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramBrand = urlParams.get("brand");
+            const defaultBrand = (brandSelect && brandSelect.getAttribute("data-default-brand")) || paramBrand;
+            if (brandSelect && defaultBrand && brandSelect.querySelector(`option[value="${defaultBrand}"]`)) {
+                brandSelect.value = defaultBrand;
+            }
 
-            if (!isVerified) {
-                if (previewBanner) previewBanner.style.display = "flex";
-                // Pre-fill sample preview VIN to show how output looks
-                if (!vinInput.value || vinInput.value === "MAT622112P3M12345") {
-                    vinInput.value = "MAT622112P3M12345";
-                    if (charCount) {
-                        charCount.textContent = "17 / 17+";
-                        charCount.classList.add("valid-length");
-                    }
-                    renderVinPreview("MAT622112P3M12345");
-                    decodeVin(true); // true = preview mode
+            const sampleAttr = vinInput.getAttribute("data-sample-vin");
+            const initialVin = sampleAttr || "MA3JMTB1SSCC74788";
+            if (!vinInput.value) {
+                vinInput.value = initialVin;
+                if (charCount) {
+                    charCount.textContent = `${initialVin.length} / 17+`;
+                    charCount.classList.add("valid-length");
                 }
-            } else {
-                if (previewBanner) previewBanner.style.display = "none";
-                if (vinInput.value === "MAT622112P3M12345") {
-                    resetVinForm();
-                }
+                renderVinPreview(initialVin);
+                decodeVin(true);
             }
         }
 
-        window.addEventListener("carrobaar_auth_changed", () => {
-            checkAuthStateAndInit();
-        });
-
-        // Initialize state
-        checkAuthStateAndInit();
+        initVinDecoderState();
 
         function resetVinForm() {
             if (vinInput) vinInput.value = "";
@@ -496,7 +493,7 @@
                         freshnessBadge.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Moderate Stock (~1 Year Old)`;
                     } else {
                         freshnessBadge.className = "freshness-badge old-stock";
-                        freshnessBadge.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Older Stock (${yearDiff} Years Old - Thorough PDI Advised)`;
+                        freshnessBadge.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Older Stock (${yearDiff} Years Old - Thorough PDI Advised)`;
                     }
                 } else {
                     freshnessBadge.className = "freshness-badge neutral-stock";
@@ -504,8 +501,31 @@
                 }
             }
 
-            const placeholderEl = document.getElementById("res-placeholder-card");
+            // Dynamic Post-Decode PDI Conversion CTA
             const activeResultEl = document.getElementById("res-active-content");
+            let postDecodeCta = document.getElementById("res-pdi-cta-box");
+            if (activeResultEl && !postDecodeCta) {
+                postDecodeCta = document.createElement("div");
+                postDecodeCta.id = "res-pdi-cta-box";
+                postDecodeCta.style.cssText = "margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 12px; background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%); border: 1px solid #FDBA74; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; text-align: left;";
+                activeResultEl.appendChild(postDecodeCta);
+            }
+            if (postDecodeCta) {
+                const isOld = typeof res.year === 'number' && (currentYear - res.year) >= 1;
+                postDecodeCta.innerHTML = `
+                    <div style="flex: 1; min-width: 190px;">
+                        <div style="font-size: 0.78rem; font-weight: 800; color: #C2410C; text-transform: uppercase;">
+                            ${isOld ? '⚠️ Stockyard Age Detected' : '🛡️ Next Step Before Delivery'}
+                        </div>
+                        <div style="font-size: 0.84rem; color: #431407; line-height: 1.4;">
+                            ${isOld ? 'Verify yard wear, battery health & repainted panels with a 300+ pt PDI.' : 'Confirm zero transit scratches, paint repaints or ECU faults before registration.'}
+                        </div>
+                    </div>
+                    <a href="/#contact" class="btn btn-primary btn-sm" style="white-space: nowrap; font-size: 0.8rem; padding: 0.5rem 0.95rem;">Book ₹999 PDI →</a>
+                `;
+            }
+
+            const placeholderEl = document.getElementById("res-placeholder-card");
 
             if (placeholderEl) placeholderEl.style.display = "none";
             if (activeResultEl) {
@@ -527,7 +547,7 @@
             }
         }
 
-        // Initial preview render
-        renderVinPreview("");
+        // Render boxes matching current input value
+        renderVinPreview(vinInput.value || "");
     });
 })();
