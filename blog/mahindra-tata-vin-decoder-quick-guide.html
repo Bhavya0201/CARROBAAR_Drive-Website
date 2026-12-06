@@ -60,18 +60,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which digit gives the month in a Mahindra or Tata VIN?",
+          "name": "Which character gives the production month in a Mahindra or Tata VIN?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For both Mahindra and Tata Motors in India, the 10th digit is the manufacturing year and the 12th digit is the manufacturing month."
+            "text": "In both Mahindra (MA1/MAH) and Tata Motors (MAT/MBH) cars in India, the 10th character is the manufacturing year and the 12th character is the manufacturing month."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Tata.ev (Nexon EV, Punch EV, Curvv EV) follow the same rule?",
+          "name": "What does the 11th character in a Mahindra VIN stand for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, Tata electric vehicles follow the same 10th-digit year and 12th-digit month system."
+            "text": "The 11th character in a Mahindra chassis number identifies the manufacturing plant code (for example Chakan, Nashik, or Zaheerabad), not the month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find the VIN stamped inside a Tata Nexon, Punch, or Harrier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Slide the driver's seat all the way back, lift the small rectangular velcro flap in the floor carpet, and read the 17-digit code embossed directly on the frame."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Tata.ev cars like Nexon.ev, Punch.ev, and Curvv.ev use the same code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Tata electric models follow the exact same 10th-digit year and 12th-digit month system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why might a Mahindra dealer allot a 4-month-old Scorpio-N or XUV700?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High waiting-list SUVs sometimes come from cancelled customer loans or stockyard demo transfers. Always decode the 12th character before paying road tax."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you scan Mahindra &amp; Tata ADAS / electronics during PDI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, our engineers plug in a bi-directional OBD2 scanner to check for stored airbag, ABS, sensor, or low-voltage ECU codes before delivery."
           }
         }
       ]
@@ -183,9 +215,9 @@
                     <ul class="toc-list">
                         <li><a href="#where" class="toc-link">1. Where to Find Your VIN</a></li>
 <li><a href="#two-step" class="toc-link">2. The 2-Step Decode Rule</a></li>
-<li><a href="#live-tool" class="toc-link">3. Run Your Mahindra / Tata VIN</a></li>
+<li><a href="#live-tool" class="toc-link">3. Run Mahindra / Tata Tool</a></li>
 
-                        <li><a href="#faq" class="toc-link">Quick FAQs</a></li>
+                        <li><a href="#faq" class="toc-link">Frequently Asked Questions</a></li>
                     </ul>
                 </div>
             </aside>
@@ -193,29 +225,28 @@
             <article class="article-content">
 
                 <p style="font-size: 1.05rem; font-weight: 500; color: #1E1B4B;">
-                    Waiting months for a <strong>Scorpio-N, XUV700, Thar Roxx, Nexon, or Punch</strong>? When your dealer calls to say "Your car is allotted," <strong>let's decode that chassis number in 2 quick steps</strong> to verify you aren't getting a cancelled yard unit.
+                    Waiting months for a <strong>Scorpio-N, XUV700, Thar Roxx, Nexon, or Punch</strong>? When your dealer calls to say "Your SUV is allotted," <strong>let's decode that chassis number in 2 quick steps</strong> to confirm it isn't someone else's rejected yard car.
                 </p>
 
                 <h2 id="where">Step 1: Let's Locate the Stamped VIN</h2>
                 <ul>
-                    <li><strong>Tata Motors (<code>MAT</code> / <code>MBH</code>):</strong> Slide the driver's seat all the way back, lift the small velcro carpet flap on the floor, or check the driver door B-pillar sticker.</li>
+                    <li><strong>Tata Motors (<code>MAT</code> / <code>MBH</code>):</strong> Slide the driver's seat back, lift the small velcro carpet flap on the floor, or check the driver B-pillar sticker.</li>
                     <li><strong>Mahindra (<code>MA1</code> / <code>MAH</code>):</strong> Look through the front right wheel well onto the chassis frame rail (Scorpio-N, Thar, Bolero) or check the passenger door sill plate.</li>
                 </ul>
 
                 <h2 id="two-step">Step 2: Apply the Shared 10th + 12th Character Rule</h2>
-                <p>Great news—both Mahindra and Tata use the exact same positions! Let's read characters <strong>#10</strong> and <strong>#12</strong> from left to right:</p>
+                <p>Both Mahindra and Tata use the exact same positions! Let's read characters <strong>#10</strong> and <strong>#12</strong> from left to right:</p>
                 <div style="background: #F8FAFC; border-left: 4px solid #F97316; padding: 1rem 1.25rem; border-radius: 0 12px 12px 0; margin: 1rem 0;">
                     <p style="margin: 0 0 0.5rem;"><strong>Example Mahindra VIN:</strong> <code>MA1TA2MH2<strong>S</strong>2<strong>C</strong>12345</code></p>
                     <ul style="margin: 0; padding-left: 1.2rem;">
                         <li><strong>10th Character = <code>S</code></strong> &rarr; Year <strong>2025</strong> (<code>R</code>=2024, <code>T</code>=2026)</li>
-                        <li><strong>12th Character = <code>C</code></strong> &rarr; Month <strong>March</strong> (<code>A</code>=Jan, <code>B</code>=Feb, <code>C</code>=Mar, <code>D</code>=Apr … <code>M</code>=Dec; note <code>I</code> is skipped)</li>
+                        <li><strong>12th Character = <code>C</code></strong> &rarr; Month <strong>March</strong> (<code>A</code>=Jan, <code>B</code>=Feb, <code>C</code>=Mar, <code>D</code>=Apr … <code>M</code>=Dec)</li>
                     </ul>
                 </div>
 
-                <h2 id="live-tool">Step 3: Let's Run It Through Our Mahindra / Tata Tool</h2>
-                <p>No need to count boxes on your phone screen—enter your <code>MA1</code> or <code>MAT</code> number right here:</p>
-
-                
+                <h2 id="live-tool">Step 3: Let's Run Your SUV's VIN Instantly</h2>
+                <p>No need to squint and count boxes—paste your <code>MA1</code> or <code>MAT</code> code below:</p>
+            
                 <!-- Seamless Inline VIN Decoder Launcher Widget -->
                 <div class="blog-tool-widget" style="background: linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 100%); border: 2px solid rgba(126, 34, 206, 0.25); border-radius: 16px; padding: 1.5rem; margin: 1.75rem 0; box-shadow: 0 8px 24px rgba(126, 34, 206, 0.08);">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
@@ -225,91 +256,122 @@
                             </span>
                             <div>
                                 <span style="font-size: 0.72rem; font-weight: 800; color: #7E22CE; text-transform: uppercase; letter-spacing: 0.6px; display: block;">Free Utility • Zero Login</span>
-                                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #1E1B4B;">Let's Decode Your Mahindra / Tata VIN Right Now</h3>
+                                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #1E1B4B;">Let's Decode Your Mahindra / Tata VIN</h3>
                             </div>
                         </div>
-                        <span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 3px 10px; border-radius: 999px;">⚡ Under 2 Secs</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 3px 10px; border-radius: 999px;">🚙 MA1 / MAT Ready</span>
                     </div>
                     <form action="/vin-decoder/mahindra" method="GET" style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                        <input type="text" name="vin" placeholder="Paste your 17-digit VIN (e.g. MA1TA2MH2S2C12345)" maxlength="20" style="flex: 1; min-width: 210px; height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: monospace; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #1E1B4B; background: #fff;">
+                        <input type="text" name="vin" placeholder="Paste chassis code (e.g. MA1TA2MH2S2C12345)" maxlength="20" style="flex: 1; min-width: 210px; height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: monospace; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #1E1B4B; background: #fff;">
                         <button type="submit" class="btn btn-primary" style="height: 44px; padding: 0 1.25rem; white-space: nowrap; font-weight: 700; border-radius: 10px; cursor: pointer;">
                             Decode VIN Now →
                         </button>
                     </form>
-                    <p style="font-size: 0.8rem; color: #64748B; margin: 0.6rem 0 0;">
-                        Opens our instant Indian chassis decoder with exact production month, year &amp; stockyard age.
-                    </p>
                 </div>
 
-
-                <p style="font-size: 0.9rem; color: #475569;">Buying a Tata car? You can also jump directly to our dedicated <a href="/vin-decoder/tata-motors" style="color: #7E22CE; font-weight: 700;">Tata Motors VIN Decoder →</a></p>
-
-                
-                <!-- Seamless EMI Calculator Visual Integration -->
+                <p style="font-size: 0.9rem; color: #475569;">Buying a Tata? Open the dedicated <a href="/vin-decoder/tata-motors" style="color: #7E22CE; font-weight: 700;">Tata Motors VIN Decoder →</a></p>
+            
+                <!-- Topic-Specific EMI Calculator Visual Card -->
                 <div style="background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); border: 1.5px solid #FDBA74; border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.75rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 0.9rem; flex: 1; min-width: 240px;">
                         <div style="width: 46px; height: 46px; border-radius: 12px; background: #FF6B00; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <i data-lucide="calculator" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <span style="font-size: 0.72rem; font-weight: 800; color: #EA580C; text-transform: uppercase; letter-spacing: 0.5px;">Smart Money Check</span>
-                            <h4 style="margin: 0.1rem 0 0.25rem; font-size: 1.05rem; font-weight: 800; color: #1E1B4B;">Dealer Offering a Discount on an Older Stock Car?</h4>
-                            <p style="margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.45;">
-                                Let's run the math first! Compare your exact monthly EMI &amp; total interest saved with our free Car Loan &amp; Prepayment Planner.
-                            </p>
+                            <span style="font-size: 0.72rem; font-weight: 800; color: #EA580C; text-transform: uppercase; letter-spacing: 0.5px;">SUV Loan Reality Check</span>
+                            <h4 style="margin: 0.1rem 0 0.25rem; font-size: 1.05rem; font-weight: 800; color: #1E1B4B;">Financing a ₹15–25 Lakh SUV? Watch Out for 'Flat Rate' Quotes</h4>
+                            <p style="margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.45;">Showroom executives often quote flat interest rates that cost ₹60,000+ more than bank reducing-balance loans. Let's check your true reducing EMI before signing.</p>
                         </div>
                     </div>
                     <a href="/emi-calculator" class="btn btn-secondary" style="background: #1E1B4B; color: #fff; padding: 0.65rem 1.2rem; border-radius: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 0.86rem;">
-                        Calculate EMI &amp; Savings →
+                        Verify SUV Loan EMI →
                     </a>
                 </div>
 
-                
-                <!-- Seamless Independent PDI CTA Visual Card -->
+                <!-- Topic-Specific Independent PDI Visual Card -->
                 <div class="blog-internal-pdi-card" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; border-radius: 16px; padding: 1.75rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(30, 27, 75, 0.22);">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
-                        <span style="background: #F97316; color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Before You Pay RTO Tax</span>
-                        <span style="color: #C4B5FD; font-size: 0.82rem; font-weight: 600;">300+ Point Audit • Digital Report in 3 Hrs</span>
+                        <span style="background: #F97316; color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">SUV Quality Audit</span>
+                        <span style="color: #C4B5FD; font-size: 0.82rem; font-weight: 600;">Paint Microns + ADAS / OBD2 Diagnostics</span>
                     </div>
-                    <h3 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin: 0 0 0.55rem;">
-                        Let's Inspect Your Car With Paint Depth &amp; OBD2 Scanners First
-                    </h3>
-                    <p style="color: #E2E8F0; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.2rem;">
-                        A VIN check confirms manufacturing month—our on-site Pre-Delivery Inspection catches transit repaints, electrical faults, and yard wear before registration in <a href="/car-pdi-ahmedabad" style="color: #FDBA74; text-decoration: underline;">Ahmedabad</a>, <a href="/car-pdi-gandhinagar" style="color: #FDBA74; text-decoration: underline;">Gandhinagar</a>, <a href="/car-pdi-vadodara" style="color: #FDBA74; text-decoration: underline;">Vadodara</a>, <a href="/car-pdi-anand" style="color: #FDBA74; text-decoration: underline;">Anand</a> &amp; <a href="/car-pdi-halol" style="color: #FDBA74; text-decoration: underline;">Halol</a>.
-                    </p>
+                    <h3 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin: 0 0 0.55rem;">High-Demand Tata &amp; Mahindra SUVs Need Panel-Gap &amp; Software Checks</h3>
+                    <p style="color: #E2E8F0; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.2rem;">We inspect tailgate alignment, underbody cladding fasteners, factory paint micron variance, and ECU trouble codes on-site in <a href='/car-pdi-ahmedabad' style='color:#FDBA74;text-decoration:underline;'>Ahmedabad</a>, <a href='/car-pdi-gandhinagar' style='color:#FDBA74;text-decoration:underline;'>Gandhinagar</a>, <a href='/car-pdi-vadodara' style='color:#FDBA74;text-decoration:underline;'>Vadodara</a>, <a href='/car-pdi-anand' style='color:#FDBA74;text-decoration:underline;'>Anand</a> &amp; <a href='/car-pdi-halol' style='color:#FDBA74;text-decoration:underline;'>Halol</a>.</p>
                     <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-                        <a href="/#contact" class="btn btn-primary btn-sm" style="background: #F97316; color: #fff; padding: 0.6rem 1.25rem; font-weight: 700; border-radius: 8px; text-decoration: none;">Book ₹999 PDI Now</a>
-                        <a href="/sample-report" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; padding: 0.6rem 1.2rem; font-weight: 600; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);">View Sample Report</a>
-                        <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20decoded%20my%20VIN%20and%20want%20to%20book%20a%20PDI." target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="background: rgba(16,185,129,0.2); color: #A7F3D0; padding: 0.6rem 1.2rem; font-weight: 700; border-radius: 8px; text-decoration: none; border: 1px solid rgba(110,231,183,0.4);">WhatsApp Inspector</a>
+                        <a href="/#contact" class="btn btn-primary btn-sm" style="background: #F97316; color: #fff; padding: 0.6rem 1.25rem; font-weight: 700; border-radius: 8px; text-decoration: none;">Book SUV PDI Check</a>
+                        <a href="/sample-report" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; padding: 0.6rem 1.2rem; font-weight: 600; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);">Inspect Sample Report</a>
+                        <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20just%20checked%20my%20car%20VIN%20and%20need%20a%20PDI." target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="background: rgba(16,185,129,0.2); color: #A7F3D0; padding: 0.6rem 1.2rem; font-weight: 700; border-radius: 8px; text-decoration: none; border: 1px solid rgba(110,231,183,0.4);">WhatsApp Inspector</a>
                     </div>
                 </div>
 
-        
 
-                <!-- Quick FAQs -->
+                <!-- Expanded FAQs -->
                 <div class="article-faq-section" id="faq">
-                    <h2 style="margin-top: 2rem;">Quick Questions Answered</h2>
+                    <h2 style="margin-top: 2rem;">Frequently Asked Questions</h2>
                     <div class="faq-accordion-group">
                         
                         <div class="faq-item">
                             <button class="faq-question" type="button">
-                                <span>Which digit gives the month in a Mahindra or Tata VIN?</span>
+                                <span>Which character gives the production month in a Mahindra or Tata VIN?</span>
                                 <i data-lucide="chevron-down" class="faq-icon"></i>
                             </button>
                             <div class="faq-answer">
                                 <div class="faq-answer-inner">
-                                    <p>For both Mahindra and Tata Motors in India, the 10th digit is the manufacturing year and the 12th digit is the manufacturing month.</p>
+                                    <p>In both Mahindra (MA1/MAH) and Tata Motors (MAT/MBH) cars in India, the 10th character is the manufacturing year and the 12th character is the manufacturing month.</p>
                                 </div>
                             </div>
                         </div>
                         <div class="faq-item">
                             <button class="faq-question" type="button">
-                                <span>Does Tata.ev (Nexon EV, Punch EV, Curvv EV) follow the same rule?</span>
+                                <span>What does the 11th character in a Mahindra VIN stand for?</span>
                                 <i data-lucide="chevron-down" class="faq-icon"></i>
                             </button>
                             <div class="faq-answer">
                                 <div class="faq-answer-inner">
-                                    <p>Yes, Tata electric vehicles follow the same 10th-digit year and 12th-digit month system.</p>
+                                    <p>The 11th character in a Mahindra chassis number identifies the manufacturing plant code (for example Chakan, Nashik, or Zaheerabad), not the month.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Where do I find the VIN stamped inside a Tata Nexon, Punch, or Harrier?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Slide the driver's seat all the way back, lift the small rectangular velcro flap in the floor carpet, and read the 17-digit code embossed directly on the frame.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Do Tata.ev cars like Nexon.ev, Punch.ev, and Curvv.ev use the same code?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Yes! Tata electric models follow the exact same 10th-digit year and 12th-digit month system.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Why might a Mahindra dealer allot a 4-month-old Scorpio-N or XUV700?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>High waiting-list SUVs sometimes come from cancelled customer loans or stockyard demo transfers. Always decode the 12th character before paying road tax.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Can you scan Mahindra &amp; Tata ADAS / electronics during PDI?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Yes, our engineers plug in a bi-directional OBD2 scanner to check for stored airbag, ABS, sensor, or low-voltage ECU codes before delivery.</p>
                                 </div>
                             </div>
                         </div>

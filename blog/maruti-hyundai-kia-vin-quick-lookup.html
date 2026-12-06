@@ -60,18 +60,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why did my Hyundai dealer share only 17 digits instead of 19?",
+          "name": "Why does a Hyundai Creta or Venue VIN have 19 characters in India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tax invoices and Form 22 display the full 19-character code ending with the month letter, while CRM booking screens sometimes truncate it to 17 digits. Ask for a quick photo of the B-pillar sticker."
+            "text": "Hyundai Motor India adds a 2-character factory suffix after the standard 17 digits, putting the manufacturing month code at the 19th position."
           }
         },
         {
           "@type": "Question",
-          "name": "Are Maruti Nexa and Arena VINs decoded the same way?",
+          "name": "Where do I find the 19th digit of my Hyundai car if it isn't on the invoice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes—Grand Vitara, Fronx, Baleno, Brezza, and Swift all use the MA3 prefix with Year at 10th and Month at 11th position."
+            "text": "Open the front door and check the black compliance sticker on the B-pillar—it prints the complete 19-character VIN ending with an alphabet A–M."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I read a Maruti Suzuki Nexa vs Arena VIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both Nexa (Baleno, Grand Vitara, Fronx) and Arena (Swift, Brezza, Dzire) start with MA3 and use the 10th digit for Year and 11th digit for Month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Kia Seltos or Sonet use 17 or 19 digits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kia India uses 17 characters starting with MZK (or KNA), where the 10th digit is Year and 11th digit is Month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is letter 'M' December on Maruti, Hyundai, and Kia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Because the letter 'I' is skipped, the 12 month codes run sequentially A, B, C, D, E, F, G, H, J, K, L, M."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you inspect on high-tech Hyundai &amp; Kia deliveries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Along with micron paint readings on every panel, we test ADAS radar/camera readiness, ventilated seats, TPMS, sunroof drainage seals, and OBD2 sensor logs."
           }
         }
       ]
@@ -170,7 +202,7 @@
             <div class="article-hero-img-wrapper">
                 <img src="/assets/blog_maruti_hyundai_vin.jpg" alt="Macro close-up of a black Indian car VIN identification sticker mounted on a silver car B-pillar" width="1200" height="675">
             </div>
-            <p class="visual-descriptor-caption">Hyundai India often uses a 19-character code on its B-pillar sticker, while Maruti and Kia stick to 17 characters.</p>
+            <p class="visual-descriptor-caption">Hyundai India uses a 19-character code on its B-pillar sticker, while Maruti and Kia stick to 17 characters.</p>
         </div>
 
         <div class="container article-layout">
@@ -182,10 +214,10 @@
                     </h4>
                     <ul class="toc-list">
                         <li><a href="#spot-diff" class="toc-link">1. 17-Digit vs 19-Digit Rule</a></li>
-<li><a href="#cheat-card" class="toc-link">2. Quick Brand Lookup Card</a></li>
-<li><a href="#instant-check" class="toc-link">3. Decode Your Car Instantly</a></li>
+<li><a href="#cheat-card" class="toc-link">2. Quick Month Code Card</a></li>
+<li><a href="#instant-check" class="toc-link">3. Decode All 3 Instantly</a></li>
 
-                        <li><a href="#faq" class="toc-link">Quick FAQs</a></li>
+                        <li><a href="#faq" class="toc-link">Frequently Asked Questions</a></li>
                     </ul>
                 </div>
             </aside>
@@ -193,14 +225,14 @@
             <article class="article-content">
 
                 <p style="font-size: 1.05rem; font-weight: 500; color: #1E1B4B;">
-                    Buying a <strong>Swift, Brezza, Baleno, Creta, Venue, Seltos, or Sonet</strong>? Many buyers get stuck because Hyundai uses 19 characters while Maruti and Kia use 17. <strong>Let's work through all three in 60 seconds!</strong>
+                    Buying a <strong>Swift, Brezza, Baleno, Creta, Venue, Seltos, or Sonet</strong>? Many Indian buyers get stuck because Hyundai prints 19 characters while Maruti and Kia use 17. <strong>Let's explore all three in one quick master sheet!</strong>
                 </p>
 
-                <h2 id="spot-diff">Step 1: Let's Separate the 3 Brand Rules</h2>
+                <h2 id="spot-diff">Step 1: Let's Compare the 3 Brand Rules</h2>
                 <div style="overflow-x: auto; margin: 1rem 0;">
                     <table class="vin-structure-table" style="margin-top: 0;">
                         <thead>
-                            <tr><th>Manufacturer</th><th>WMI Start</th><th>Total Length</th><th>Year Char</th><th>Month Char</th></tr>
+                            <tr><th>Manufacturer</th><th>WMI Start</th><th>Length</th><th>Year Char</th><th>Month Char</th></tr>
                         </thead>
                         <tbody>
                             <tr><td><strong>Maruti Suzuki</strong></td><td><code>MA3</code></td><td>17 Digits</td><td><strong>10th</strong></td><td><strong>11th</strong></td></tr>
@@ -209,9 +241,9 @@
                         </tbody>
                     </table>
                 </div>
-                <p style="font-size: 0.85rem; color: #64748B;">*Note: Only the 19-digit Hyundai VIN on your B-pillar sticker or tax invoice shows the 19th month letter. If your dealer only texts 17 digits, ask for a photo of the B-pillar black sticker.</p>
+                <p style="font-size: 0.85rem; color: #64748B;">*Pro Tip: If your Hyundai dealer only texts you 17 digits, ask for a quick photo of the black B-pillar door sticker or Form 22—those carry the 19th month letter!</p>
 
-                <h2 id="cheat-card">Step 2: Quick Month Letter Card (A to M)</h2>
+                <h2 id="cheat-card">Step 2: Quick Month Code Card (A to M)</h2>
                 <p>Let's match that 11th (Maruti/Kia) or 19th (Hyundai) letter against this cheat sheet:</p>
                 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; font-size: 0.85rem; background: #F8FAFC; padding: 1rem; border-radius: 12px; border: 1px solid #E2E8F0; text-align: center; margin-bottom: 1.5rem;">
                     <div><strong>A</strong> = Jan</div><div><strong>B</strong> = Feb</div><div><strong>C</strong> = Mar</div><div><strong>D</strong> = Apr</div>
@@ -219,10 +251,9 @@
                     <div><strong>J</strong> = Sep</div><div><strong>K</strong> = Oct</div><div><strong>L</strong> = Nov</div><div><strong>M</strong> = Dec</div>
                 </div>
 
-                <h2 id="instant-check">Step 3: Let's Decode Yours Now</h2>
-                <p>Paste either your 17-digit Maruti/Kia VIN or your 19-digit Hyundai VIN below—our decoder detects the brand rule automatically:</p>
-
-                
+                <h2 id="instant-check">Step 3: Let's Decode Your Maruti, Hyundai, or Kia Now</h2>
+                <p>Paste either your 17-digit or 19-digit VIN below—our tool auto-detects <code>MA3</code>, <code>MAL</code>, and <code>MZK</code> instantly:</p>
+            
                 <!-- Seamless Inline VIN Decoder Launcher Widget -->
                 <div class="blog-tool-widget" style="background: linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 100%); border: 2px solid rgba(126, 34, 206, 0.25); border-radius: 16px; padding: 1.5rem; margin: 1.75rem 0; box-shadow: 0 8px 24px rgba(126, 34, 206, 0.08);">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
@@ -232,91 +263,122 @@
                             </span>
                             <div>
                                 <span style="font-size: 0.72rem; font-weight: 800; color: #7E22CE; text-transform: uppercase; letter-spacing: 0.6px; display: block;">Free Utility • Zero Login</span>
-                                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #1E1B4B;">Let's Decode Your Maruti / Hyundai / Kia VIN Right Now</h3>
+                                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #1E1B4B;">Let's Decode Your Maruti / Hyundai / Kia VIN</h3>
                             </div>
                         </div>
-                        <span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 3px 10px; border-radius: 999px;">⚡ Under 2 Secs</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 3px 10px; border-radius: 999px;">⚡ 17 &amp; 19-Char Supported</span>
                     </div>
                     <form action="/vin-decoder/hyundai-kia" method="GET" style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                        <input type="text" name="vin" placeholder="Paste your 17-digit VIN (e.g. MALBM51BLRM123456E)" maxlength="20" style="flex: 1; min-width: 210px; height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: monospace; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #1E1B4B; background: #fff;">
+                        <input type="text" name="vin" placeholder="Paste chassis code (e.g. MALBM51BLRM123456E)" maxlength="20" style="flex: 1; min-width: 210px; height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: monospace; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #1E1B4B; background: #fff;">
                         <button type="submit" class="btn btn-primary" style="height: 44px; padding: 0 1.25rem; white-space: nowrap; font-weight: 700; border-radius: 10px; cursor: pointer;">
                             Decode VIN Now →
                         </button>
                     </form>
-                    <p style="font-size: 0.8rem; color: #64748B; margin: 0.6rem 0 0;">
-                        Opens our instant Indian chassis decoder with exact production month, year &amp; stockyard age.
-                    </p>
                 </div>
 
-
-                <p style="font-size: 0.9rem; color: #475569;">Driving a Maruti Suzuki? Jump straight to our <a href="/vin-decoder/maruti-suzuki" style="color: #7E22CE; font-weight: 700;">Maruti Suzuki VIN Decoder →</a></p>
-
-                
-                <!-- Seamless EMI Calculator Visual Integration -->
-                <div style="background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); border: 1.5px solid #FDBA74; border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.75rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;">
+                <p style="font-size: 0.9rem; color: #475569;">Buying a Maruti Arena or Nexa model? Try our dedicated <a href="/vin-decoder/maruti-suzuki" style="color: #7E22CE; font-weight: 700;">Maruti Suzuki VIN Decoder →</a></p>
+            
+                <!-- Topic-Specific EMI Calculator Visual Card -->
+                <div style="background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%); border: 1.5px solid #86EFAC; border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.75rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 0.9rem; flex: 1; min-width: 240px;">
-                        <div style="width: 46px; height: 46px; border-radius: 12px; background: #FF6B00; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <div style="width: 46px; height: 46px; border-radius: 12px; background: #059669; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <i data-lucide="calculator" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <span style="font-size: 0.72rem; font-weight: 800; color: #EA580C; text-transform: uppercase; letter-spacing: 0.5px;">Smart Money Check</span>
-                            <h4 style="margin: 0.1rem 0 0.25rem; font-size: 1.05rem; font-weight: 800; color: #1E1B4B;">Dealer Offering a Discount on an Older Stock Car?</h4>
-                            <p style="margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.45;">
-                                Let's run the math first! Compare your exact monthly EMI &amp; total interest saved with our free Car Loan &amp; Prepayment Planner.
-                            </p>
+                            <span style="font-size: 0.72rem; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.5px;">Variant Upgrade Math</span>
+                            <h4 style="margin: 0.1rem 0 0.25rem; font-size: 1.05rem; font-weight: 800; color: #1E1B4B;">Torn Between Brezza vs Creta or Base vs Top Trim?</h4>
+                            <p style="margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.45;">Let's see the real monthly difference! Stepping up ₹1.5 Lakh for safety features or a sunroof might add less than ₹3,000/month—check exact numbers before deciding.</p>
                         </div>
                     </div>
                     <a href="/emi-calculator" class="btn btn-secondary" style="background: #1E1B4B; color: #fff; padding: 0.65rem 1.2rem; border-radius: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 0.86rem;">
-                        Calculate EMI &amp; Savings →
+                        Compare Variant EMIs →
                     </a>
                 </div>
 
-                
-                <!-- Seamless Independent PDI CTA Visual Card -->
+                <!-- Topic-Specific Independent PDI Visual Card -->
                 <div class="blog-internal-pdi-card" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; border-radius: 16px; padding: 1.75rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(30, 27, 75, 0.22);">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
-                        <span style="background: #F97316; color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Before You Pay RTO Tax</span>
-                        <span style="color: #C4B5FD; font-size: 0.82rem; font-weight: 600;">300+ Point Audit • Digital Report in 3 Hrs</span>
+                        <span style="background: #F97316; color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Nexa, Arena, Hyundai &amp; Kia PDI</span>
+                        <span style="color: #C4B5FD; font-size: 0.82rem; font-weight: 600;">Carrier Scratches &amp; 360° / ADAS Verification</span>
                     </div>
-                    <h3 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin: 0 0 0.55rem;">
-                        Let's Inspect Your Car With Paint Depth &amp; OBD2 Scanners First
-                    </h3>
-                    <p style="color: #E2E8F0; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.2rem;">
-                        A VIN check confirms manufacturing month—our on-site Pre-Delivery Inspection catches transit repaints, electrical faults, and yard wear before registration in <a href="/car-pdi-ahmedabad" style="color: #FDBA74; text-decoration: underline;">Ahmedabad</a>, <a href="/car-pdi-gandhinagar" style="color: #FDBA74; text-decoration: underline;">Gandhinagar</a>, <a href="/car-pdi-vadodara" style="color: #FDBA74; text-decoration: underline;">Vadodara</a>, <a href="/car-pdi-anand" style="color: #FDBA74; text-decoration: underline;">Anand</a> &amp; <a href="/car-pdi-halol" style="color: #FDBA74; text-decoration: underline;">Halol</a>.
-                    </p>
+                    <h3 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin: 0 0 0.55rem;">Don't Miss Hidden Touch-Ups on Your New Creta, Seltos, or Brezza</h3>
+                    <p style="color: #E2E8F0; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.2rem;">High-volume dealers handle dozens of deliveries daily, making rushed transit paint touch-ups common. Book our ₹999 engineer check in <a href='/car-pdi-ahmedabad' style='color:#FDBA74;text-decoration:underline;'>Ahmedabad</a>, <a href='/car-pdi-gandhinagar' style='color:#FDBA74;text-decoration:underline;'>Gandhinagar</a>, <a href='/car-pdi-vadodara' style='color:#FDBA74;text-decoration:underline;'>Vadodara</a>, <a href='/car-pdi-anand' style='color:#FDBA74;text-decoration:underline;'>Anand</a> or <a href='/car-pdi-halol' style='color:#FDBA74;text-decoration:underline;'>Halol</a>.</p>
                     <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-                        <a href="/#contact" class="btn btn-primary btn-sm" style="background: #F97316; color: #fff; padding: 0.6rem 1.25rem; font-weight: 700; border-radius: 8px; text-decoration: none;">Book ₹999 PDI Now</a>
-                        <a href="/sample-report" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; padding: 0.6rem 1.2rem; font-weight: 600; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);">View Sample Report</a>
-                        <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20decoded%20my%20VIN%20and%20want%20to%20book%20a%20PDI." target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="background: rgba(16,185,129,0.2); color: #A7F3D0; padding: 0.6rem 1.2rem; font-weight: 700; border-radius: 8px; text-decoration: none; border: 1px solid rgba(110,231,183,0.4);">WhatsApp Inspector</a>
+                        <a href="/#contact" class="btn btn-primary btn-sm" style="background: #F97316; color: #fff; padding: 0.6rem 1.25rem; font-weight: 700; border-radius: 8px; text-decoration: none;">Book PDI Before Handover</a>
+                        <a href="/sample-report" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; padding: 0.6rem 1.2rem; font-weight: 600; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);">View Real PDI Report</a>
+                        <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20just%20checked%20my%20car%20VIN%20and%20need%20a%20PDI." target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="background: rgba(16,185,129,0.2); color: #A7F3D0; padding: 0.6rem 1.2rem; font-weight: 700; border-radius: 8px; text-decoration: none; border: 1px solid rgba(110,231,183,0.4);">WhatsApp Inspector</a>
                     </div>
                 </div>
 
-        
 
-                <!-- Quick FAQs -->
+                <!-- Expanded FAQs -->
                 <div class="article-faq-section" id="faq">
-                    <h2 style="margin-top: 2rem;">Quick Questions Answered</h2>
+                    <h2 style="margin-top: 2rem;">Frequently Asked Questions</h2>
                     <div class="faq-accordion-group">
                         
                         <div class="faq-item">
                             <button class="faq-question" type="button">
-                                <span>Why did my Hyundai dealer share only 17 digits instead of 19?</span>
+                                <span>Why does a Hyundai Creta or Venue VIN have 19 characters in India?</span>
                                 <i data-lucide="chevron-down" class="faq-icon"></i>
                             </button>
                             <div class="faq-answer">
                                 <div class="faq-answer-inner">
-                                    <p>Tax invoices and Form 22 display the full 19-character code ending with the month letter, while CRM booking screens sometimes truncate it to 17 digits. Ask for a quick photo of the B-pillar sticker.</p>
+                                    <p>Hyundai Motor India adds a 2-character factory suffix after the standard 17 digits, putting the manufacturing month code at the 19th position.</p>
                                 </div>
                             </div>
                         </div>
                         <div class="faq-item">
                             <button class="faq-question" type="button">
-                                <span>Are Maruti Nexa and Arena VINs decoded the same way?</span>
+                                <span>Where do I find the 19th digit of my Hyundai car if it isn't on the invoice?</span>
                                 <i data-lucide="chevron-down" class="faq-icon"></i>
                             </button>
                             <div class="faq-answer">
                                 <div class="faq-answer-inner">
-                                    <p>Yes—Grand Vitara, Fronx, Baleno, Brezza, and Swift all use the MA3 prefix with Year at 10th and Month at 11th position.</p>
+                                    <p>Open the front door and check the black compliance sticker on the B-pillar—it prints the complete 19-character VIN ending with an alphabet A–M.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>How do I read a Maruti Suzuki Nexa vs Arena VIN?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Both Nexa (Baleno, Grand Vitara, Fronx) and Arena (Swift, Brezza, Dzire) start with MA3 and use the 10th digit for Year and 11th digit for Month.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Does Kia Seltos or Sonet use 17 or 19 digits?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Kia India uses 17 characters starting with MZK (or KNA), where the 10th digit is Year and 11th digit is Month.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Is letter 'M' December on Maruti, Hyundai, and Kia?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Yes! Because the letter 'I' is skipped, the 12 month codes run sequentially A, B, C, D, E, F, G, H, J, K, L, M.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>What do you inspect on high-tech Hyundai &amp; Kia deliveries?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Along with micron paint readings on every panel, we test ADAS radar/camera readiness, ventilated seats, TPMS, sunroof drainage seals, and OBD2 sensor logs.</p>
                                 </div>
                             </div>
                         </div>

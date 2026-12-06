@@ -60,18 +60,50 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Should all 4 tyres match the car's VIN manufacturing month?",
+          "name": "How should tyre DOT manufacturing dates compare to my car's VIN month?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tyres are usually manufactured 2 to 8 weeks before the vehicle assembly month. If one tyre is months newer or older than the rest, ask the dealer why it was replaced."
+            "text": "Tyres are usually manufactured 2 to 8 weeks prior to your car's assembly month. All 4 road tyres should share similar DOT weeks (e.g., 3625 to 3925)."
           }
         },
         {
           "@type": "Question",
-          "name": "What if the dealer pushes me to sign RTO forms before seeing the car?",
+          "name": "What is Form 22 and why must it match the engine bay stamp?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Politely refuse. Once the RTO invoice and VAHAN entry are processed, you lose leverage to swap the vehicle even if serious defects are found later."
+            "text": "Form 22 is the manufacturer's roadworthiness certificate containing the exact chassis number, engine number, and emission compliance. If it mismatches the vehicle metal stamp, do not register the car."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a dealer legally register my car before I finish PDI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never sign the RTO Form 20/21 authorization or pay registration fees until your verification is done. Dealers must wait for customer sign-off before registering in VAHAN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the chassis number on the dealer invoice differs from the car shown to me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop immediately—this means the showroom either showed you a different unit or swapped stock. Insist on inspecting the exact VIN printed on your tax invoice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should used car buyers also match VIN across the firewall, B-pillar, and RC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Tampered rivets, fresh grinding marks around the chassis stamp, or mismatched OBD2 ECU VINs indicate stolen, cloned, or rebuilt accidental cars."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast can CARROBAAR Drive verify my newly allotted car?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Anand, Vadodara, Ahmedabad, Gandhinagar, and Halol, we can inspect directly at the showroom or yard and deliver your full digital PDF report within 3 hours."
           }
         }
       ]
@@ -182,11 +214,11 @@
                     </h4>
                     <ul class="toc-list">
                         <li><a href="#step-a" class="toc-link">1. Decode Online First</a></li>
-<li><a href="#step-b" class="toc-link">2. Match All 3 Physical Spots</a></li>
+<li><a href="#step-b" class="toc-link">2. Match All 3 Spots</a></li>
 <li><a href="#step-c" class="toc-link">3. Check Tyre DOT Week</a></li>
-<li><a href="#step-d" class="toc-link">4. Hold RTO Until Physical PDI</a></li>
+<li><a href="#step-d" class="toc-link">4. Hold RTO Payment</a></li>
 
-                        <li><a href="#faq" class="toc-link">Quick FAQs</a></li>
+                        <li><a href="#faq" class="toc-link">Frequently Asked Questions</a></li>
                     </ul>
                 </div>
             </aside>
@@ -194,12 +226,12 @@
             <article class="article-content">
 
                 <p style="font-size: 1.05rem; font-weight: 500; color: #1E1B4B;">
-                    Your sales advisor just WhatsApped your 17-digit chassis number and asked for the remaining down payment so they can send the file to the RTO. Wait! <strong>Let's complete this quick 4-step check first.</strong>
+                    Your sales advisor just WhatsApped your 17-digit chassis number and asked for the remaining down payment so they can push your file to RTO. Pause right there! <strong>Let's work through this quick 4-step checklist first.</strong>
                 </p>
 
-                <h2 id="step-a">Step 1: Let's Decode the Month &amp; Year Right Away</h2>
-                <p>Before driving to the yard, paste the WhatsApped VIN below so you know the exact factory month before stepping out:</p>
-                
+                <h2 id="step-a">Step 1: Let's Decode the Month &amp; Year Right Now</h2>
+                <p>Before visiting the showroom, drop the WhatsApped VIN below so you know its true manufacturing month in 2 seconds:</p>
+            
                 <!-- Seamless Inline VIN Decoder Launcher Widget -->
                 <div class="blog-tool-widget" style="background: linear-gradient(135deg, #FAF5FF 0%, #FFFFFF 100%); border: 2px solid rgba(126, 34, 206, 0.25); border-radius: 16px; padding: 1.5rem; margin: 1.75rem 0; box-shadow: 0 8px 24px rgba(126, 34, 206, 0.08);">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
@@ -209,103 +241,135 @@
                             </span>
                             <div>
                                 <span style="font-size: 0.72rem; font-weight: 800; color: #7E22CE; text-transform: uppercase; letter-spacing: 0.6px; display: block;">Free Utility • Zero Login</span>
-                                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #1E1B4B;">Let's Decode Your Allotted VIN Right Now</h3>
+                                <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800; color: #1E1B4B;">Let's Decode Your WhatsApped VIN First</h3>
                             </div>
                         </div>
-                        <span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 3px 10px; border-radius: 999px;">⚡ Under 2 Secs</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #059669; background: #ECFDF5; border: 1px solid #6EE7B7; padding: 3px 10px; border-radius: 999px;">⚡ 2-Sec Check</span>
                     </div>
                     <form action="/vin-decoder" method="GET" style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                        <input type="text" name="vin" placeholder="Paste your 17-digit VIN (e.g. MA3JMTB1SSCC74788)" maxlength="20" style="flex: 1; min-width: 210px; height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: monospace; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #1E1B4B; background: #fff;">
+                        <input type="text" name="vin" placeholder="Paste chassis code (e.g. MA3JMTB1SSCC74788)" maxlength="20" style="flex: 1; min-width: 210px; height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1.5px solid #CBD5E1; font-family: monospace; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #1E1B4B; background: #fff;">
                         <button type="submit" class="btn btn-primary" style="height: 44px; padding: 0 1.25rem; white-space: nowrap; font-weight: 700; border-radius: 10px; cursor: pointer;">
                             Decode VIN Now →
                         </button>
                     </form>
-                    <p style="font-size: 0.8rem; color: #64748B; margin: 0.6rem 0 0;">
-                        Opens our instant Indian chassis decoder with exact production month, year &amp; stockyard age.
-                    </p>
                 </div>
 
-
-                <h2 id="step-b">Step 2: Match the Exact VIN Across 3 Spots at the Yard</h2>
-                <p>Verify all 17 characters match 1-for-1 across:</p>
+                <h2 id="step-b">Step 2: Match All 3 VIN Spots Physically</h2>
+                <p>When you see the car, make sure every single character matches 1-for-1 across:</p>
                 <ul>
-                    <li><strong>1. Dealer Allotment / Form 22</strong> vs.</li>
-                    <li><strong>2. Stamped Metal Firewall / Under-Seat Chassis Plate</strong> vs.</li>
-                    <li><strong>3. Window / Windshield Etching &amp; B-Pillar Sticker</strong></li>
+                    <li><strong>1. Allotment Sheet / Form 22</strong> vs.</li>
+                    <li><strong>2. Stamped Metal Firewall / Under-Seat Chassis Stamp</strong> vs.</li>
+                    <li><strong>3. B-Pillar Black Sticker &amp; Windshield Etching</strong></li>
                 </ul>
-                <p style="font-size: 0.9rem; color: #475569;"><em>(Also vital for used cars—mismatched plates or scratched-off stamps point to accident shell swaps or odometer fraud!)</em></p>
+                <p style="font-size: 0.9rem; color: #475569;"><em>(Buying a pre-owned car? Mismatched plates expose accidental shell swaps—check our <a href="/used-car-inspection-gujarat" style="color: #7E22CE; font-weight: 600;">Used Car Inspection checklist</a>!)</em></p>
 
                 <h2 id="step-c">Step 3: Check the 4-Digit Tyre DOT Manufacturing Stamp</h2>
-                <p>Look at the tyre sidewall for a 4-digit oval stamp like <code>3825</code> (38th week of 2025). All 4 tyres (+ spare) should match within a few weeks <strong>before</strong> your car's decoded VIN month. Mismatched dates mean a tyre was swapped at the dealership.</p>
+                <p>Look on each tyre's sidewall for a small oval stamp like <code>3825</code> (38th week of 2025). All 4 tyres (+ spare) should be made slightly <strong>before</strong> your car's decoded VIN month. An odd date means a tyre was swapped in the yard.</p>
 
-                <h2 id="step-d">Step 4: Say "Yes" to RTO Only After Physical PDI</h2>
-                <p>Tell your dealer politely: <em>"Please hold RTO registration until my independent PDI is done tomorrow morning."</em> If you're financing the purchase, double-check your loan numbers before signing bank disbursement forms:</p>
-                
-                <!-- Seamless EMI Calculator Visual Integration -->
-                <div style="background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 100%); border: 1.5px solid #FDBA74; border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.75rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;">
+                <h2 id="step-d">Step 4: Say "Hold RTO &amp; Loan Disbursement Until PDI"</h2>
+                <p>Never release final bank loan disbursement or RTO fees on trust alone. Let's review your exact loan numbers cleanly and lock your car inspection slot:</p>
+            
+                <!-- Topic-Specific EMI Calculator Visual Card -->
+                <div style="background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%); border: 1.5px solid #86EFAC; border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.75rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 0.9rem; flex: 1; min-width: 240px;">
-                        <div style="width: 46px; height: 46px; border-radius: 12px; background: #FF6B00; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <div style="width: 46px; height: 46px; border-radius: 12px; background: #059669; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                             <i data-lucide="calculator" style="width: 22px; height: 22px;"></i>
                         </div>
                         <div>
-                            <span style="font-size: 0.72rem; font-weight: 800; color: #EA580C; text-transform: uppercase; letter-spacing: 0.5px;">Smart Money Check</span>
-                            <h4 style="margin: 0.1rem 0 0.25rem; font-size: 1.05rem; font-weight: 800; color: #1E1B4B;">Dealer Offering a Discount on an Older Stock Car?</h4>
-                            <p style="margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.45;">
-                                Let's run the math first! Compare your exact monthly EMI &amp; total interest saved with our free Car Loan &amp; Prepayment Planner.
-                            </p>
+                            <span style="font-size: 0.72rem; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.5px;">Pre-Disbursement Finance Check</span>
+                            <h4 style="margin: 0.1rem 0 0.25rem; font-size: 1.05rem; font-weight: 800; color: #1E1B4B;">Hold Bank Disbursement Until Steps 1–3 Pass—Verify Net Loan Numbers Too</h4>
+                            <p style="margin: 0; font-size: 0.86rem; color: #475569; line-height: 1.45;">Once your bank transfers funds, changing cars gets messy. Double-check your down payment, insurance add-ons, and net reducing loan EMI before signing the DO letter.</p>
                         </div>
                     </div>
                     <a href="/emi-calculator" class="btn btn-secondary" style="background: #1E1B4B; color: #fff; padding: 0.65rem 1.2rem; border-radius: 10px; font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 0.86rem;">
-                        Calculate EMI &amp; Savings →
+                        Double-Check Loan Numbers →
                     </a>
                 </div>
 
-                
-                <!-- Seamless Independent PDI CTA Visual Card -->
+                <!-- Topic-Specific Independent PDI Visual Card -->
                 <div class="blog-internal-pdi-card" style="background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%); color: #FFFFFF; border-radius: 16px; padding: 1.75rem; margin: 2rem 0; box-shadow: 0 10px 30px rgba(30, 27, 75, 0.22);">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
-                        <span style="background: #F97316; color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Before You Pay RTO Tax</span>
-                        <span style="color: #C4B5FD; font-size: 0.82rem; font-weight: 600;">300+ Point Audit • Digital Report in 3 Hrs</span>
+                        <span style="background: #F97316; color: #fff; font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; text-transform: uppercase;">Skip Driving to Highway Yards</span>
+                        <span style="color: #C4B5FD; font-size: 0.82rem; font-weight: 600;">Digital Photo + Micron + OBD2 Report in 3 Hrs</span>
                     </div>
-                    <h3 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin: 0 0 0.55rem;">
-                        Let's Inspect Your Car With Paint Depth &amp; OBD2 Scanners First
-                    </h3>
-                    <p style="color: #E2E8F0; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.2rem;">
-                        A VIN check confirms manufacturing month—our on-site Pre-Delivery Inspection catches transit repaints, electrical faults, and yard wear before registration in <a href="/car-pdi-ahmedabad" style="color: #FDBA74; text-decoration: underline;">Ahmedabad</a>, <a href="/car-pdi-gandhinagar" style="color: #FDBA74; text-decoration: underline;">Gandhinagar</a>, <a href="/car-pdi-vadodara" style="color: #FDBA74; text-decoration: underline;">Vadodara</a>, <a href="/car-pdi-anand" style="color: #FDBA74; text-decoration: underline;">Anand</a> &amp; <a href="/car-pdi-halol" style="color: #FDBA74; text-decoration: underline;">Halol</a>.
-                    </p>
+                    <h3 style="color: #FFFFFF; font-size: 1.3rem; font-weight: 800; margin: 0 0 0.55rem;">Want Our Engineer to Complete Steps 2, 3 &amp; 4 For You?</h3>
+                    <p style="color: #E2E8F0; font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.2rem;">Don't waste half a day hunting down dusty stockyards. We verify physical stamping, tyre DOT codes, paint depth, and ECU scans in <a href='/car-pdi-ahmedabad' style='color:#FDBA74;text-decoration:underline;'>Ahmedabad</a>, <a href='/car-pdi-gandhinagar' style='color:#FDBA74;text-decoration:underline;'>Gandhinagar</a>, <a href='/car-pdi-vadodara' style='color:#FDBA74;text-decoration:underline;'>Vadodara</a>, <a href='/car-pdi-anand' style='color:#FDBA74;text-decoration:underline;'>Anand</a> &amp; <a href='/car-pdi-halol' style='color:#FDBA74;text-decoration:underline;'>Halol</a>.</p>
                     <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
-                        <a href="/#contact" class="btn btn-primary btn-sm" style="background: #F97316; color: #fff; padding: 0.6rem 1.25rem; font-weight: 700; border-radius: 8px; text-decoration: none;">Book ₹999 PDI Now</a>
-                        <a href="/sample-report" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; padding: 0.6rem 1.2rem; font-weight: 600; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);">View Sample Report</a>
-                        <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20decoded%20my%20VIN%20and%20want%20to%20book%20a%20PDI." target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="background: rgba(16,185,129,0.2); color: #A7F3D0; padding: 0.6rem 1.2rem; font-weight: 700; border-radius: 8px; text-decoration: none; border: 1px solid rgba(110,231,183,0.4);">WhatsApp Inspector</a>
+                        <a href="/#contact" class="btn btn-primary btn-sm" style="background: #F97316; color: #fff; padding: 0.6rem 1.25rem; font-weight: 700; border-radius: 8px; text-decoration: none;">Book ₹999 Inspection</a>
+                        <a href="/sample-report" class="btn btn-secondary btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; padding: 0.6rem 1.2rem; font-weight: 600; border-radius: 8px; text-decoration: none; border: 1px solid rgba(255,255,255,0.3);">See Full Sample Report</a>
+                        <a href="https://wa.me/917498013236?text=Hi%20CARROBAAR%20Drive,%20I%20just%20checked%20my%20car%20VIN%20and%20need%20a%20PDI." target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="background: rgba(16,185,129,0.2); color: #A7F3D0; padding: 0.6rem 1.2rem; font-weight: 700; border-radius: 8px; text-decoration: none; border: 1px solid rgba(110,231,183,0.4);">WhatsApp Inspector</a>
                     </div>
                 </div>
 
-        
 
-                <!-- Quick FAQs -->
+                <!-- Expanded FAQs -->
                 <div class="article-faq-section" id="faq">
-                    <h2 style="margin-top: 2rem;">Quick Questions Answered</h2>
+                    <h2 style="margin-top: 2rem;">Frequently Asked Questions</h2>
                     <div class="faq-accordion-group">
                         
                         <div class="faq-item">
                             <button class="faq-question" type="button">
-                                <span>Should all 4 tyres match the car's VIN manufacturing month?</span>
+                                <span>How should tyre DOT manufacturing dates compare to my car's VIN month?</span>
                                 <i data-lucide="chevron-down" class="faq-icon"></i>
                             </button>
                             <div class="faq-answer">
                                 <div class="faq-answer-inner">
-                                    <p>Tyres are usually manufactured 2 to 8 weeks before the vehicle assembly month. If one tyre is months newer or older than the rest, ask the dealer why it was replaced.</p>
+                                    <p>Tyres are usually manufactured 2 to 8 weeks prior to your car's assembly month. All 4 road tyres should share similar DOT weeks (e.g., 3625 to 3925).</p>
                                 </div>
                             </div>
                         </div>
                         <div class="faq-item">
                             <button class="faq-question" type="button">
-                                <span>What if the dealer pushes me to sign RTO forms before seeing the car?</span>
+                                <span>What is Form 22 and why must it match the engine bay stamp?</span>
                                 <i data-lucide="chevron-down" class="faq-icon"></i>
                             </button>
                             <div class="faq-answer">
                                 <div class="faq-answer-inner">
-                                    <p>Politely refuse. Once the RTO invoice and VAHAN entry are processed, you lose leverage to swap the vehicle even if serious defects are found later.</p>
+                                    <p>Form 22 is the manufacturer's roadworthiness certificate containing the exact chassis number, engine number, and emission compliance. If it mismatches the vehicle metal stamp, do not register the car.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Can a dealer legally register my car before I finish PDI?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Never sign the RTO Form 20/21 authorization or pay registration fees until your verification is done. Dealers must wait for customer sign-off before registering in VAHAN.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>What if the chassis number on the dealer invoice differs from the car shown to me?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Stop immediately—this means the showroom either showed you a different unit or swapped stock. Insist on inspecting the exact VIN printed on your tax invoice.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>Should used car buyers also match VIN across the firewall, B-pillar, and RC?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>Yes! Tampered rivets, fresh grinding marks around the chassis stamp, or mismatched OBD2 ECU VINs indicate stolen, cloned, or rebuilt accidental cars.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" type="button">
+                                <span>How fast can CARROBAAR Drive verify my newly allotted car?</span>
+                                <i data-lucide="chevron-down" class="faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <p>In Anand, Vadodara, Ahmedabad, Gandhinagar, and Halol, we can inspect directly at the showroom or yard and deliver your full digital PDF report within 3 hours.</p>
                                 </div>
                             </div>
                         </div>
