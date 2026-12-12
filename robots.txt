@@ -9,6 +9,7 @@ Disallow: /test_frames/
 Disallow: /*.json$
 Disallow: /node_modules/
 Allow: /.well-known/mcp/server-card.json
+Allow: /pricing-config.json
 
 # Sitemaps
 Sitemap: https://www.carrobaardrive.com/sitemap.xml
