@@ -97,7 +97,7 @@
                     <div class="unified-price-revealed" id="unified-price-revealed" style="display: none;">
                         <div class="unified-price-meta">
                             <span class="unified-price-selection" id="unified-price-selection"></span>
-                            <span class="unified-price-sub" id="unified-price-sub">All-inclusive doorstep inspection &amp; digital report in 3 hrs</span>
+                            <span class="unified-price-sub" id="unified-price-sub">All-inclusive doorstep inspection &amp; digital report same day</span>
                         </div>
                         <div class="unified-price-value" id="unified-price-value"></div>
                     </div>
@@ -252,7 +252,7 @@
                 valueEl.classList.remove("is-custom-quote");
                 subEl.textContent = res.isConsultation
                     ? "1-hour personal buying consultation — budget, variant & deal review"
-                    : "All-inclusive doorstep inspection & digital report in 3 hrs";
+                    : "All-inclusive doorstep inspection & digital report same day";
                 ctaTextEl.textContent = res.isConsultation
                     ? `Book Consultation (${res.priceText})`
                     : `Book Inspection (${res.priceText})`;

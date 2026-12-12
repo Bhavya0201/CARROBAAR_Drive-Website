@@ -104,7 +104,7 @@ function initApp() {
         'pdi': {
             name: "New Car Pre-Delivery Inspection",
             duration: "Approx 1.5 Hours",
-            delivery: "Within 3 Hours",
+            delivery: "Same Day",
             inclusions: [
                 "Full exterior paint depth inspection (accident check)",
                 "Panel alignment & cosmetic blemishes inspection",
@@ -117,7 +117,7 @@ function initApp() {
         'used-inspection': {
             name: "Used Car Inspection (300+ Points)",
             duration: "Approx 2 Hours",
-            delivery: "Within 3 Hours",
+            delivery: "Same Day",
             inclusions: [
                 "300+ Point mechanical and system inspection",
                 "Structural welds & accident repair checks",
