@@ -101,6 +101,14 @@
                         </div>
                         <div class="unified-price-value" id="unified-price-value"></div>
                     </div>
+                    <div class="unified-outstation-card" id="unified-outstation-card" style="display: none;">
+                        <span class="outstation-pill">Special Outstation Visit</span>
+                        <div class="outstation-header-row">
+                            <h4 class="outstation-headline">Custom Quote</h4>
+                            <span class="outstation-city-tag" id="outstation-city-tag"></span>
+                        </div>
+                        <p class="outstation-note" id="outstation-note"></p>
+                    </div>
                 </div>
 
                 <!-- Customer Details + Dynamic CTA -->
@@ -141,6 +149,10 @@
         const segBtns = root.querySelectorAll("#unified-segment-pills .unified-seg-btn");
         const promptEl = root.querySelector("#unified-price-prompt");
         const revealedEl = root.querySelector("#unified-price-revealed");
+        const outstationCard = root.querySelector("#unified-outstation-card");
+        const outstationCityTag = root.querySelector("#outstation-city-tag");
+        const outstationNote = root.querySelector("#outstation-note");
+        const priceBox = root.querySelector("#unified-price-box");
         const selectionEl = root.querySelector("#unified-price-selection");
         const subEl = root.querySelector("#unified-price-sub");
         const valueEl = root.querySelector("#unified-price-value");
@@ -207,22 +219,33 @@
             if (!res.hasCity) {
                 promptEl.style.display = "flex";
                 revealedEl.style.display = "none";
+                outstationCard.style.display = "none";
+                priceBox.classList.remove("is-outstation-mode");
                 submitBtn.classList.remove("btn-custom-quote-pulse");
                 ctaTextEl.textContent = "Book Inspection on WhatsApp";
                 return;
             }
 
             promptEl.style.display = "none";
-            revealedEl.style.display = "flex";
-            selectionEl.textContent = `${res.cityName} • ${res.categoryLabel} • ${res.segmentLabel}`;
 
             if (res.isCustomQuote) {
-                valueEl.textContent = "Request Pricing";
-                valueEl.classList.add("is-custom-quote");
-                subEl.textContent = "Outside 200 km hub — instant custom quote via WhatsApp";
-                ctaTextEl.textContent = "Get Custom Quote on WhatsApp";
+                revealedEl.style.display = "none";
+                outstationCard.style.display = "block";
+                priceBox.classList.add("is-outstation-mode");
+                const locText = res.cityName === "Others" ? "your location" : res.cityName;
+                outstationCityTag.textContent = `${res.categoryLabel} • ${res.segmentLabel}`;
+                if (state.segment === "luxury" || state.segment === "ev") {
+                    outstationNote.textContent = `We arrange special scheduled visits to ${locText} for Luxury, Premium & EV inspections. Share your car model and target date below for priority scheduling and a custom quote.`;
+                } else {
+                    outstationNote.textContent = `Since ${locText} is over 200 km from our Anand base, we take special scheduled visits here—mostly for premium vehicles or custom outstation requests. Have a specific requirement? Message us below and we'll check our next available date and quote.`;
+                }
+                ctaTextEl.textContent = "Request Custom Quote on WhatsApp";
                 submitBtn.classList.add("btn-custom-quote-pulse");
             } else {
+                outstationCard.style.display = "none";
+                priceBox.classList.remove("is-outstation-mode");
+                revealedEl.style.display = "flex";
+                selectionEl.textContent = `${res.cityName} • ${res.categoryLabel} • ${res.segmentLabel}`;
                 valueEl.textContent = res.priceText;
                 valueEl.classList.remove("is-custom-quote");
                 subEl.textContent = res.isConsultation
@@ -282,16 +305,23 @@
 
             const res = getPricingResult();
             const waNum = config.whatsappNumber || DEFAULT_WA;
-            const msg = `Hi CARROBAAR Drive, I want to book an inspection:%0A` +
-                `• City: ${encodeURIComponent(res.cityName)}%0A` +
-                `• Type: ${encodeURIComponent(res.categoryLabel)}%0A` +
-                `• Segment: ${encodeURIComponent(res.segmentLabel)}%0A` +
-                `• Quoted Price: ${encodeURIComponent(res.priceText)}%0A` +
-                `• Car Model: ${encodeURIComponent(model)}%0A` +
-                `• Preferred Date: ${encodeURIComponent(date)}%0A` +
-                `• Name: ${encodeURIComponent(name)} (${encodeURIComponent(phone)})`;
+            let msg = "";
+            if (res.isCustomQuote) {
+                const catShort = state.category === "used" ? "Used" : (state.category === "consultation" ? "Consultation" : "New");
+                const locText = res.cityName === "Others" ? "my location" : res.cityName;
+                msg = `Hi CARROBAAR Drive, I have a specific outstation requirement and would like to request a quote for a ${catShort} ${res.segmentLabel} inspection in ${locText}. Car Model: ${model} | Target Date: ${date} | Name: ${name} (${phone})`;
+            } else {
+                msg = `Hi CARROBAAR Drive, I want to book an inspection:\n` +
+                    `• City: ${res.cityName}\n` +
+                    `• Type: ${res.categoryLabel}\n` +
+                    `• Segment: ${res.segmentLabel}\n` +
+                    `• Quoted Price: ${res.priceText}\n` +
+                    `• Car Model: ${model}\n` +
+                    `• Preferred Date: ${date}\n` +
+                    `• Name: ${name} (${phone})`;
+            }
 
-            window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener");
+            window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
         });
 
         renderState();

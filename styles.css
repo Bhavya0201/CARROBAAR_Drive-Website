@@ -9688,3 +9688,57 @@ html, body {
         padding: 1.25rem;
     }
 }
+
+/* Outstation Special Request Card (#FDFBF4, #FED6BA, #FC7E24) */
+.unified-price-box.is-outstation-mode {
+    background: #FDFBF4;
+    border: 1.5px solid #FC7E24;
+    animation: fadeInOutstation 0.3s ease;
+}
+
+@keyframes fadeInOutstation {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.outstation-pill {
+    display: inline-block;
+    background: #FED6BA;
+    color: #9A3412;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 0.45rem;
+}
+
+.outstation-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+}
+
+.outstation-headline {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #1E1B4B;
+}
+
+.outstation-city-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #C2410C;
+}
+
+.outstation-note {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #475569;
+}
