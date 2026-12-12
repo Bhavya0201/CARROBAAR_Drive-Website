@@ -9840,3 +9840,55 @@ html, body {
     line-height: 1.55;
     color: #475569;
 }
+
+/* Mid-Page Tabbed Switcher (Reduces Vertical Scroll) */
+.mid-tabs-section {
+    padding: 2rem 0 0.75rem;
+    background: var(--clr-bg-primary);
+}
+
+.mid-tabs-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    background: #F1F5F9;
+    padding: 0.45rem;
+    border-radius: 999px;
+    border: 1px solid #E2E8F0;
+}
+
+.mid-tab-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-family: var(--ff-heading, 'Outfit', sans-serif);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mid-tab-btn.active {
+    background: linear-gradient(135deg, #FF6B00, #F59E0B);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+}
+
+body.js-mid-tabs-ready .mid-tab-panel:not(.active-panel) {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .mid-tabs-bar {
+        border-radius: 16px;
+        width: 100%;
+    }
+    .mid-tab-btn {
+        flex: 1;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.84rem;
+    }
+}

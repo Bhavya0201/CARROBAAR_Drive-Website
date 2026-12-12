@@ -1738,6 +1738,35 @@ function initApp() {
         setTimeout(() => scrollToBookingForm(false), 120);
     }
 
+    // ==========================================
+    // Mid-Page Tab Switcher (Process / Why Us / Showroom Reality)
+    // ==========================================
+    const midTabBtns = document.querySelectorAll(".mid-tab-btn");
+    const midTabPanels = document.querySelectorAll(".mid-tab-panel");
+    if (midTabBtns.length && midTabPanels.length) {
+        document.body.classList.add("js-mid-tabs-ready");
+        function activateMidTab(tabId) {
+            midTabBtns.forEach(b => {
+                const isMatch = b.getAttribute("data-tab") === tabId;
+                b.classList.toggle("active", isMatch);
+                b.setAttribute("aria-selected", isMatch ? "true" : "false");
+            });
+            midTabPanels.forEach(p => {
+                p.classList.toggle("active-panel", p.getAttribute("data-mid-panel") === tabId);
+            });
+        }
+        midTabBtns.forEach(btn => {
+            btn.addEventListener("click", () => activateMidTab(btn.getAttribute("data-tab")));
+        });
+        document.addEventListener("click", (e) => {
+            const link = e.target.closest('a[href="#process"], a[href="#why-us"], a[href="#showroom-reality"]');
+            if (link) {
+                const targetId = link.getAttribute("href").replace("#", "");
+                activateMidTab(targetId);
+            }
+        });
+    }
+
     // Export modal functions to window for app-wide gatekeeping
     window.openLeadModal = openLeadModal;
     window.closeLeadModal = closeLeadModal;

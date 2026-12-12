@@ -441,7 +441,18 @@
         </section>
 
         <!-- Why A New Car Can Still Have Problems -->
-        <section class="new-car-problems-section" id="showroom-reality">
+        <!-- Mid-Page Tabbed Switcher (Reduces Scroll Fatigue) -->
+        <section class="mid-tabs-section" id="explore-details">
+            <div class="container text-center">
+                <div class="mid-tabs-bar" role="tablist" aria-label="Inspection Details">
+                    <button type="button" class="mid-tab-btn active" data-tab="process" role="tab" aria-selected="true">Our Process</button>
+                    <button type="button" class="mid-tab-btn" data-tab="why-us" role="tab" aria-selected="false">Why Choose Us</button>
+                    <button type="button" class="mid-tab-btn" data-tab="showroom-reality" role="tab" aria-selected="false">Showroom Reality</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="new-car-problems-section mid-tab-panel" id="showroom-reality" data-mid-panel="showroom-reality">
             <div class="container">
                 <div class="section-header text-center">
                     <span class="section-subtitle font-orange">The Reality of Showrooms</span>
@@ -1129,7 +1140,7 @@
         </section>
 
         <!-- Our Process -->
-        <section class="process-section" id="process">
+        <section class="process-section mid-tab-panel active-panel" id="process" data-mid-panel="process">
             <div class="container">
                 <div class="section-header text-center">
                     <span class="section-subtitle">How it Works</span>
@@ -1186,7 +1197,7 @@
         </section>
 
         <!-- Why Choose Us -->
-        <section class="why-us-section" id="why-us">
+        <section class="why-us-section mid-tab-panel" id="why-us" data-mid-panel="why-us">
             <div class="container why-us-container">
                 <div class="why-us-info">
                     <span class="section-subtitle font-orange">Why Us</span>
