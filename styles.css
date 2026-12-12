@@ -9787,3 +9787,56 @@ html, body {
 .unified-price-box.is-premium-outstation .outstation-pill {
     animation: pillHighlightPurple 2.4s ease-in-out infinite;
 }
+
+/* City Landing Page: Polished 300+ Point Service Cards */
+.city-landing-page .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.city-landing-page .service-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    text-align: left;
+}
+
+.city-landing-page .service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(126, 34, 206, 0.35);
+    box-shadow: 0 14px 30px rgba(126, 34, 206, 0.08);
+}
+
+.city-landing-page .service-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 107, 0, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.city-landing-page .service-card:nth-child(even) .service-icon-box {
+    background: rgba(126, 34, 206, 0.1);
+}
+
+.city-landing-page .service-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1E1B4B;
+}
+
+.city-landing-page .service-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #475569;
+}
