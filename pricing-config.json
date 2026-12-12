@@ -3,16 +3,24 @@
   "symbol": "₹",
   "whatsappNumber": "917498013236",
   "segments": [
-    { "id": "hatchback", "label": "Hatchback", "examples": "Swift, i20, Tiago, Baleno, Altroz" },
-    { "id": "sedan", "label": "Sedan", "examples": "City, Verna, Dzire, Amaze, Slavia, Virtus" },
-    { "id": "suv", "label": "SUV", "examples": "Nexon, Brezza, Creta, Seltos, XUV700, Scorpio-N" },
-    { "id": "ev", "label": "EV", "examples": "Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD" },
-    { "id": "luxury", "label": "Premium / Luxury", "examples": "BMW, Mercedes, Audi, Volvo, Fortuner, Innova" }
+    { "id": "hatchback", "label": "Hatchback / Compact", "examples": "For example: Swift, Baleno, i20, Tiago, Nexon, Sonet, Syros, Brezza, etc." },
+    { "id": "sedan", "label": "Sedan", "examples": "For example: City, Verna, Dzire, Amaze, Slavia, Virtus, etc." },
+    { "id": "suv", "label": "SUV", "examples": "For example: Creta, Taigun, Scorpio-N, XUV700, Safari, Harrier, etc." },
+    { "id": "ev", "label": "EV", "examples": "For example: Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD, etc." },
+    { "id": "luxury", "label": "Premium / Luxury", "examples": "For example: Fortuner, Majestor, Audi, Jaguar, Range Rover, BMW, Mercedes, etc." }
   ],
   "categories": [
     { "id": "new", "label": "New Car (PDI)" },
-    { "id": "used", "label": "Used Car Inspection" }
+    { "id": "used", "label": "Used Car Inspection" },
+    { "id": "consultation", "label": "Automotive Consultation" }
   ],
+  "consultationRates": {
+    "hatchback": 999,
+    "sedan": 999,
+    "suv": 999,
+    "ev": 1999,
+    "luxury": 1999
+  },
   "tiers": {
     "tier1": {
       "label": "Tier 1",

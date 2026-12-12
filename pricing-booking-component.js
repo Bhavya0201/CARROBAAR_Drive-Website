@@ -17,35 +17,24 @@
         return res.json();
     }
 
+    const PRIMARY_HUBS = new Set(["Anand / Karamsad", "Vadodara", "Halol", "Nadiad"]);
+
     function buildCityOptionsHtml(config, preselectCity) {
         let html = `<option value="">-- Select Your City / Location First --</option>`;
 
-        const primary = config.cities.filter(c => c.primary);
-        const otherPriced = config.cities.filter(c => !c.primary);
+        const allCities = [
+            ...config.cities.map(c => c.name),
+            ...config.fartherCities
+        ].sort((a, b) => a.localeCompare(b));
 
-        html += `<optgroup label="Primary Hubs (Fastest Dispatch)">`;
-        primary.forEach(c => {
-            const sel = preselectCity === c.name ? "selected" : "";
-            html += `<option value="${c.name}" ${sel}>${c.name}</option>`;
-        });
-        html += `</optgroup>`;
-
-        html += `<optgroup label="Other Gujarat Cities">`;
-        otherPriced.forEach(c => {
-            const sel = preselectCity === c.name ? "selected" : "";
-            html += `<option value="${c.name}" ${sel}>${c.name}</option>`;
-        });
-        html += `</optgroup>`;
-
-        html += `<optgroup label="Farther Cities (>200 km) — Custom Quote">`;
-        config.fartherCities.forEach(name => {
+        allCities.forEach(name => {
+            const label = PRIMARY_HUBS.has(name) ? `${name} (Primary Hub)` : name;
             const sel = preselectCity === name ? "selected" : "";
-            html += `<option value="${name}" ${sel}>${name}</option>`;
+            html += `<option value="${name}" ${sel}>${label}</option>`;
         });
-        const othersSel = preselectCity === "Others" ? "selected" : "";
-        html += `<option value="Others" ${othersSel}>Others (Outside Listed Cities)</option>`;
-        html += `</optgroup>`;
 
+        const othersSel = preselectCity === "Others" ? "selected" : "";
+        html += `<option value="Others" ${othersSel}>Others</option>`;
         return html;
     }
 
@@ -108,7 +97,7 @@
                     <div class="unified-price-revealed" id="unified-price-revealed" style="display: none;">
                         <div class="unified-price-meta">
                             <span class="unified-price-selection" id="unified-price-selection"></span>
-                            <span class="unified-price-sub" id="unified-price-sub">All-inclusive doorstep inspection — no hidden travel fees</span>
+                            <span class="unified-price-sub" id="unified-price-sub">All-inclusive doorstep inspection &amp; digital report in 3 hrs</span>
                         </div>
                         <div class="unified-price-value" id="unified-price-value"></div>
                     </div>
@@ -175,6 +164,20 @@
             const catObj = config.categories.find(c => c.id === state.category);
             const segObj = config.segments.find(s => s.id === state.segment);
 
+            if (state.category === "consultation") {
+                const amount = (config.consultationRates && config.consultationRates[state.segment]) || 999;
+                return {
+                    hasCity: true,
+                    isCustomQuote: false,
+                    isConsultation: true,
+                    cityName: state.city,
+                    categoryLabel: catObj ? catObj.label : "Automotive Consultation",
+                    segmentLabel: segObj ? segObj.label : state.segment,
+                    amount: amount,
+                    priceText: formatINR(amount)
+                };
+            }
+
             if (!cityObj) {
                 return {
                     hasCity: true,
@@ -222,8 +225,12 @@
             } else {
                 valueEl.textContent = res.priceText;
                 valueEl.classList.remove("is-custom-quote");
-                subEl.textContent = "All-inclusive doorstep inspection — no hidden travel fees";
-                ctaTextEl.textContent = `Book Inspection (${res.priceText})`;
+                subEl.textContent = res.isConsultation
+                    ? "1-hour personal buying consultation — budget, variant & deal review"
+                    : "All-inclusive doorstep inspection & digital report in 3 hrs";
+                ctaTextEl.textContent = res.isConsultation
+                    ? `Book Consultation (${res.priceText})`
+                    : `Book Inspection (${res.priceText})`;
                 submitBtn.classList.remove("btn-custom-quote-pulse");
             }
         }
