@@ -9689,22 +9689,17 @@ html, body {
     }
 }
 
-/* Outstation Special Request Card (#FDFBF4, #FED6BA, #FC7E24) */
+/* Outstation Special Request Card: Pleasant Teal Default + Royal Purple for Premium/EV */
 .unified-price-box.is-outstation-mode {
-    background: #FDFBF4;
-    border: 1.5px solid #FC7E24;
+    background: #F0FDFA;
+    border: 1.5px solid #0D9488;
     animation: fadeInOutstation 0.3s ease;
-}
-
-@keyframes fadeInOutstation {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
 }
 
 .outstation-pill {
     display: inline-block;
-    background: #FED6BA;
-    color: #9A3412;
+    background: #CCFBF1;
+    color: #115E59;
     font-size: 0.72rem;
     font-weight: 800;
     padding: 3px 10px;
@@ -9712,6 +9707,26 @@ html, body {
     text-transform: uppercase;
     letter-spacing: 0.4px;
     margin-bottom: 0.45rem;
+}
+
+.outstation-city-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0F766E;
+}
+
+.unified-price-box.is-outstation-mode.is-premium-outstation {
+    background: #FAF5FF;
+    border: 1.5px solid #7E22CE;
+}
+
+.unified-price-box.is-premium-outstation .outstation-pill {
+    background: #F3E8FF;
+    color: #6B21A8;
+}
+
+.unified-price-box.is-premium-outstation .outstation-city-tag {
+    color: #7E22CE;
 }
 
 .outstation-header-row {

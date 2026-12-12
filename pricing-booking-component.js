@@ -235,8 +235,10 @@
                 const locText = res.cityName === "Others" ? "your location" : res.cityName;
                 outstationCityTag.textContent = `${res.categoryLabel} • ${res.segmentLabel}`;
                 if (state.segment === "luxury" || state.segment === "ev") {
+                    priceBox.classList.add("is-premium-outstation");
                     outstationNote.textContent = `We arrange special scheduled visits to ${locText} for Luxury, Premium & EV inspections. Share your car model and target date below for priority scheduling and a custom quote.`;
                 } else {
+                    priceBox.classList.remove("is-premium-outstation");
                     outstationNote.textContent = `Since ${locText} is over 200 km from our Vadodara base, we take special scheduled visits here—mostly for premium vehicles or custom outstation requests. Have a specific requirement? Message us below and we'll check our next available date and quote.`;
                 }
                 ctaTextEl.textContent = "Request Custom Quote on WhatsApp";
