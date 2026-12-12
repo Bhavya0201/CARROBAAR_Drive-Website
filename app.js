@@ -1821,4 +1821,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Testimonials Marquee Tap-to-Pause / Resume
+    const testimonialsMarquee = document.getElementById('testimonialsMarquee');
+    const testimonialsHint = document.getElementById('testimonialsHint');
+    if (testimonialsMarquee) {
+        testimonialsMarquee.addEventListener('click', () => {
+            const isPaused = testimonialsMarquee.classList.toggle('is-paused');
+            if (testimonialsHint) {
+                testimonialsHint.textContent = isPaused
+                    ? 'Paused — tap any card to resume'
+                    : 'Tap any card to pause / resume';
+            }
+        });
+    }
 });

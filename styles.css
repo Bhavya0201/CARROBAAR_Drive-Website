@@ -9969,3 +9969,59 @@ body.js-mid-tabs-ready .mid-tab-panel:not(.active-panel) {
         justify-content: center;
     }
 }
+
+/* Scrolling Testimonials Marquee (Tap to Pause/Resume) */
+.testimonials-hint {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+    margin: -0.75rem 0 1.25rem;
+}
+.testimonials-marquee {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+.testimonials-track {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    animation: testimonialsScroll 55s linear infinite;
+    padding: 0.5rem 0;
+}
+.testimonials-marquee:hover .testimonials-track,
+.testimonials-marquee.is-paused .testimonials-track {
+    animation-play-state: paused;
+}
+.testimonials-marquee .testimonial-card {
+    flex: 0 0 360px;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+@keyframes testimonialsScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+@media (max-width: 768px) {
+    .testimonials-marquee {
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+    .testimonials-marquee .testimonial-card {
+        flex: 0 0 82vw;
+        max-width: 320px;
+    }
+    .testimonials-track {
+        animation-duration: 45s;
+    }
+}
