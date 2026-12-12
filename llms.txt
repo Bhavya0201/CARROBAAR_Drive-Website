@@ -1,0 +1,32 @@
+# CARROBAAR Drive
+
+> 100% independent 300+ point New Car Pre-Delivery Inspection (PDI), Used Car Inspection, and Automotive Consultation across Gujarat (Anand, Vadodara, Ahmedabad, Gandhinagar, Halol, Nadiad, Surat & more). Built by Mechanical Engineer Bhavya Rambhia with zero dealer commissions.
+
+## Core Pages
+
+- [Home & Pricing Calculator](https://www.carrobaardrive.com/): Independent car PDI & used car inspection services, city-wise pricing starting at ₹999, and instant booking.
+- [About Founder Bhavya Rambhia](https://www.carrobaardrive.com/my-story): Engineering background, mission, and commission-free inspection philosophy.
+- [Sample 300-Point PDI Report](https://www.carrobaardrive.com/sample-report): Live interactive Maruti WagonR CNG inspection report with paint micron readings and OBD2 logs.
+- [Terms of Service](https://www.carrobaardrive.com/terms): Service terms, inspection scope, and liability disclaimers.
+- [Privacy Policy](https://www.carrobaardrive.com/privacy): How customer booking and contact details are handled.
+
+## Free Automotive Tools
+
+- [Indian Car VIN & Chassis Number Decoder](https://www.carrobaardrive.com/vin-decoder): Free instant manufacturing month & year decoder for Maruti Suzuki, Tata, Mahindra, Hyundai, Kia, Toyota, Honda, Skoda, VW & MG (no login required).
+- [Smart Car Loan EMI & Prepayment Calculator](https://www.carrobaardrive.com/emi-calculator): Calculate car loan EMIs and interest saved via extra yearly EMIs or part-payments.
+
+## Primary Gujarat Inspection Hubs
+
+- [Car PDI in Anand / Karamsad](https://www.carrobaardrive.com/car-pdi-anand): Starting ₹999 (Tier 1 Primary Hub).
+- [Car PDI in Vadodara](https://www.carrobaardrive.com/car-pdi-vadodara): Starting ₹999 (Tier 1 Primary Hub).
+- [Car PDI in Nadiad](https://www.carrobaardrive.com/car-pdi-nadiad): Starting ₹999 (Tier 1 Primary Hub).
+- [Car PDI in Halol](https://www.carrobaardrive.com/car-pdi-halol): Starting ₹999 (Tier 1 Primary Hub).
+- [Car PDI in Ahmedabad](https://www.carrobaardrive.com/car-pdi-ahmedabad): Starting ₹1,499 (Tier 2).
+- [Car PDI in Gandhinagar](https://www.carrobaardrive.com/car-pdi-gandhinagar): Starting ₹1,499 (Tier 2).
+- [Used Car Inspection in Gujarat](https://www.carrobaardrive.com/used-car-inspection-gujarat): OBD2 odometer tampering detection, flood checks, and structural weld audits.
+
+## Guides & Contact
+
+- [Car Buyer's Blog](https://www.carrobaardrive.com/blog): Quick-read VIN decoding guides, PDI checklists, and used car buying tips.
+- Phone / WhatsApp: +91 74980 13236
+- Email: carobaar.drive@gmail.com

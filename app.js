@@ -1742,6 +1742,57 @@ function initApp() {
     window.openLeadModal = openLeadModal;
     window.closeLeadModal = closeLeadModal;
     window.checkExistingVerification = checkExistingVerification;
+
+    // ==========================================
+    // WebMCP In-Browser Agent Tool Registration
+    // ==========================================
+    if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+        try {
+            navigator.modelContext.registerTool({
+                name: "get_pdi_pricing",
+                description: "Get exact all-inclusive New Car PDI, Used Car Inspection, or Automotive Consultation pricing for any Gujarat city and vehicle segment.",
+                inputSchema: {
+                    type: "object",
+                    properties: {
+                        city: { type: "string", description: "City name in Gujarat (e.g. Anand / Karamsad, Vadodara, Ahmedabad, Surat, Rajkot)" },
+                        category: { type: "string", enum: ["new", "used", "consultation"], description: "Inspection or consultation category" },
+                        segment: { type: "string", enum: ["hatchback", "sedan", "suv", "ev", "luxury"], description: "Vehicle segment" }
+                    },
+                    required: ["city", "category", "segment"]
+                },
+                execute: async ({ city, category, segment }) => {
+                    const res = await fetch("/pricing-config.json");
+                    const cfg = await res.json();
+                    if (category === "consultation") {
+                        const rate = (cfg.consultationRates && cfg.consultationRates[segment]) || 999;
+                        return { city, category, segment, priceINR: rate, currency: "INR" };
+                    }
+                    const match = cfg.cities.find(c => c.name.toLowerCase() === String(city).toLowerCase());
+                    if (!match) {
+                        return { city, category, segment, price: "Request Pricing", note: "Outstation city (>200 km) — request custom quote via WhatsApp +91 74980 13236" };
+                    }
+                    const priceINR = cfg.tiers[match.tier][category][segment];
+                    return { city: match.name, category, segment, priceINR, currency: "INR" };
+                }
+            });
+
+            navigator.modelContext.registerTool({
+                name: "get_contact_booking_info",
+                description: "Returns CARROBAAR Drive phone, WhatsApp, primary Gujarat hubs, and booking link.",
+                inputSchema: { type: "object", properties: {} },
+                execute: async () => ({
+                    brand: "CARROBAAR Drive",
+                    phone: "+91 74980 13236",
+                    whatsapp: "https://wa.me/917498013236",
+                    email: "carobaar.drive@gmail.com",
+                    primaryHubs: ["Anand / Karamsad", "Vadodara", "Nadiad", "Halol"],
+                    bookingUrl: "https://www.carrobaardrive.com/#contact"
+                })
+            });
+        } catch (err) {
+            // Ignore if already registered
+        }
+    }
 }
 
 if (document.readyState === 'loading') {

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "protocol": "mcp",
+  "name": "carrobaar-drive-mcp",
+  "display_name": "CARROBAAR Drive Automotive Tools",
+  "version": "1.0.0",
+  "description": "Independent New Car PDI, Used Car Inspection pricing lookup, Indian VIN/Chassis decoding, and inspection booking for Gujarat, India.",
+  "homepage": "https://www.carrobaardrive.com",
+  "endpoint": "https://www.carrobaardrive.com/api/mcp",
+  "capabilities": {
+    "tools": [
+      {
+        "name": "get_pdi_pricing",
+        "description": "Get exact all-inclusive New Car PDI, Used Car Inspection, or Automotive Consultation pricing for any Gujarat city and vehicle segment."
+      },
+      {
+        "name": "decode_indian_vin",
+        "description": "Decode a 17-digit or 19-digit Indian car VIN / chassis number to find manufacturing month, year, and manufacturer rules."
+      },
+      {
+        "name": "book_car_inspection",
+        "description": "Submit a car inspection or consultation booking request with city, car category, segment, and preferred date."
+      }
+    ],
+    "resources": [
+      {
+        "uri": "https://www.carrobaardrive.com/llms.txt",
+        "mimeType": "text/plain"
+      },
+      {
+        "uri": "https://www.carrobaardrive.com/pricing-config.json",
+        "mimeType": "application/json"
+      }
+    ]
+  },
+  "contact": {
+    "email": "carobaar.drive@gmail.com",
+    "telephone": "+91-74980-13236"
+  }
+}

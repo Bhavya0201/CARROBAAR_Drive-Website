@@ -45,6 +45,75 @@ app.use((req, res, next) => {
     next();
 });
 
+// Explicit Agent-Readiness & Discovery Routes
+app.get('/robots.txt', (req, res) => {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.sendFile(path.join(__dirname, 'robots.txt'));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.sendFile(path.join(__dirname, 'sitemap.xml'));
+});
+
+app.get('/llms.txt', (req, res) => {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.sendFile(path.join(__dirname, 'llms.txt'));
+});
+
+app.get('/.well-known/mcp/server-card.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.sendFile(path.join(__dirname, '.well-known', 'mcp', 'server-card.json'));
+});
+
+// Homepage: RFC 8288 Link headers + Markdown content negotiation for agents
+app.get('/', (req, res) => {
+    res.setHeader(
+        'Link',
+        '</llms.txt>; rel="alternate"; type="text/plain", </>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"'
+    );
+    res.setHeader('Vary', 'Accept');
+
+    const accept = (req.headers.accept || '').toLowerCase();
+    if (accept.includes('text/markdown')) {
+        res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+        return res.send(`# CARROBAAR Drive — Independent Car PDI & Used Car Inspection in Gujarat
+
+> 100% independent 300+ point New Car Pre-Delivery Inspection (PDI), Used Car Inspection, and Automotive Consultation across Gujarat (starting ₹999). Founded by Mechanical Engineer Bhavya Rambhia. Zero dealer bias.
+
+## Key Services & Pricing
+- **New Car PDI**: Starting ₹999 (Tier 1: Anand / Karamsad, Vadodara, Nadiad, Halol, Kheda/Petlad/Borsad), ₹1,499 (Tier 2: Ahmedabad, Gandhinagar, Godhra, Lunawada), ₹1,999 (Tier 3), ₹2,499 (Tier 4: Surat, Bhavnagar).
+- **Used Car Inspection**: 300+ point mechanical, paint micron, flood, chassis weld, and OBD2 odometer tampering audit.
+- **Automotive Consultation**: 1-hour personal car buying & deal review session (₹999–₹1,999).
+
+## Free Tools & Resources
+- [Indian Car VIN & Chassis Number Decoder](https://www.carrobaardrive.com/vin-decoder)
+- [Car Loan EMI & Prepayment Calculator](https://www.carrobaardrive.com/emi-calculator)
+- [Sample 300-Point PDI Report](https://www.carrobaardrive.com/sample-report)
+- [About Founder Bhavya Rambhia](https://www.carrobaardrive.com/my-story)
+- [Car Buyer's Blog](https://www.carrobaardrive.com/blog)
+
+## Contact & Legal
+- Phone / WhatsApp: +91 74980 13236
+- Email: carobaar.drive@gmail.com
+- [Book Inspection](https://www.carrobaardrive.com/#contact)
+- [Terms of Service](https://www.carrobaardrive.com/terms) | [Privacy Policy](https://www.carrobaardrive.com/privacy)
+`);
+    }
+
+    return res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/terms', (req, res) => {
+    res.sendFile(path.join(__dirname, 'terms.html'));
+});
+app.get('/privacy', (req, res) => {
+    res.sendFile(path.join(__dirname, 'privacy.html'));
+});
+app.get('/about', (req, res) => {
+    res.sendFile(path.join(__dirname, 'my-story.html'));
+});
+
 // Explicit Clean URL Page Routes
 
 // Clean URL routes for Sample Report (redirect legacy /sample-pdi-report)
@@ -865,9 +934,15 @@ app.post('/api/tools/emi-calculator', (req, res) => {
     }
 });
 
-// Catch-all route to serve the main HTML index page
-app.get('*', (req, res) => {
-    res.sendFile(__dirname + '/index.html');
+// Return real HTTP 404 for missing pages instead of catch-all 200
+app.use((req, res) => {
+    if (req.path.startsWith('/api/') || req.path.endsWith('.json')) {
+        return res.status(404).json({ success: false, error: 'Not Found' });
+    }
+    if (req.path.endsWith('.txt') || req.path.endsWith('.xml')) {
+        return res.status(404).type('text/plain').send('404 Not Found');
+    }
+    return res.status(404).sendFile(path.join(__dirname, '404.html'));
 });
 
 // Start the Express Server

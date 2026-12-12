@@ -1,12 +1,14 @@
 # Robots.txt for CARROBAAR Drive (https://www.carrobaardrive.com)
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no
 
 # Disallow internal assets or private directories
 Disallow: /scratch/
 Disallow: /test_frames/
 Disallow: /*.json$
 Disallow: /node_modules/
+Allow: /.well-known/mcp/server-card.json
 
 # Sitemaps
 Sitemap: https://www.carrobaardrive.com/sitemap.xml

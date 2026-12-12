@@ -51,7 +51,7 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["LocalBusiness", "AutoRepair"],
+          "@type": ["LocalBusiness", "AutoRepair", "Organization"],
           "@id": "https://www.carrobaardrive.com/#organization",
           "name": "CARROBAAR Drive",
           "alternateName": "CARROBAAR Drive Car Inspection",
@@ -97,8 +97,17 @@
             ]
           },
           "sameAs": [
-            "https://www.instagram.com/carrobaar_drive/"
+            "https://www.instagram.com/carrobaar_drive/",
+            "https://youtube.com/@carrobaardrive"
           ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.carrobaardrive.com/#website",
+          "url": "https://www.carrobaardrive.com",
+          "name": "CARROBAAR Drive",
+          "publisher": { "@id": "https://www.carrobaardrive.com/#organization" },
+          "inLanguage": "en-IN"
         },
         {
           "@type": "FAQPage",
@@ -1857,7 +1866,10 @@
                     <li><a href="#estimator">Pricing Calculator</a></li>
                     <li><a href="#why-us">Why Choose Us</a></li>
                     <li><a href="#faq">FAQs</a></li>
-                    <li><a href="#contact">Book Now</a></li>
+                    <li><a href="#contact">Contact &amp; Book Now</a></li>
+                    <li><a href="/my-story">About Bhavya</a></li>
+                    <li><a href="/terms">Terms of Service</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
                 </ul>
             </div>
             
@@ -1899,7 +1911,7 @@
         </div>
         
         <div class="footer-bottom text-center">
-            <p>&copy; 2026 CARROBAAR Drive. All Rights Reserved. Serving Anand, Vadodara, Ahmedabad, Gandhinagar & Halol.</p>
+            <p>&copy; 2026 CARROBAAR Drive. All Rights Reserved. Serving Anand, Vadodara, Ahmedabad, Gandhinagar &amp; Halol. &middot; <a href="/my-story">About</a> &middot; <a href="#contact">Contact</a> &middot; <a href="/terms">Terms of Service</a> &middot; <a href="/privacy">Privacy Policy</a></p>
         </div>
     </footer>
 
