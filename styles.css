@@ -2041,6 +2041,12 @@ h4 {
     background-color: var(--clr-bg-primary);
     border: 1px solid var(--clr-border);
     border-radius: var(--radius-lg);
+    scroll-margin-top: 85px;
+}
+
+#booking-form {
+    scroll-margin-top: 85px;
+}
     padding: 3rem;
     box-shadow: var(--shadow-lg), var(--glow-purple);
     position: relative;

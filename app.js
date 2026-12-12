@@ -1706,6 +1706,38 @@ function initApp() {
         }
     }
 
+    // ==========================================
+    // Mobile: Scroll "Book Inspection" directly to Request a Booking form
+    // ==========================================
+    function scrollToBookingForm(smooth = true) {
+        const target = document.querySelector(".contact-form-column") || document.getElementById("booking-form");
+        if (!target) return false;
+        const headerOffset = 85;
+        const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({
+            top: Math.max(0, elementPosition - headerOffset),
+            behavior: smooth ? "smooth" : "auto"
+        });
+        return true;
+    }
+
+    document.addEventListener("click", (e) => {
+        const link = e.target.closest('a[href$="#contact"]');
+        if (!link) return;
+        if (window.innerWidth <= 992 && (document.getElementById("booking-form") || document.querySelector(".contact-form-column"))) {
+            const href = link.getAttribute("href") || "";
+            const isSamePage = href === "#contact" || (link.pathname === window.location.pathname && link.hash === "#contact");
+            if (isSamePage) {
+                e.preventDefault();
+                scrollToBookingForm(true);
+            }
+        }
+    });
+
+    if (window.location.hash === "#contact" && window.innerWidth <= 992) {
+        setTimeout(() => scrollToBookingForm(false), 120);
+    }
+
     // Export modal functions to window for app-wide gatekeeping
     window.openLeadModal = openLeadModal;
     window.closeLeadModal = closeLeadModal;
