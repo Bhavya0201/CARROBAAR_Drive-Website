@@ -252,7 +252,9 @@
                 valueEl.classList.remove("is-custom-quote");
                 subEl.textContent = res.isConsultation
                     ? "1-hour personal buying consultation — budget, variant & deal review"
-                    : "All-inclusive doorstep inspection & digital report same day";
+                    : (state.segment === "luxury"
+                        ? "Premium / Luxury approach: time doesn't matter, your satisfaction does • Same-Day digital report"
+                        : "Thorough inspection (min. 1.5 hrs — never rushed) & Same-Day digital report");
                 ctaTextEl.textContent = res.isConsultation
                     ? `Book Consultation (${res.priceText})`
                     : `Book Inspection (${res.priceText})`;
