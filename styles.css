@@ -9470,3 +9470,221 @@ html, body {
 
 
 
+
+
+/* ==========================================
+   Unified City-First Pricing & Booking Component
+   ========================================== */
+.unified-booking-card {
+    background: var(--clr-bg-primary, #ffffff);
+    border: 1px solid var(--clr-border, #e2e8f0);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.unified-step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.unified-step-badge {
+    background: linear-gradient(135deg, #FF6B00, #F59E0B);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.unified-step-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1E1B4B;
+}
+
+.unified-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.unified-field-full {
+    grid-column: 1 / -1;
+}
+
+.unified-field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1E1B4B;
+    margin-bottom: 0.5rem;
+}
+
+.unified-pill-group {
+    display: flex;
+    gap: 0.65rem;
+}
+
+.unified-pill {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    background: #F8FAFC;
+    color: #334155;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.unified-pill.active {
+    background: #1E1B4B;
+    border-color: #1E1B4B;
+    color: #FFFFFF;
+}
+
+.unified-segment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 0.75rem;
+}
+
+.unified-seg-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.75rem 0.9rem;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    background: #F8FAFC;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.unified-seg-btn .seg-name {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #1E1B4B;
+}
+
+.unified-seg-btn .seg-ex {
+    font-size: 0.72rem;
+    color: #64748B;
+    margin-top: 2px;
+    line-height: 1.3;
+}
+
+.unified-seg-btn.active {
+    background: rgba(255, 107, 0, 0.08);
+    border-color: #FF6B00;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.12);
+}
+
+.unified-seg-btn.active .seg-name {
+    color: #EA580C;
+}
+
+.unified-price-box {
+    background: linear-gradient(135deg, #FAF5FF 0%, #FFF7ED 100%);
+    border: 1.5px solid rgba(126, 34, 206, 0.2);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.unified-price-prompt {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #64748B;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.unified-price-revealed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.unified-price-selection {
+    display: block;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: #1E1B4B;
+}
+
+.unified-price-sub {
+    display: block;
+    font-size: 0.82rem;
+    color: #059669;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.unified-price-value {
+    font-family: var(--ff-heading, 'Outfit', sans-serif);
+    font-size: 2.1rem;
+    font-weight: 900;
+    color: #FF6B00;
+}
+
+.unified-price-value.is-custom-quote {
+    font-size: 1.35rem;
+    color: #047857;
+    background: #ECFDF5;
+    border: 1px solid #6EE7B7;
+    padding: 0.4rem 0.95rem;
+    border-radius: 10px;
+}
+
+.unified-cta-row {
+    margin-top: 1.25rem;
+}
+
+.unified-cta-btn {
+    width: 100%;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+/* High-Contrast Custom Quote Action Button with Subtle Pulse */
+@keyframes customQuotePulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+    70% { box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.btn-custom-quote-pulse {
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%) !important;
+    border-color: #047857 !important;
+    color: #FFFFFF !important;
+    animation: customQuotePulse 2s infinite;
+}
+
+.btn-custom-quote-pulse:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+@media (max-width: 768px) {
+    .unified-controls-grid {
+        grid-template-columns: 1fr;
+    }
+    .unified-booking-card {
+        padding: 1.25rem;
+    }
+}

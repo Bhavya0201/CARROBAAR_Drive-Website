@@ -1,0 +1,304 @@
+/**
+ * CARROBAAR Drive - Unified Pricing & Booking Component
+ * Single Source of Truth driven by /pricing-config.json
+ */
+(function () {
+    'use strict';
+
+    const DEFAULT_WA = "917498013236";
+
+    function formatINR(num) {
+        return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    async function loadPricingConfig() {
+        const res = await fetch("/pricing-config.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("Failed to load pricing-config.json");
+        return res.json();
+    }
+
+    function buildCityOptionsHtml(config, preselectCity) {
+        let html = `<option value="">-- Select Your City / Location First --</option>`;
+
+        const primary = config.cities.filter(c => c.primary);
+        const otherPriced = config.cities.filter(c => !c.primary);
+
+        html += `<optgroup label="Primary Hubs (Fastest Dispatch)">`;
+        primary.forEach(c => {
+            const sel = preselectCity === c.name ? "selected" : "";
+            html += `<option value="${c.name}" ${sel}>${c.name}</option>`;
+        });
+        html += `</optgroup>`;
+
+        html += `<optgroup label="Other Gujarat Cities">`;
+        otherPriced.forEach(c => {
+            const sel = preselectCity === c.name ? "selected" : "";
+            html += `<option value="${c.name}" ${sel}>${c.name}</option>`;
+        });
+        html += `</optgroup>`;
+
+        html += `<optgroup label="Farther Cities (>200 km) — Custom Quote">`;
+        config.fartherCities.forEach(name => {
+            const sel = preselectCity === name ? "selected" : "";
+            html += `<option value="${name}" ${sel}>${name}</option>`;
+        });
+        const othersSel = preselectCity === "Others" ? "selected" : "";
+        html += `<option value="Others" ${othersSel}>Others (Outside Listed Cities)</option>`;
+        html += `</optgroup>`;
+
+        return html;
+    }
+
+    function mountUnifiedComponent(root, config) {
+        const preselectCity = root.getAttribute("data-preselect-city") || "";
+        const preselectCat = root.getAttribute("data-preselect-category") || "new";
+        const preselectSeg = root.getAttribute("data-preselect-segment") || "hatchback";
+
+        let state = {
+            city: preselectCity,
+            category: preselectCat,
+            segment: preselectSeg
+        };
+
+        root.innerHTML = `
+            <div class="unified-booking-card">
+                <div class="unified-step-header">
+                    <span class="unified-step-badge">Step 1</span>
+                    <h3 class="unified-step-title">Select City, Vehicle Type &amp; Segment</h3>
+                </div>
+
+                <div class="unified-controls-grid">
+                    <div class="unified-field">
+                        <label for="unified-city-select">1. City / Inspection Location *</label>
+                        <select id="unified-city-select" class="form-control unified-select">
+                            ${buildCityOptionsHtml(config, state.city)}
+                        </select>
+                    </div>
+
+                    <div class="unified-field">
+                        <label>2. Inspection Type *</label>
+                        <div class="unified-pill-group" id="unified-category-pills">
+                            ${config.categories.map(cat => `
+                                <button type="button" class="unified-pill ${state.category === cat.id ? 'active' : ''}" data-category="${cat.id}">
+                                    ${cat.label}
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div class="unified-field unified-field-full">
+                        <label>3. Vehicle Segment *</label>
+                        <div class="unified-segment-grid" id="unified-segment-pills">
+                            ${config.segments.map(seg => `
+                                <button type="button" class="unified-seg-btn ${state.segment === seg.id ? 'active' : ''}" data-segment="${seg.id}">
+                                    <span class="seg-name">${seg.label}</span>
+                                    <span class="seg-ex">${seg.examples}</span>
+                                </button>
+                            `).join("")}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Price Reveal Area -->
+                <div class="unified-price-box" id="unified-price-box">
+                    <div class="unified-price-prompt" id="unified-price-prompt">
+                        <i data-lucide="map-pin"></i>
+                        <span>Select your city above to reveal exact all-inclusive doorstep pricing</span>
+                    </div>
+                    <div class="unified-price-revealed" id="unified-price-revealed" style="display: none;">
+                        <div class="unified-price-meta">
+                            <span class="unified-price-selection" id="unified-price-selection"></span>
+                            <span class="unified-price-sub" id="unified-price-sub">All-inclusive doorstep inspection — no hidden travel fees</span>
+                        </div>
+                        <div class="unified-price-value" id="unified-price-value"></div>
+                    </div>
+                </div>
+
+                <!-- Customer Details + Dynamic CTA -->
+                <form class="unified-lead-form" id="unified-lead-form" novalidate>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="unified-name">Full Name *</label>
+                            <input type="text" id="unified-name" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="unified-phone">Phone / WhatsApp *</label>
+                            <input type="tel" id="unified-phone" class="form-control" placeholder="10-digit mobile number" required maxlength="10">
+                        </div>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="unified-model">Car Brand &amp; Model (Optional)</label>
+                            <input type="text" id="unified-model" class="form-control" placeholder="e.g. Tata Nexon / Hyundai Creta">
+                        </div>
+                        <div class="form-group">
+                            <label for="unified-date">Preferred Date *</label>
+                            <input type="date" id="unified-date" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="unified-cta-row">
+                        <button type="submit" id="unified-submit-btn" class="btn btn-primary btn-lg unified-cta-btn">
+                            <span id="unified-cta-text">Book Inspection on WhatsApp</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="unified-form-error" class="error-message" style="display: none; margin-top: 0.5rem;"></div>
+                </form>
+            </div>
+        `;
+
+        const citySelect = root.querySelector("#unified-city-select");
+        const catBtns = root.querySelectorAll("#unified-category-pills .unified-pill");
+        const segBtns = root.querySelectorAll("#unified-segment-pills .unified-seg-btn");
+        const promptEl = root.querySelector("#unified-price-prompt");
+        const revealedEl = root.querySelector("#unified-price-revealed");
+        const selectionEl = root.querySelector("#unified-price-selection");
+        const subEl = root.querySelector("#unified-price-sub");
+        const valueEl = root.querySelector("#unified-price-value");
+        const submitBtn = root.querySelector("#unified-submit-btn");
+        const ctaTextEl = root.querySelector("#unified-cta-text");
+        const dateInput = root.querySelector("#unified-date");
+        const form = root.querySelector("#unified-lead-form");
+        const errorEl = root.querySelector("#unified-form-error");
+
+        if (dateInput) {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tStr = tomorrow.toISOString().split("T")[0];
+            dateInput.min = tStr;
+            if (!dateInput.value) dateInput.value = tStr;
+        }
+
+        function getPricingResult() {
+            if (!state.city) return { hasCity: false };
+            const cityObj = config.cities.find(c => c.name === state.city);
+            const catObj = config.categories.find(c => c.id === state.category);
+            const segObj = config.segments.find(s => s.id === state.segment);
+
+            if (!cityObj) {
+                return {
+                    hasCity: true,
+                    isCustomQuote: true,
+                    cityName: state.city,
+                    categoryLabel: catObj ? catObj.label : state.category,
+                    segmentLabel: segObj ? segObj.label : state.segment,
+                    priceText: "Request Pricing"
+                };
+            }
+
+            const tier = config.tiers[cityObj.tier];
+            const amount = tier[state.category][state.segment];
+            return {
+                hasCity: true,
+                isCustomQuote: false,
+                cityName: cityObj.name,
+                categoryLabel: catObj ? catObj.label : state.category,
+                segmentLabel: segObj ? segObj.label : state.segment,
+                amount: amount,
+                priceText: formatINR(amount)
+            };
+        }
+
+        function renderState() {
+            const res = getPricingResult();
+            if (!res.hasCity) {
+                promptEl.style.display = "flex";
+                revealedEl.style.display = "none";
+                submitBtn.classList.remove("btn-custom-quote-pulse");
+                ctaTextEl.textContent = "Book Inspection on WhatsApp";
+                return;
+            }
+
+            promptEl.style.display = "none";
+            revealedEl.style.display = "flex";
+            selectionEl.textContent = `${res.cityName} • ${res.categoryLabel} • ${res.segmentLabel}`;
+
+            if (res.isCustomQuote) {
+                valueEl.textContent = "Request Pricing";
+                valueEl.classList.add("is-custom-quote");
+                subEl.textContent = "Outside 200 km hub — instant custom quote via WhatsApp";
+                ctaTextEl.textContent = "Get Custom Quote on WhatsApp";
+                submitBtn.classList.add("btn-custom-quote-pulse");
+            } else {
+                valueEl.textContent = res.priceText;
+                valueEl.classList.remove("is-custom-quote");
+                subEl.textContent = "All-inclusive doorstep inspection — no hidden travel fees";
+                ctaTextEl.textContent = `Book Inspection (${res.priceText})`;
+                submitBtn.classList.remove("btn-custom-quote-pulse");
+            }
+        }
+
+        citySelect.addEventListener("change", (e) => {
+            state.city = e.target.value;
+            renderState();
+        });
+
+        catBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                catBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                state.category = btn.getAttribute("data-category");
+                renderState();
+            });
+        });
+
+        segBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                segBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                state.segment = btn.getAttribute("data-segment");
+                renderState();
+            });
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            errorEl.style.display = "none";
+
+            if (!state.city) {
+                errorEl.textContent = "Please select your City / Location first.";
+                errorEl.style.display = "block";
+                citySelect.focus();
+                return;
+            }
+
+            const name = root.querySelector("#unified-name").value.trim();
+            const phone = root.querySelector("#unified-phone").value.trim();
+            const model = root.querySelector("#unified-model").value.trim() || "Not specified";
+            const date = dateInput.value || "Flexible";
+
+            if (!name || !/^[0-9]{10}$/.test(phone)) {
+                errorEl.textContent = "Please enter your name and a valid 10-digit mobile number.";
+                errorEl.style.display = "block";
+                return;
+            }
+
+            const res = getPricingResult();
+            const waNum = config.whatsappNumber || DEFAULT_WA;
+            const msg = `Hi CARROBAAR Drive, I want to book an inspection:%0A` +
+                `• City: ${encodeURIComponent(res.cityName)}%0A` +
+                `• Type: ${encodeURIComponent(res.categoryLabel)}%0A` +
+                `• Segment: ${encodeURIComponent(res.segmentLabel)}%0A` +
+                `• Quoted Price: ${encodeURIComponent(res.priceText)}%0A` +
+                `• Car Model: ${encodeURIComponent(model)}%0A` +
+                `• Preferred Date: ${encodeURIComponent(date)}%0A` +
+                `• Name: ${encodeURIComponent(name)} (${encodeURIComponent(phone)})`;
+
+            window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener");
+        });
+
+        renderState();
+        if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const roots = document.querySelectorAll("[data-unified-booking]");
+        if (!roots.length) return;
+        try {
+            const config = await loadPricingConfig();
+            roots.forEach(root => mountUnifiedComponent(root, config));
+        } catch (err) {
+            console.error("Unified Booking Component error:", err);
+        }
+    });
+})();

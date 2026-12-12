@@ -55,6 +55,13 @@ app.get('/sample-report', (req, res) => {
     res.sendFile(path.join(__dirname, 'sample-pdi-report.html'));
 });
 
+// Dynamic Gujarat City Landing Pages
+app.get('/car-pdi-:city', (req, res, next) => {
+    const f = path.join(__dirname, `car-pdi-${req.params.city}.html`);
+    if (fs.existsSync(f)) return res.sendFile(f);
+    next();
+});
+
 // Gujarat City Landing Pages
 app.get('/car-pdi-anand', (req, res) => {
     res.sendFile(path.join(__dirname, 'car-pdi-anand.html'));

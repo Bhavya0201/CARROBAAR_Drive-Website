@@ -1669,96 +1669,8 @@
                 </div>
                 
                 <!-- Sleek Booking Form Card -->
-                <div class="contact-form-column">
-                    <form class="booking-form" id="booking-form" novalidate>
-                        <h3 class="form-title">Request a Booking</h3>
-                        <p class="form-subtitle">Choose your service and input vehicle details</p>
-                        
-                        <div class="form-group-row">
-                            <div class="form-group">
-                                <label for="form-name">Full Name *</label>
-                                <input type="text" id="form-name" class="form-control" placeholder="Enter your name" required>
-                                <span class="error-message" id="error-name">Please enter your name</span>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="form-phone">Phone Number *</label>
-                                <input type="tel" id="form-phone" class="form-control" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
-                                <span class="error-message" id="error-phone">Enter a valid 10-digit number</span>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group-row">
-                            <div class="form-group">
-                                <label for="form-service">Required Service *</label>
-                                <select id="form-service" class="form-control" required>
-                                    <option value="pdi" selected>New Car PDI & Inspection</option>
-                                    <option value="used-inspection">Used Car Inspection (300+ points)</option>
-                                    <option value="buying-assistance">Buying & Selling Assistance</option>
-                                    <option value="consultation">Automotive Consultation</option>
-                                </select>
-                                <span class="error-message" id="error-service">Please select a service</span>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="form-vehicle-type">Vehicle Category *</label>
-                                <select id="form-vehicle-type" class="form-control" required>
-                                    <option value="hatchback">Hatchback</option>
-                                    <option value="sedan">Sedan</option>
-                                    <option value="suv">SUV / MUV</option>
-                                    <option value="ev">Electric Vehicle (EV)</option>
-                                    <option value="luxury">Luxury</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group-row">
-                            <div class="form-group">
-                                <label for="form-car-model">Car Brand & Model (e.g., Hyundai Creta)</label>
-                                <input type="text" id="form-car-model" class="form-control" placeholder="Optional">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="form-date">Preferred Date *</label>
-                                <input type="date" id="form-date" class="form-control" required>
-                                <span class="error-message" id="error-date">Please select a date</span>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="form-message">Special Instructions / Location Details</label>
-                            <textarea id="form-message" class="form-control" rows="3" placeholder="Explain your needs or specify dealer showroom location..."></textarea>
-                        </div>
-                        
-                        <!-- Dynamic Estimated Price Banner -->
-                        <div class="booking-price-banner" id="booking-price-banner">
-                            <div class="booking-price-info">
-                                <span class="booking-price-label">Estimated Inspection Fee:</span>
-                                <span class="booking-price-subtext" id="booking-price-subtext">New Car PDI • Hatchback</span>
-                            </div>
-                            <div class="booking-price-tag" id="booking-price-tag">
-                                <span class="booking-price-currency">₹</span>
-                                <span class="booking-price-amount" id="booking-price-amount">999</span>
-                            </div>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-btn">
-                            <span>Request Callback</span>
-                            <i data-lucide="arrow-right" class="btn-arrow"></i>
-                        </button>
-                        
-                        <!-- Form Success Feedback Overlay -->
-                        <div class="form-success-overlay" id="form-success-overlay" style="display: none;">
-                            <div class="success-message-box">
-                                <div class="success-icon-container">
-                                    <i data-lucide="check" class="success-check-icon"></i>
-                                </div>
-                                <h4 id="success-heading"></h4>
-                                <p id="success-message-body"></p>
-                                <button type="button" class="btn btn-secondary btn-sm" id="success-close-btn">Done</button>
-                            </div>
-                        </div>
-                    </form>
+                <div class="contact-form-column" style="padding:0;border:none;background:transparent;">
+                    <div data-unified-booking id="booking-form"></div>
                 </div>
             </div>
         </section>
@@ -2120,5 +2032,6 @@
 
     <!-- JS Logic -->
     <script src="app.js?v=smooth"></script>
+    <script src="/pricing-booking-component.js"></script>
 </body>
 </html>

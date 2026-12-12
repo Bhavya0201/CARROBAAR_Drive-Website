@@ -1,0 +1,76 @@
+{
+  "currency": "INR",
+  "symbol": "₹",
+  "whatsappNumber": "917498013236",
+  "segments": [
+    { "id": "hatchback", "label": "Hatchback", "examples": "Swift, i20, Tiago, Baleno, Altroz" },
+    { "id": "sedan", "label": "Sedan", "examples": "City, Verna, Dzire, Amaze, Slavia, Virtus" },
+    { "id": "suv", "label": "SUV", "examples": "Nexon, Brezza, Creta, Seltos, XUV700, Scorpio-N" },
+    { "id": "ev", "label": "EV", "examples": "Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD" },
+    { "id": "luxury", "label": "Premium / Luxury", "examples": "BMW, Mercedes, Audi, Volvo, Fortuner, Innova" }
+  ],
+  "categories": [
+    { "id": "new", "label": "New Car (PDI)" },
+    { "id": "used", "label": "Used Car Inspection" }
+  ],
+  "tiers": {
+    "tier1": {
+      "label": "Tier 1",
+      "startingPrice": 999,
+      "priceRange": "₹999 - ₹5999",
+      "new": { "hatchback": 999, "sedan": 1499, "suv": 1999, "ev": 2999, "luxury": 4999 },
+      "used": { "hatchback": 1499, "sedan": 1999, "suv": 2499, "ev": 2999, "luxury": 5999 }
+    },
+    "tier2": {
+      "label": "Tier 2",
+      "startingPrice": 1499,
+      "priceRange": "₹1499 - ₹6499",
+      "new": { "hatchback": 1499, "sedan": 1999, "suv": 2499, "ev": 3499, "luxury": 5499 },
+      "used": { "hatchback": 1999, "sedan": 2499, "suv": 2999, "ev": 3499, "luxury": 6499 }
+    },
+    "tier3": {
+      "label": "Tier 3",
+      "startingPrice": 1999,
+      "priceRange": "₹1999 - ₹6999",
+      "new": { "hatchback": 1999, "sedan": 2499, "suv": 2999, "ev": 3999, "luxury": 5999 },
+      "used": { "hatchback": 2499, "sedan": 2999, "suv": 3499, "ev": 3999, "luxury": 6999 }
+    },
+    "tier4": {
+      "label": "Tier 4",
+      "startingPrice": 2499,
+      "priceRange": "₹2499 - ₹7499",
+      "new": { "hatchback": 2499, "sedan": 2999, "suv": 3499, "ev": 4499, "luxury": 6499 },
+      "used": { "hatchback": 2999, "sedan": 3499, "suv": 3999, "ev": 4499, "luxury": 7499 }
+    }
+  },
+  "cities": [
+    { "name": "Anand / Karamsad", "slug": "car-pdi-anand", "tier": "tier1", "primary": true },
+    { "name": "Vadodara", "slug": "car-pdi-vadodara", "tier": "tier1", "primary": true },
+    { "name": "Nadiad", "slug": "car-pdi-nadiad", "tier": "tier1", "primary": true },
+    { "name": "Halol", "slug": "car-pdi-halol", "tier": "tier1", "primary": true },
+    { "name": "Godhra", "slug": "car-pdi-godhra", "tier": "tier2", "primary": true },
+    { "name": "Ahmedabad", "slug": "car-pdi-ahmedabad", "tier": "tier2", "primary": true },
+    { "name": "Kheda / Petlad / Borsad", "slug": "car-pdi-kheda-petlad-borsad", "tier": "tier1", "primary": false },
+    { "name": "Gandhinagar", "slug": "car-pdi-gandhinagar", "tier": "tier2", "primary": false },
+    { "name": "Lunawada", "slug": "car-pdi-lunawada", "tier": "tier2", "primary": false },
+    { "name": "Bharuch", "slug": "car-pdi-bharuch", "tier": "tier3", "primary": false },
+    { "name": "Ankleshwar", "slug": "car-pdi-ankleshwar", "tier": "tier3", "primary": false },
+    { "name": "Himmatnagar", "slug": "car-pdi-himmatnagar", "tier": "tier3", "primary": false },
+    { "name": "Mehsana", "slug": "car-pdi-mehsana", "tier": "tier3", "primary": false },
+    { "name": "Dahod", "slug": "car-pdi-dahod", "tier": "tier3", "primary": false },
+    { "name": "Surendranagar", "slug": "car-pdi-surendranagar", "tier": "tier3", "primary": false },
+    { "name": "Rajpipla", "slug": "car-pdi-rajpipla", "tier": "tier3", "primary": false },
+    { "name": "Modasa", "slug": "car-pdi-modasa", "tier": "tier3", "primary": false },
+    { "name": "Chhota Udaipur", "slug": "car-pdi-chhota-udaipur", "tier": "tier3", "primary": false },
+    { "name": "Botad", "slug": "car-pdi-botad", "tier": "tier3", "primary": false },
+    { "name": "Patan", "slug": "car-pdi-patan", "tier": "tier3", "primary": false },
+    { "name": "Bhavnagar", "slug": "car-pdi-bhavnagar", "tier": "tier4", "primary": false },
+    { "name": "Surat", "slug": "car-pdi-surat", "tier": "tier4", "primary": false }
+  ],
+  "fartherCities": [
+    "Rajkot", "Jamnagar", "Junagadh", "Morbi", "Amreli", "Porbandar", "Veraval",
+    "Khambhalia", "Dwarka", "Gondal", "Jetpur", "Navsari", "Valsad", "Vapi",
+    "Vyara", "Bardoli", "Bilimora", "Ahwa", "Palanpur", "Deesa", "Tharad",
+    "Bhuj", "Gandhidham", "Anjar", "Mundra", "Mandvi"
+  ]
+}
