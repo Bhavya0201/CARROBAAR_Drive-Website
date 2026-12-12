@@ -1746,7 +1746,7 @@ function initApp() {
     // ==========================================
     // WebMCP In-Browser Agent Tool Registration
     // ==========================================
-    if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+    if (!window.__carrobaarWebMcpDone && typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
         try {
             navigator.modelContext.registerTool({
                 name: "get_pdi_pricing",

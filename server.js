@@ -113,6 +113,9 @@ app.get('/privacy', (req, res) => {
 app.get('/about', (req, res) => {
     res.sendFile(path.join(__dirname, 'my-story.html'));
 });
+app.get('/contact', (req, res) => {
+    res.sendFile(path.join(__dirname, 'contact.html'));
+});
 
 // Explicit Clean URL Page Routes
 
