@@ -463,7 +463,7 @@
                     </p>
                 </div>
 
-                <div class="defects-grid">
+                <div class="defects-grid" id="defectsGrid">
                     <!-- Card 1: Roof Panel Alignment -->
                     <div class="defect-card">
                         <div class="defect-img-wrapper">
@@ -491,7 +491,7 @@
                     </div>
 
                     <!-- Card 3: Door Trim Fitment -->
-                    <div class="defect-card">
+                    <div class="defect-card defect-card--extra">
                         <div class="defect-img-wrapper">
                             <img src="assets/defect_door_trim.png" alt="Interior door panel trim and rubber weatherstrip seal fitment" class="defect-img" loading="lazy">
                             <div class="red-inspection-circle"></div>
@@ -504,7 +504,7 @@
                     </div>
 
                     <!-- Card 4: Wiper Cowl & Glass Staining -->
-                    <div class="defect-card">
+                    <div class="defect-card defect-card--extra">
                         <div class="defect-img-wrapper">
                             <img src="assets/defect_wiper_cowl.png" alt="Wiper arm streak marks, cowl plastic and windshield glass inspection" class="defect-img" loading="lazy">
                             <div class="red-inspection-circle"></div>
@@ -515,6 +515,14 @@
                             <p>Wiper arm sweep friction marks, cowl plastic oxidation, and glass mineral staining from outdoor yard storage.</p>
                         </div>
                     </div>
+                </div>
+
+                <div class="defects-expand-wrap">
+                    <button type="button" class="defects-expand-btn" id="defectsToggleBtn" aria-expanded="false" aria-controls="defectsGrid">
+                        <span class="defects-expand-text">View All 4 Real Inspection Examples</span>
+                        <span class="defects-expand-badge">+2 more</span>
+                        <i data-lucide="chevron-down" class="defects-expand-icon"></i>
+                    </button>
                 </div>
 
                 <!-- Bottom Cost Box -->

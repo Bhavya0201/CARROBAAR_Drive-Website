@@ -1829,3 +1829,23 @@ if (document.readyState === 'loading') {
 } else {
     initApp();
 }
+
+// Compact Defect Examples Gallery Toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const defectsGrid = document.getElementById('defectsGrid');
+    const defectsToggleBtn = document.getElementById('defectsToggleBtn');
+    if (defectsGrid && defectsToggleBtn) {
+        defectsToggleBtn.addEventListener('click', () => {
+            const isExpanded = defectsGrid.classList.toggle('is-expanded');
+            defectsToggleBtn.setAttribute('aria-expanded', String(isExpanded));
+            const textEl = defectsToggleBtn.querySelector('.defects-expand-text');
+            const badgeEl = defectsToggleBtn.querySelector('.defects-expand-badge');
+            if (textEl) {
+                textEl.textContent = isExpanded ? 'Show Fewer Examples' : 'View All 4 Real Inspection Examples';
+            }
+            if (badgeEl) {
+                badgeEl.style.display = isExpanded ? 'none' : '';
+            }
+        });
+    }
+});

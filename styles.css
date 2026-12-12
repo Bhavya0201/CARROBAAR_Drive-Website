@@ -9892,3 +9892,80 @@ body.js-mid-tabs-ready .mid-tab-panel:not(.active-panel) {
         font-size: 0.84rem;
     }
 }
+
+/* Compact Defect Examples Gallery */
+.new-car-problems-section .defects-grid {
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+.new-car-problems-section .defect-card {
+    border-radius: 14px;
+}
+.new-car-problems-section .defect-img-wrapper {
+    height: 155px;
+}
+.new-car-problems-section .defect-content {
+    padding: 0.9rem 1.05rem;
+}
+.new-car-problems-section .defect-content h3 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+}
+.new-car-problems-section .defect-content p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+.new-car-problems-section .defects-grid:not(.is-expanded) .defect-card--extra {
+    display: none;
+}
+.defects-expand-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.defects-expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    transition: all 0.2s ease;
+}
+.defects-expand-btn:hover {
+    border-color: #fc7e24;
+    background: #fff7ed;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(252, 126, 36, 0.14);
+}
+.defects-expand-badge {
+    background: #fff1e6;
+    color: #ea580c;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+.defects-expand-icon {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+.defects-expand-btn[aria-expanded="true"] .defects-expand-icon {
+    transform: rotate(180deg);
+}
+@media (max-width: 768px) {
+    .new-car-problems-section .defect-img-wrapper {
+        height: 135px;
+    }
+    .defects-expand-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
