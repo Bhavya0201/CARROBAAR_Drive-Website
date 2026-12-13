@@ -54,51 +54,157 @@
           "@type": ["LocalBusiness", "AutoRepair", "Organization"],
           "@id": "https://www.carrobaardrive.com/#organization",
           "name": "CARROBAAR Drive",
+          "legalName": "CARROBAAR DRIVE",
           "alternateName": "CARROBAAR Drive Car Inspection",
           "url": "https://www.carrobaardrive.com",
           "logo": "https://www.carrobaardrive.com/assets/logo.png",
           "image": "https://www.carrobaardrive.com/assets/logo.png",
           "telephone": "+91-74980-13236",
           "email": "carobaar.drive@gmail.com",
-          "priceRange": "₹999 - ₹4999",
-          "description": "Independent 300+ point New Car PDI & Used Car Inspection across Anand, Vidyanagar, Nadiad, Vadodara, Ahmedabad, Surat and throughout Gujarat.",
+          "foundingDate": "2026-10-01",
+          "priceRange": "₹999 - ₹7499",
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "MSME Udyam Registration (Government of India)",
+            "value": "UDYAM-GJ-03-0087362"
+          },
+          "description": "Independent, commission-free 300+ point New Car PDI & Used Car Inspection across Anand, Vadodara, Nadiad, Halol, Ahmedabad, Gandhinagar, Surat and all Gujarat. Paint micron scan, bi-directional OBD-II diagnostics & Same-Day digital report.",
           "founder": {
             "@type": "Person",
+            "@id": "https://www.carrobaardrive.com/my-story#bhavya",
             "name": "Bhavya Rambhia",
-            "jobTitle": "Mechanical Engineer & Automotive Quality Specialist"
+            "jobTitle": "Mechanical Engineer & Automotive Quality Specialist",
+            "url": "https://www.carrobaardrive.com/my-story"
           },
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Anand",
             "addressRegion": "Gujarat",
+            "postalCode": "388325",
             "addressCountry": "IN"
           },
-          "areaServed": ["Anand", "Vidyanagar", "Vadodara", "Ahmedabad", "Gandhinagar", "Halol"],
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 22.5469,
+            "longitude": 72.9277
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "08:00",
+              "closes": "21:00"
+            }
+          ],
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+91-74980-13236",
+              "email": "carobaar.drive@gmail.com",
+              "contactType": "customer service",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi", "Gujarati"],
+              "url": "https://wa.me/917498013236"
+            }
+          ],
+          "areaServed": [
+            "Anand", "Karamsad", "Vadodara", "Nadiad", "Halol", "Ahmedabad",
+            "Gandhinagar", "Godhra", "Bharuch", "Ankleshwar", "Mehsana", "Surat",
+            "Bhavnagar", "Gujarat"
+          ],
+          "knowsAbout": [
+            "New Car Pre-Delivery Inspection (PDI)",
+            "Used Car Pre-Purchase Inspection",
+            "Digital Paint Thickness Micron Testing",
+            "OBD-II ECU & Odometer Tampering Diagnostics",
+            "Indian 17-Digit VIN & Chassis Decoding",
+            "Automotive Consultation"
+          ],
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Car Inspection Services",
+            "name": "Car Inspection & Consultation Services",
             "itemListElement": [
               {
                 "@type": "Offer",
+                "price": "999",
+                "priceCurrency": "INR",
                 "itemOffered": {
                   "@type": "Service",
                   "name": "New Car Pre-Delivery Inspection (PDI)",
-                  "description": "Comprehensive 300+ point technical check at dealer stockyard before RTO registration and delivery."
+                  "description": "300+ point technical check at dealer stockyard before RTO registration and delivery (starts ₹999 at Primary Hubs Anand, Vadodara, Nadiad & Halol; ₹1,999 outstations)."
                 }
               },
               {
                 "@type": "Offer",
+                "price": "1499",
+                "priceCurrency": "INR",
                 "itemOffered": {
                   "@type": "Service",
                   "name": "Used Car Comprehensive Pre-Purchase Inspection",
-                  "description": "Full mechanical, bodywork micron paint scan, OBD-II diagnostic scan, and test drive evaluation."
+                  "description": "Full mechanical, paint micron scan, OBD-II rollback & fault scan, flood audit, and test drive evaluation (starts ₹1,499 at Primary Hubs)."
+                }
+              },
+              {
+                "@type": "Offer",
+                "price": "999",
+                "priceCurrency": "INR",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "1-on-1 Automotive Consultation",
+                  "description": "Independent expert advisory on variant selection, on-road quote review, and pre-booking verification."
                 }
               }
             ]
           },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "reviewCount": "6",
+            "bestRating": "5",
+            "worstRating": "1"
+          },
+          "review": [
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Dr. Bhavdeep Mungala" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "PDI of Honda Amaze 2023 Petrol MT in Anand caught a non-glowing AC switch lamp. The entire ₹12,000 panel assembly was replaced free before delivery."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Swapnil Umale" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Nexon CNG 2026 PDI in Vadodara spotted panel gaps, flushness misalignment, and paint rework, which the dealer corrected before handover."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Dr. Rajendra Umale" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Honda City 2024 CVT inspection in Ahmedabad flagged an ORVM scratch and missing engine undercover locks before delivery."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Amish Rambhia" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Full unbiased Honda City PDI in Ahmedabad using digital paint micron meter, OBD-II scan, and electrical fitment checks gave total peace of mind."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Nilesh Shah" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Maruti Ertiga PDI in Gandhinagar caught a spongy brake pedal caused by trapped air in the brake line, fixed by the dealer before delivery."
+            },
+            {
+              "@type": "Review",
+              "author": { "@type": "Person", "name": "Deep Upadhyay" },
+              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "reviewBody": "Used Tata Punch inspection in Surat flagged minor bodywork, broken light, upcoming 12V battery replacement, and wiper wear for negotiation."
+            }
+          ],
           "sameAs": [
             "https://www.instagram.com/carrobaar_drive/",
-            "https://youtube.com/@carrobaardrive"
+            "https://youtube.com/@carrobaardrive",
+            "https://wa.me/917498013236"
           ]
         },
         {

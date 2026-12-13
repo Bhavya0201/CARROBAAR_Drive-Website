@@ -14,6 +14,10 @@
         "description": "Get exact all-inclusive New Car PDI, Used Car Inspection, or Automotive Consultation pricing for any Gujarat city and vehicle segment."
       },
       {
+        "name": "get_contact_and_booking",
+        "description": "Get official verified phone (+91 74980 13236), WhatsApp link, email, MSME Udyam registration (UDYAM-GJ-03-0087362), and booking URLs for CARROBAAR Drive."
+      },
+      {
         "name": "decode_indian_vin",
         "description": "Decode a 17-digit or 19-digit Indian car VIN / chassis number to find manufacturing month, year, and manufacturer rules."
       },

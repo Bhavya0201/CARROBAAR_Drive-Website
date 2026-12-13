@@ -75,6 +75,95 @@ app.get('/.well-known/mcp/server-card.json', (req, res) => {
     res.sendFile(path.join(__dirname, '.well-known', 'mcp', 'server-card.json'));
 });
 
+// MCP Server Endpoint (JSON-RPC + Tool Discovery for AI Agents)
+app.get('/api/mcp', (req, res) => {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    return res.sendFile(path.join(__dirname, '.well-known', 'mcp', 'server-card.json'));
+});
+
+app.post('/api/mcp', (req, res) => {
+    const { id = null, method, params = {} } = req.body || {};
+    const ok = (result) => res.json({ jsonrpc: '2.0', id, result });
+    const err = (code, message) => res.json({ jsonrpc: '2.0', id, error: { code, message } });
+
+    if (method === 'initialize') {
+        return ok({
+            protocolVersion: '2024-11-05',
+            serverInfo: { name: 'carrobaar-drive-mcp', version: '1.0.0' },
+            capabilities: { tools: {}, resources: {} }
+        });
+    }
+    if (method === 'tools/list') {
+        return ok({
+            tools: [
+                {
+                    name: 'get_pdi_pricing',
+                    description: 'Get exact all-inclusive New Car PDI, Used Car Inspection, or Automotive Consultation pricing for any Gujarat city and vehicle segment.',
+                    inputSchema: {
+                        type: 'object',
+                        properties: {
+                            city: { type: 'string', description: 'Gujarat city name (e.g. Anand / Karamsad, Vadodara, Ahmedabad, Surat, Rajkot)' },
+                            category: { type: 'string', enum: ['new', 'used', 'consultation'] },
+                            segment: { type: 'string', enum: ['hatchback', 'sedan', 'suv', 'ev', 'luxury'] }
+                        },
+                        required: ['city', 'category', 'segment']
+                    }
+                },
+                {
+                    name: 'get_contact_and_booking',
+                    description: 'Get official verified contact details, MSME Udyam registration, and WhatsApp booking links for CARROBAAR Drive.',
+                    inputSchema: { type: 'object', properties: {} }
+                }
+            ]
+        });
+    }
+    if (method === 'tools/call') {
+        const toolName = params.name;
+        const args = params.arguments || {};
+        if (toolName === 'get_contact_and_booking') {
+            return ok({
+                content: [{
+                    type: 'text',
+                    text: JSON.stringify({
+                        brand: 'CARROBAAR Drive',
+                        legalName: 'CARROBAAR DRIVE',
+                        msmeUdyamNumber: 'UDYAM-GJ-03-0087362',
+                        founder: 'Bhavya Rambhia (Mechanical Engineer)',
+                        phone: '+91 74980 13236',
+                        whatsappUrl: 'https://wa.me/917498013236',
+                        email: 'carobaar.drive@gmail.com',
+                        website: 'https://www.carrobaardrive.com',
+                        bookingUrl: 'https://www.carrobaardrive.com/contact',
+                        primaryHubs: ['Anand / Karamsad', 'Vadodara', 'Nadiad', 'Halol']
+                    })
+                }]
+            });
+        }
+        if (toolName === 'get_pdi_pricing') {
+            try {
+                const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'pricing-config.json'), 'utf8'));
+                const cityInput = String(args.city || '').trim().toLowerCase();
+                const cat = String(args.category || 'new').toLowerCase();
+                const seg = String(args.segment || 'hatchback').toLowerCase();
+                if (cat === 'consultation') {
+                    const price = cfg.consultationRates[seg] || 999;
+                    return ok({ content: [{ type: 'text', text: JSON.stringify({ city: args.city, category: 'consultation', segment: seg, priceINR: price, phone: '+91 74980 13236', whatsapp: 'https://wa.me/917498013236' }) }] });
+                }
+                const matched = cfg.cities.find(c => c.name.toLowerCase().includes(cityInput) || cityInput.includes(c.name.toLowerCase().split('/')[0].trim()));
+                if (matched && cfg.tiers[matched.tier] && cfg.tiers[matched.tier][cat]) {
+                    const price = cfg.tiers[matched.tier][cat][seg];
+                    return ok({ content: [{ type: 'text', text: JSON.stringify({ city: matched.name, tier: matched.tier, category: cat, segment: seg, priceINR: price, phone: '+91 74980 13236', whatsapp: 'https://wa.me/917498013236', note: 'All-inclusive inspection and Same-Day digital report' }) }] });
+                }
+                return ok({ content: [{ type: 'text', text: JSON.stringify({ city: args.city, category: cat, segment: seg, pricingType: 'Custom Scheduled Outstation Quote', phone: '+91 74980 13236', whatsapp: 'https://wa.me/917498013236' }) }] });
+            } catch (e) {
+                return err(-32603, 'Pricing config unavailable');
+            }
+        }
+        return err(-32601, 'Tool not found');
+    }
+    return err(-32601, 'Method not supported');
+});
+
 // Homepage: RFC 8288 Link headers + Markdown content negotiation for agents
 app.get('/', (req, res) => {
     res.setHeader(
@@ -103,9 +192,11 @@ app.get('/', (req, res) => {
 - [Car Buyer's Blog](https://www.carrobaardrive.com/blog)
 
 ## Contact & Legal
-- Phone / WhatsApp: +91 74980 13236
+- Phone / WhatsApp: +91 74980 13236 (https://wa.me/917498013236)
 - Email: carobaar.drive@gmail.com
-- [Book Inspection](https://www.carrobaardrive.com/#contact)
+- MSME Udyam Reg. No: UDYAM-GJ-03-0087362 (CARROBAAR DRIVE, Anand, Gujarat)
+- Hours: Mon–Sun 08:00 AM – 09:00 PM IST
+- [Book Inspection](https://www.carrobaardrive.com/contact)
 - [Terms of Service](https://www.carrobaardrive.com/terms) | [Privacy Policy](https://www.carrobaardrive.com/privacy)
 `);
     }
