@@ -10036,17 +10036,17 @@ body.js-mid-tabs-ready .mid-tab-panel:not(.active-panel) {
     padding: 0.85rem 1.25rem;
     margin: 0 auto 1rem;
     max-width: 960px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
     font-size: 0.84rem;
-    color: #cbd5e1;
+    color: #475569;
     text-align: center;
 }
 .udyam-badge {
     display: inline-flex;
     align-items: center;
-    background: rgba(22, 163, 74, 0.16);
-    color: #86efac;
-    border: 1px solid rgba(34, 197, 94, 0.35);
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
     padding: 0.25rem 0.7rem;
     border-radius: 999px;
     font-size: 0.76rem;
@@ -10054,6 +10054,6 @@ body.js-mid-tabs-ready .mid-tab-panel:not(.active-panel) {
     letter-spacing: 0.02em;
 }
 .udyam-detail strong {
-    color: #ffffff;
+    color: #0f172a;
     font-weight: 700;
 }
