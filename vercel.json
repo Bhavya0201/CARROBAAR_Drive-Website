@@ -1,8 +1,44 @@
 {
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/about",
+      "destination": "/my-story",
+      "permanent": true
+    },
     {
       "source": "/sample-pdi-report",
       "destination": "/sample-report",
+      "permanent": true
+    },
+    {
+      "source": "/sample-pdi-report.html",
+      "destination": "/sample-report",
+      "permanent": true
+    },
+    {
+      "source": "/sample-report.html",
+      "destination": "/sample-report",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/vin-decoder/index",
+      "destination": "/vin-decoder",
+      "permanent": true
+    },
+    {
+      "source": "/vin-decoder/index.html",
+      "destination": "/vin-decoder",
       "permanent": true
     },
     {

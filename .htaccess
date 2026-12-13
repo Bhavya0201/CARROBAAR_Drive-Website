@@ -1,17 +1,27 @@
 # Hostinger Clean URLs & SEO Canonical Rewrites
 RewriteEngine On
+DirectorySlash Off
+ErrorDocument 404 /404.html
 
 # Ensure HTTPS & Canonical www
 RewriteCond %{HTTP_HOST} ^carrobaardrive\.com$ [NC]
 RewriteRule ^(.*)$ https://www.carrobaardrive.com/$1 [L,R=301]
 
-# 1. Redirect /index.html to root domain (/)
+# 1. Redirect /index.html and /about to canonical URLs
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html\ HTTP/
 RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^about/?$ /my-story [R=301,L]
 
-# Redirect legacy /sample-pdi-report to clean /sample-report
+# Redirect legacy /sample-pdi-report and /sample-report.html to clean /sample-report
 RewriteRule ^sample-pdi-report(\.html)?/?$ /sample-report [R=301,L]
+RewriteRule ^sample-report\.html/?$ /sample-report [R=301,L]
 RewriteRule ^vin-decoder/mg-mahindra(\.html)?/?$ /vin-decoder/mahindra [R=301,L]
+
+# Redirect /blog/index(.html) and /vin-decoder/index(.html) and trailing slashes to clean canonicals
+RewriteRule ^blog/index(\.html)?/?$ /blog [R=301,L]
+RewriteRule ^vin-decoder/index(\.html)?/?$ /vin-decoder [R=301,L]
+RewriteCond %{REQUEST_URI} ^/(.+)/$
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 
 # 2. Redirect any /page.html URL to clean extensionless /page URL (except blog & vin-decoder subpages)
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+)\.html\ HTTP/

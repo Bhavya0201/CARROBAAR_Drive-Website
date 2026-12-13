@@ -33,14 +33,23 @@ app.use((req, res, next) => {
     next();
 });
 
-// Clean URLs Middleware: Redirect any *.html URL to clean extensionless URL
+// Clean URLs & Canonical Redirect Middleware
 app.use((req, res, next) => {
     if (req.path === '/index.html') {
         return res.redirect(301, '/');
     }
+    if (req.path === '/blog/index' || req.path === '/blog/index.html' || req.path === '/blog/') {
+        return res.redirect(301, '/blog');
+    }
+    if (req.path === '/vin-decoder/index' || req.path === '/vin-decoder/index.html' || req.path === '/vin-decoder/') {
+        return res.redirect(301, '/vin-decoder');
+    }
     if (req.path.endsWith('.html') && !req.path.includes('/assets/')) {
         const cleanPath = req.path.slice(0, -5);
-        return res.redirect(301, cleanPath);
+        return res.redirect(301, cleanPath === '/sample-pdi-report' ? '/sample-report' : cleanPath);
+    }
+    if (req.path.length > 1 && req.path.endsWith('/') && !req.path.startsWith('/api/')) {
+        return res.redirect(301, req.path.slice(0, -1));
     }
     next();
 });
@@ -81,9 +90,9 @@ app.get('/', (req, res) => {
 
 > 100% independent 300+ point New Car Pre-Delivery Inspection (PDI), Used Car Inspection, and Automotive Consultation across Gujarat (starting ₹999). Founded by Mechanical Engineer Bhavya Rambhia. Zero dealer bias.
 
-## Key Services & Pricing
-- **New Car PDI**: Starting ₹999 (Tier 1: Anand / Karamsad, Vadodara, Nadiad, Halol, Kheda/Petlad/Borsad), ₹1,499 (Tier 2: Ahmedabad, Gandhinagar, Godhra, Lunawada), ₹1,999 (Tier 3), ₹2,499 (Tier 4: Surat, Bhavnagar).
-- **Used Car Inspection**: 300+ point mechanical, paint micron, flood, chassis weld, and OBD2 odometer tampering audit.
+## Key Services & Pricing (MSME Udyam: UDYAM-GJ-03-0087362)
+- **New Car PDI**: Starting ₹999 (Primary Hubs: Anand / Karamsad, Vadodara, Nadiad, Halol), ₹1,999 (All other Gujarat tier cities including Ahmedabad, Gandhinagar, Godhra, Bharuch, Mehsana), ₹2,499 (Surat, Bhavnagar), or Custom Outstation Quote (>200 km).
+- **Used Car Inspection**: 300+ point mechanical, paint micron, flood, chassis weld, and OBD2 odometer tampering audit (from ₹1,499 at Primary Hubs).
 - **Automotive Consultation**: 1-hour personal car buying & deal review session (₹999–₹1,999).
 
 ## Free Tools & Resources
@@ -111,7 +120,7 @@ app.get('/privacy', (req, res) => {
     res.sendFile(path.join(__dirname, 'privacy.html'));
 });
 app.get('/about', (req, res) => {
-    res.sendFile(path.join(__dirname, 'my-story.html'));
+    res.redirect(301, '/my-story');
 });
 app.get('/contact', (req, res) => {
     res.sendFile(path.join(__dirname, 'contact.html'));
@@ -181,14 +190,11 @@ app.get('/vin-decoder/mg-mahindra', (req, res) => {
     res.redirect(301, '/vin-decoder/mahindra');
 });
 
-app.get('/sample-pdi-report', (req, res) => {
-    res.sendFile(path.join(__dirname, 'sample-pdi-report.html'));
-});
 app.get('/my-story', (req, res) => {
     res.sendFile(path.join(__dirname, 'my-story.html'));
 });
 app.get('/vin-decoder', (req, res) => {
-    res.sendFile(path.join(__dirname, 'vin-decoder.html'));
+    res.sendFile(path.join(__dirname, 'vin-decoder', 'index.html'));
 });
 app.get('/emi-calculator', (req, res) => {
     res.sendFile(path.join(__dirname, 'emi-calculator.html'));
@@ -200,9 +206,6 @@ app.get('/vin-decoding-explained', (req, res) => {
     res.sendFile(path.join(__dirname, 'vin-decoding-explained.html'));
 });
 app.get('/blog', (req, res) => {
-    res.sendFile(path.join(__dirname, 'blog', 'index.html'));
-});
-app.get('/blog/', (req, res) => {
     res.sendFile(path.join(__dirname, 'blog', 'index.html'));
 });
 app.get('/blog/:slug', (req, res, next) => {
@@ -229,8 +232,8 @@ app.get('/:slug', (req, res, next) => {
     next();
 });
 
-// Serve static frontend assets from the root directory
-app.use(express.static(__dirname));
+// Serve static frontend assets from the root directory without auto directory slash redirects
+app.use(express.static(__dirname, { redirect: false }));
 
 // Initialize Twilio Client helper
 let twilioClient = null;
