@@ -40,8 +40,8 @@
       "label": "Tier 3",
       "startingPrice": 1999,
       "priceRange": "₹1999 - ₹6999",
-      "new": { "hatchback": 1999, "sedan": 2499, "suv": 2999, "ev": 3999, "luxury": 5999 },
-      "used": { "hatchback": 2499, "sedan": 2999, "suv": 3499, "ev": 3999, "luxury": 6999 }
+      "new": { "hatchback": 1999, "sedan": 1999, "suv": 2499, "ev": 3999, "luxury": 5999 },
+      "used": { "hatchback": 2499, "sedan": 2499, "suv": 2999, "ev": 3999, "luxury": 6999 }
     },
     "tier4": {
       "label": "Tier 4",
@@ -56,11 +56,11 @@
     { "name": "Vadodara", "slug": "car-pdi-vadodara", "tier": "tier1", "primary": true },
     { "name": "Nadiad", "slug": "car-pdi-nadiad", "tier": "tier1", "primary": true },
     { "name": "Halol", "slug": "car-pdi-halol", "tier": "tier1", "primary": true },
-    { "name": "Godhra", "slug": "car-pdi-godhra", "tier": "tier2", "primary": true },
-    { "name": "Ahmedabad", "slug": "car-pdi-ahmedabad", "tier": "tier2", "primary": true },
-    { "name": "Kheda / Petlad / Borsad", "slug": "car-pdi-kheda-petlad-borsad", "tier": "tier1", "primary": false },
-    { "name": "Gandhinagar", "slug": "car-pdi-gandhinagar", "tier": "tier2", "primary": false },
-    { "name": "Lunawada", "slug": "car-pdi-lunawada", "tier": "tier2", "primary": false },
+    { "name": "Godhra", "slug": "car-pdi-godhra", "tier": "tier3", "primary": true },
+    { "name": "Ahmedabad", "slug": "car-pdi-ahmedabad", "tier": "tier3", "primary": true },
+    { "name": "Kheda / Petlad / Borsad", "slug": "car-pdi-kheda-petlad-borsad", "tier": "tier3", "primary": false },
+    { "name": "Gandhinagar", "slug": "car-pdi-gandhinagar", "tier": "tier3", "primary": false },
+    { "name": "Lunawada", "slug": "car-pdi-lunawada", "tier": "tier3", "primary": false },
     { "name": "Bharuch", "slug": "car-pdi-bharuch", "tier": "tier3", "primary": false },
     { "name": "Ankleshwar", "slug": "car-pdi-ankleshwar", "tier": "tier3", "primary": false },
     { "name": "Himmatnagar", "slug": "car-pdi-himmatnagar", "tier": "tier3", "primary": false },
