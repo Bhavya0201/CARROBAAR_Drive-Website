@@ -7,9 +7,9 @@
     { "id": "sedan", "label": "Sedan", "examples": "Dzire, Amaze, Aura, Tigor, etc." },
     { "id": "compact_suv", "label": "Compact SUV", "examples": "Nexon, Brezza, Venue, Sonet, Syros, Kiger, Magnite, Altroz, XUV 3XO, Taisor, etc." },
     { "id": "suv", "label": "SUV (4.3m Segment)", "examples": "Creta, Seltos, Grand Vitara, Hyryder, Elevate, Taigun, Kushaq, Astor, Basalt, Bayon, Sierra, Curvv, Carens, Ertiga, XL6, etc." },
-    { "id": "premium_sedan", "label": "Premium Sedan", "examples": "City, Virtus, Slavia, Verna, Octavia, Camry, etc." },
+    { "id": "premium_sedan", "label": "Premium Sedan", "examples": "City, Virtus, Slavia, Verna, Octavia, etc." },
     { "id": "premium_suv", "label": "Premium SUV", "examples": "XUV7XO, XUV700, Scorpio-N, Scorpio Classic, Harrier, Safari, Alcazar, Hector, Innova Crysta, Hycross, Thar Roxx, etc." },
-    { "id": "luxury", "label": "Luxury Vehicles", "examples": "Fortuner, Gloster, Legender, Kodiaq, Tiguan, BMW, Mercedes-Benz, Audi, Jaguar, Land Rover, Volvo, Lexus, etc." },
+    { "id": "luxury", "label": "Luxury Vehicles", "examples": "Camry, Fortuner, Gloster, Legender, Kodiaq, Tiguan, BMW, Mercedes-Benz, Audi, Jaguar, Land Rover, Volvo, Lexus, etc." },
     { "id": "ev", "label": "EV (Electric Vehicle)", "examples": "Tiago.ev, Punch.ev, Nexon.ev, Curvv.ev, Harrier.ev, Windsor EV, Comet EV, MG ZS EV, Creta Electric, XEV 9e, BE 6, BYD, etc." }
   ],
   "categories": [

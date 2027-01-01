@@ -20,9 +20,9 @@
 - **Sedan:** Dzire, Amaze, Aura, Tigor, etc.
 - **Compact SUV:** Nexon, Brezza, Venue, Sonet, Syros, Kiger, Magnite, Altroz, XUV 3XO, Taisor, etc.
 - **SUV (4.3m Segment):** Creta, Seltos, Grand Vitara, Hyryder, Elevate, Taigun, Kushaq, Astor, Basalt, Bayon, Sierra, Curvv, Carens, Ertiga, XL6, etc.
-- **Premium Sedan:** City, Virtus, Slavia, Verna, Octavia, Camry, etc.
+- **Premium Sedan:** City, Virtus, Slavia, Verna, Octavia, etc.
 - **Premium SUV:** XUV7XO, XUV700, Scorpio-N, Scorpio Classic, Harrier, Safari, Alcazar, Hector, Innova Crysta, Hycross, Thar Roxx, etc.
-- **Luxury Vehicles:** Fortuner, Gloster, Legender, Kodiaq, Tiguan, BMW, Mercedes-Benz, Audi, Jaguar, Land Rover, Volvo, Lexus, etc.
+- **Luxury Vehicles:** Camry, Fortuner, Gloster, Legender, Kodiaq, Tiguan, BMW, Mercedes-Benz, Audi, Jaguar, Land Rover, Volvo, Lexus, etc.
 - **EV (Electric Vehicle):** Tiago.ev, Punch.ev, Nexon.ev, Curvv.ev, Harrier.ev, Windsor EV, Comet EV, MG ZS EV, Creta Electric, XEV 9e, BE 6, BYD, etc.
 
 ### City-Wise Starting Prices (All-Inclusive + Same-Day Digital Report)
