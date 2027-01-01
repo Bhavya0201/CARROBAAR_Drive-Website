@@ -1,0 +1,22 @@
+{
+  "name": "CARROBAAR Drive — Car PDI & VIN Decoder",
+  "short_name": "CARROBAAR",
+  "description": "Independent 300+ point New Car PDI, Used Car Inspection & free Indian VIN Decoder across Gujarat.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FC7E24",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

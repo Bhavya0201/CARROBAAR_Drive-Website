@@ -10057,3 +10057,33 @@ body.js-mid-tabs-ready .mid-tab-panel:not(.active-panel) {
     color: #0f172a;
     font-weight: 700;
 }
+
+/* Safari & iOS Optimizations */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+section[id],
+#booking-form {
+    scroll-margin-top: 84px;
+}
+.city-static-price-table > div {
+    -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 768px) {
+    /* Prevent iOS Safari auto-zoom on form field focus */
+    input,
+    select,
+    textarea,
+    .form-control,
+    .unified-select,
+    .vin-input {
+        font-size: 16px !important;
+    }
+    /* Respect notched iPhone home-indicator safe area */
+    .mobile-sticky-cta-bar {
+        padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+        padding-left: calc(0.75rem + env(safe-area-inset-left));
+        padding-right: calc(0.75rem + env(safe-area-inset-right));
+    }
+}

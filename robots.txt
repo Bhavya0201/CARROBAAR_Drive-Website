@@ -1,5 +1,20 @@
 # Robots.txt for CARROBAAR Drive (https://www.carrobaardrive.com)
 
+# Apple Search, Siri, Spotlight & Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Major Search Engines (Google, Bing/ChatGPT Search, DuckDuckGo)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Search & Answer Engines
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -26,6 +41,7 @@ Disallow: /*.json$
 Disallow: /node_modules/
 Allow: /.well-known/mcp/server-card.json
 Allow: /pricing-config.json
+Allow: /site.webmanifest
 
 # Sitemaps
 Sitemap: https://www.carrobaardrive.com/sitemap.xml
