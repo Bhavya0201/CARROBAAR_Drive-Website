@@ -1,38 +1,79 @@
 /**
- * CARROBAAR PDI - Vehicle VIN Decoder Engine
- * Decodes 17-digit (and extended 19-digit) VINs for Indian & Global Car Brands.
+ * CARROBAAR Drive - Vehicle VIN Decoder Engine
+ * Decodes 17-digit (and extended 19-digit Hyundai/Kia India) VINs with strict Brand-to-WMI interlock validation.
  */
 
 (function () {
     'use strict';
 
+    // Hyundai & Kia India exact sequences (skips I, O, Q, U, Z for year; skips I for month)
+    const HYUNDAI_KIA_YEAR_SEQ = 'ABCDEFGHJKLMNPRSTVWXY1234'; // 2010–2034
+    const HYUNDAI_KIA_MONTH_SEQ = 'ABCDEFGHJKLM';             // Jan–Dec
+    const MONTHS = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    // Modular Brand → Allowed WMI Prefixes (first 3 characters)
+    // Add new brands or plant prefixes here easily.
+    const BRAND_WMI_MAP = {
+        hyundai:    ['MAL'],
+        kia:        ['MZB', 'KNA'],
+        maruti:     ['MA3', 'MBH'],
+        tata:       ['MAT'],
+        mahindra:   ['MA1', 'MAH'],
+        honda:      ['MAK', 'ME4', 'MHR'],
+        toyota:     ['MBJ', 'AHT', 'MHF'],
+        skoda:      ['TMB', 'MEX'],
+        volkswagen: ['MEX', 'WVW'],
+        mg:         ['MZ7', 'LSJ', 'LJ8'],
+        renault:    ['MEE', 'MCA'],
+        nissan:     ['MDH'],
+        ford:       ['MAJ', 'MNB', 'MA6'],
+        fiat:       ['MCA', 'ZFA'],
+        jeep:       ['MCA', '3D7', '1C4'],
+        citroen:    ['MBL', 'VR7', 'M3L'],
+        chevrolet:  ['MA6', 'KL1'],
+        mitsubishi: ['JMB', 'MMT']
+    };
+
     // WMI (World Manufacturer Identifier) Brand Auto-Detection Map
     const WMI_MAP = {
-        'MA3': 'maruti',
-        'MBH': 'tata',
-        'MAT': 'tata',
-        'MAH': 'mahindra',
-        'MA1': 'mahindra',
         'MAL': 'hyundai',
-        'MZK': 'kia',
+        'MZB': 'kia',
         'KNA': 'kia',
-        'ME4': 'honda',
+        'MA3': 'maruti',
+        'MBH': 'maruti',
+        'MAT': 'tata',
+        'MA1': 'mahindra',
+        'MAH': 'mahindra',
         'MAK': 'honda',
-        'AHT': 'toyota',
+        'ME4': 'honda',
+        'MHR': 'honda',
         'MBJ': 'toyota',
+        'AHT': 'toyota',
+        'MHF': 'toyota',
         'TMB': 'skoda',
-        'MZA': 'skoda',
-        'WVW': 'volkswagen',
         'MEX': 'volkswagen',
-        'MNB': 'ford',
-        'MA6': 'ford',
-        'MZB': 'nissan',
-        'MCA': 'renault',
-        'ZFA': 'fiat',
-        'KL1': 'chevrolet',
+        'WVW': 'volkswagen',
+        'MZ7': 'mg',
+        'LSJ': 'mg',
         'LJ8': 'mg',
+        'MEE': 'renault',
+        'MDH': 'nissan',
+        'MAJ': 'ford',
+        'MNB': 'ford',
+        'MA6': 'chevrolet',
+        'KL1': 'chevrolet',
+        'MCA': 'jeep',
         '3D7': 'jeep',
-        'VR7': 'citroen'
+        '1C4': 'jeep',
+        'ZFA': 'fiat',
+        'MBL': 'citroen',
+        'VR7': 'citroen',
+        'M3L': 'citroen',
+        'JMB': 'mitsubishi',
+        'MMT': 'mitsubishi'
     };
 
     // Manufacturer Decoding Rules
@@ -53,20 +94,21 @@
             name: "Hyundai",
             yearPos: 10,
             monthPos: 19,
-            fallbackMonthPos: 11,
-            notes: "Hyundai India VINs often contain 19 characters with Month at 19th position (or 11th for 17-digit VINs)."
+            isHyundaiKia: true,
+            notes: "Hyundai India uses a 19-character VIN: 10th character is Year (A=2010…4=2034), 19th character after '*' is Month (A=Jan…M=Dec, skips I)."
+        },
+        kia: {
+            name: "Kia",
+            yearPos: 10,
+            monthPos: 19,
+            isHyundaiKia: true,
+            notes: "Kia India uses the same 19-character VIN format as Hyundai: 10th character is Year (A=2010…4=2034), 19th character after '*' is Month (A=Jan…M=Dec, skips I)."
         },
         mahindra: {
             name: "Mahindra",
             yearPos: 10,
             monthPos: 12,
             notes: "10th character is Year, 11th is Assembly Plant, 12th is Month."
-        },
-        kia: {
-            name: "Kia Motors",
-            yearPos: 10,
-            monthPos: 11,
-            notes: "Follows ISO 3779 standard (10th Year, 11th Month)."
         },
         honda: {
             name: "Honda",
@@ -157,18 +199,17 @@
         }
     };
 
-    // Standard Year Mapping
+    // Standard Year Mapping (2010–2034)
     const YEAR_MAP = {
         'A': 2010, 'B': 2011, 'C': 2012, 'D': 2013, 'E': 2014,
         'F': 2015, 'G': 2016, 'H': 2017, 'J': 2018, 'K': 2019,
         'L': 2020, 'M': 2021, 'N': 2022, 'P': 2023, 'R': 2024,
         'S': 2025, 'T': 2026, 'V': 2027, 'W': 2028, 'X': 2029,
-        'Y': 2030,
-        '1': 2001, '2': 2002, '3': 2003, '4': 2004, '5': 2005,
-        '6': 2006, '7': 2007, '8': 2008, '9': 2009, '0': 2010
+        'Y': 2030, '1': 2031, '2': 2032, '3': 2033, '4': 2034,
+        '5': 2005, '6': 2006, '7': 2007, '8': 2008, '9': 2009, '0': 2010
     };
 
-    // Standard Month Mapping (Matches VIN Decoder.csv Indian OEM rules)
+    // Standard Month Mapping
     const MONTH_MAP = {
         'A': 'January',
         'B': 'February',
@@ -198,6 +239,80 @@
         'O': 'October'
     };
 
+    function sanitizeVin(raw) {
+        return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9*]/g, '');
+    }
+
+    function validateBrandVinInterlock(selectedBrand, vin) {
+        const cleanVin = sanitizeVin(vin);
+        if (!selectedBrand || selectedBrand === 'auto' || selectedBrand === 'generic' || cleanVin.length < 3) {
+            return { valid: true };
+        }
+        const allowedPrefixes = BRAND_WMI_MAP[selectedBrand];
+        if (!allowedPrefixes || !allowedPrefixes.length) {
+            return { valid: true };
+        }
+        const prefix = cleanVin.substring(0, 3);
+        if (allowedPrefixes.includes(prefix)) {
+            return { valid: true };
+        }
+        const detectedKey = WMI_MAP[prefix];
+        const selectedName = (BRAND_RULES[selectedBrand] && BRAND_RULES[selectedBrand].name) || selectedBrand;
+        if (detectedKey && BRAND_RULES[detectedKey]) {
+            return {
+                valid: false,
+                prefix,
+                detectedBrand: detectedKey,
+                message: `Brand mismatch: This VIN belongs to ${BRAND_RULES[detectedKey].name} (${prefix}), but ${selectedName} is selected. Please select the correct brand.`
+            };
+        }
+        return {
+            valid: false,
+            prefix,
+            detectedBrand: null,
+            message: `Brand mismatch: Prefix '${prefix}' does not match ${selectedName} (expected ${allowedPrefixes.join(' / ')}). Please select the correct brand.`
+        };
+    }
+
+    function decodeHyundaiKia(cleanVin) {
+        const yearChar = cleanVin[9] || '';
+        const yIdx = HYUNDAI_KIA_YEAR_SEQ.indexOf(yearChar);
+        const decodedYear = yIdx >= 0 ? (2010 + yIdx) : null;
+
+        let monthChar = '';
+        let decodedMonth = null;
+        if (cleanVin.length >= 19) {
+            monthChar = cleanVin[18] || '';
+            const mIdx = HYUNDAI_KIA_MONTH_SEQ.indexOf(monthChar);
+            decodedMonth = mIdx >= 0 ? MONTHS[mIdx] : 'Invalid month code';
+        } else {
+            decodedMonth = 'Month code missing (19th char required after *)';
+        }
+
+        return {
+            yearCode: yearChar,
+            decodedYear,
+            monthCode: monthChar || '—',
+            decodedMonth
+        };
+    }
+
+    // Export reusable engine for Node/tests
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+            BRAND_WMI_MAP,
+            WMI_MAP,
+            BRAND_RULES,
+            HYUNDAI_KIA_YEAR_SEQ,
+            HYUNDAI_KIA_MONTH_SEQ,
+            sanitizeVin,
+            validateBrandVinInterlock,
+            decodeHyundaiKia
+        };
+    }
+
+    if (typeof document === 'undefined') return;
+
     // Initialize VIN Decoder DOM events
     document.addEventListener("DOMContentLoaded", () => {
         const vinInput = document.getElementById("vin-input");
@@ -205,15 +320,43 @@
         const decodeBtn = document.getElementById("btn-decode-vin");
         const resetBtn = document.getElementById("btn-reset-vin");
         const charCount = document.getElementById("vin-char-counter");
-        const resultSection = document.getElementById("vin-result-section");
         const previewBoxesContainer = document.getElementById("vin-preview-boxes");
         const errorAlert = document.getElementById("vin-error-alert");
 
         if (!vinInput) return;
 
-        // Auto-convert VIN to uppercase & sanitize invalid characters (I, O, Q are not allowed in standard VINs)
+        function setDecodeBlocked(blocked, msg) {
+            if (decodeBtn) {
+                decodeBtn.disabled = blocked;
+                decodeBtn.setAttribute("aria-disabled", String(blocked));
+                decodeBtn.style.opacity = blocked ? "0.55" : "";
+                decodeBtn.style.cursor = blocked ? "not-allowed" : "";
+            }
+            if (blocked && msg) {
+                showVinError(msg);
+                const placeholderEl = document.getElementById("res-placeholder-card");
+                const activeResultEl = document.getElementById("res-active-content");
+                if (placeholderEl) placeholderEl.style.display = "flex";
+                if (activeResultEl) activeResultEl.style.display = "none";
+            } else if (!blocked) {
+                hideVinError();
+            }
+        }
+
+        function runInterlockCheck(cleanVin) {
+            const selectedBrand = brandSelect ? brandSelect.value : "auto";
+            const check = validateBrandVinInterlock(selectedBrand, cleanVin);
+            if (!check.valid) {
+                setDecodeBlocked(true, check.message);
+                return false;
+            }
+            setDecodeBlocked(false);
+            return true;
+        }
+
+        // Preserve '*' for Hyundai/Kia 19-char chassis numbers
         vinInput.addEventListener("input", (e) => {
-            let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+            const val = sanitizeVin(e.target.value);
             e.target.value = val;
 
             if (charCount) {
@@ -225,32 +368,31 @@
                 }
             }
 
-            // Auto-detect brand if brand is set to "auto"
+            // Auto-detect brand hint when dropdown is set to "auto"
+            const hint = document.getElementById("brand-autodetect-hint");
             if (brandSelect && brandSelect.value === "auto" && val.length >= 3) {
                 const wmi = val.substring(0, 3);
-                if (WMI_MAP[wmi]) {
-                    const detectedBrand = WMI_MAP[wmi];
-                    const detectedOption = brandSelect.querySelector(`option[value="${detectedBrand}"]`);
-                    if (detectedOption) {
-                        const hint = document.getElementById("brand-autodetect-hint");
-                        if (hint) {
-                            hint.textContent = `⚡ Auto-detected: ${BRAND_RULES[detectedBrand].name}`;
-                            hint.style.display = "block";
-                        }
+                if (WMI_MAP[wmi] && BRAND_RULES[WMI_MAP[wmi]]) {
+                    if (hint) {
+                        hint.textContent = `Auto-detected: ${BRAND_RULES[WMI_MAP[wmi]].name}`;
+                        hint.style.display = "block";
                     }
+                } else if (hint) {
+                    hint.style.display = "none";
                 }
+            } else if (hint) {
+                hint.style.display = "none";
             }
 
             renderVinPreview(val);
+            runInterlockCheck(val);
         });
 
-        // Decode immediately with ZERO login gate
         function handleDecodeRequest(e) {
             if (e) e.preventDefault();
             decodeVin(false);
         }
 
-        // Trigger decode on enter key
         vinInput.addEventListener("keypress", (e) => {
             if (e.key === "Enter") {
                 handleDecodeRequest(e);
@@ -263,8 +405,10 @@
 
         if (brandSelect) {
             brandSelect.addEventListener("change", () => {
-                renderVinPreview(vinInput.value.trim().toUpperCase());
-                if (vinInput.value.trim().length >= 17) {
+                const cleanVal = sanitizeVin(vinInput.value);
+                renderVinPreview(cleanVal);
+                const ok = runInterlockCheck(cleanVal);
+                if (ok && cleanVal.length >= 17) {
                     decodeVin(false);
                 }
             });
@@ -273,7 +417,7 @@
         // Support 1-click sample VIN chips
         document.querySelectorAll(".vin-sample-chip").forEach(chip => {
             chip.addEventListener("click", () => {
-                const sampleVin = (chip.getAttribute("data-vin") || "").toUpperCase();
+                const sampleVin = sanitizeVin(chip.getAttribute("data-vin") || "");
                 const sampleBrand = chip.getAttribute("data-brand") || "auto";
                 if (brandSelect && brandSelect.querySelector(`option[value="${sampleBrand}"]`)) {
                     brandSelect.value = sampleBrand;
@@ -286,7 +430,9 @@
                 const hint = document.getElementById("brand-autodetect-hint");
                 if (hint) hint.style.display = "none";
                 renderVinPreview(sampleVin);
-                decodeVin(false);
+                if (runInterlockCheck(sampleVin)) {
+                    decodeVin(false);
+                }
             });
         });
 
@@ -297,7 +443,7 @@
         function initVinDecoderState() {
             const urlParams = new URLSearchParams(window.location.search);
             const paramBrand = urlParams.get("brand");
-            const paramVin = (urlParams.get("vin") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+            const paramVin = sanitizeVin(urlParams.get("vin") || "");
             const defaultBrand = (brandSelect && brandSelect.getAttribute("data-default-brand")) || paramBrand;
             if (brandSelect && defaultBrand && brandSelect.querySelector(`option[value="${defaultBrand}"]`)) {
                 brandSelect.value = defaultBrand;
@@ -310,12 +456,14 @@
                     charCount.classList.add("valid-length");
                 }
                 renderVinPreview(paramVin);
-                decodeVin(false);
+                if (runInterlockCheck(paramVin)) {
+                    decodeVin(false);
+                }
                 return;
             }
 
             const sampleAttr = vinInput.getAttribute("data-sample-vin");
-            const initialVin = sampleAttr || "MA3JMTB1SSCC74788";
+            const initialVin = sanitizeVin(sampleAttr || "MA3JMTB1SSCC74788");
             if (!vinInput.value) {
                 vinInput.value = initialVin;
                 if (charCount) {
@@ -323,7 +471,9 @@
                     charCount.classList.add("valid-length");
                 }
                 renderVinPreview(initialVin);
-                decodeVin(true);
+                if (runInterlockCheck(initialVin)) {
+                    decodeVin(true);
+                }
             }
         }
 
@@ -336,11 +486,8 @@
                 charCount.textContent = "0 / 17+";
                 charCount.classList.remove("valid-length");
             }
-            if (errorAlert) {
-                errorAlert.style.display = "none";
-                errorAlert.textContent = "";
-            }
-            
+            setDecodeBlocked(false);
+
             const placeholderEl = document.getElementById("res-placeholder-card");
             const activeResultEl = document.getElementById("res-active-content");
             if (placeholderEl) placeholderEl.style.display = "flex";
@@ -402,9 +549,16 @@
         }
 
         function decodeVin(isPreview = false) {
-            const vin = vinInput.value.trim().toUpperCase();
+            const vin = sanitizeVin(vinInput.value);
+            vinInput.value = vin;
+
             if (!vin) {
-                showVinError("Please enter your 17-digit Vehicle Identification Number (VIN).");
+                showVinError("Please enter your 17-digit (or 19-digit for Hyundai/Kia) Vehicle Identification Number (VIN).");
+                return;
+            }
+
+            // Strict Brand-to-VIN Interlock Check
+            if (!runInterlockCheck(vin)) {
                 return;
             }
 
@@ -420,35 +574,42 @@
 
             let yearPos = rule.yearPos;
             let monthPos = rule.monthPos;
+            let yearCode = '';
+            let decodedYear = null;
+            let monthCode = '';
+            let decodedMonth = null;
 
-            // Handle fallbacks for 17-character VINs on Hyundai/Fiat
-            if (vin.length < 19 && rule.fallbackMonthPos) {
-                monthPos = rule.fallbackMonthPos;
-            }
-            if (vin.length < 19 && rule.fallbackYearPos) {
-                yearPos = rule.fallbackYearPos;
-            }
+            if (rule.isHyundaiKia) {
+                const hk = decodeHyundaiKia(vin);
+                yearCode = hk.yearCode;
+                decodedYear = hk.decodedYear;
+                monthCode = hk.monthCode;
+                decodedMonth = hk.decodedMonth;
+            } else {
+                if (vin.length < 19 && rule.fallbackMonthPos) {
+                    monthPos = rule.fallbackMonthPos;
+                }
+                if (vin.length < 19 && rule.fallbackYearPos) {
+                    yearPos = rule.fallbackYearPos;
+                }
 
-            // Extract Year Code
-            let yearCode = vin[yearPos - 1] || '';
-            let decodedYear = YEAR_MAP[yearCode] || null;
+                yearCode = vin[yearPos - 1] || '';
+                decodedYear = YEAR_MAP[yearCode] || null;
 
-            // Special handling for Volkswagen (5th & 6th characters as calendar year e.g. 12 = 2012, 24 = 2024)
-            if (rule.isVW && vin.length >= 6) {
-                const vwYearPair = vin.substring(4, 6);
-                if (/^\d{2}$/.test(vwYearPair)) {
-                    const parsed = parseInt(vwYearPair, 10);
-                    if (parsed >= 10 && parsed <= 35) {
-                        decodedYear = 2000 + parsed;
+                if (rule.isVW && vin.length >= 6) {
+                    const vwYearPair = vin.substring(4, 6);
+                    if (/^\d{2}$/.test(vwYearPair)) {
+                        const parsed = parseInt(vwYearPair, 10);
+                        if (parsed >= 10 && parsed <= 35) {
+                            decodedYear = 2000 + parsed;
+                        }
                     }
                 }
+
+                monthCode = vin[monthPos - 1] || '';
+                decodedMonth = MONTH_MAP[monthCode] || null;
             }
 
-            // Extract Month Code
-            let monthCode = vin[monthPos - 1] || '';
-            let decodedMonth = MONTH_MAP[monthCode] || null;
-
-            // Format Results UI
             displayVinResults({
                 vin,
                 brandName: rule.name,
@@ -490,7 +651,6 @@
                 previewBadge.style.display = "none";
             }
 
-            // Calculate Vehicle Age / Freshness Assessment
             const currentYear = new Date().getFullYear();
 
             let freshnessBadge = document.getElementById("res-freshness-badge");
@@ -513,7 +673,6 @@
                 }
             }
 
-            // Dynamic Post-Decode PDI Conversion CTA
             const activeResultEl = document.getElementById("res-active-content");
             let postDecodeCta = document.getElementById("res-pdi-cta-box");
             if (activeResultEl && !postDecodeCta) {
@@ -527,13 +686,13 @@
                 postDecodeCta.innerHTML = `
                     <div style="flex: 1; min-width: 190px;">
                         <div style="font-size: 0.78rem; font-weight: 800; color: #C2410C; text-transform: uppercase;">
-                            ${isOld ? '⚠️ Stockyard Age Detected' : '🛡️ Next Step Before Delivery'}
+                            ${isOld ? 'Stockyard Age Detected' : 'Next Step Before Delivery'}
                         </div>
                         <div style="font-size: 0.84rem; color: #431407; line-height: 1.4;">
                             ${isOld ? 'Verify yard wear, battery health & repainted panels with a 300+ pt PDI.' : 'Confirm zero transit scratches, paint repaints or ECU faults before registration.'}
                         </div>
                     </div>
-                    <a href="/#contact" class="btn btn-primary btn-sm" style="white-space: nowrap; font-size: 0.8rem; padding: 0.5rem 0.95rem;">Book ₹999 PDI →</a>
+                    <a href="/#contact" class="btn btn-primary btn-sm" style="white-space: nowrap; font-size: 0.8rem; padding: 0.5rem 0.95rem;">Book PDI (from ₹999) →</a>
                 `;
             }
 
@@ -559,7 +718,6 @@
             }
         }
 
-        // Render boxes matching current input value
         renderVinPreview(vinInput.value || "");
     });
 })();

@@ -15,7 +15,7 @@ Manufacturer / Model,Year Character Position,Month Character Position,Additional
 3. Honda,10th Character,9th Character,
 4. Mahindra,10th Character,12th Character,"10th Digit is Year (e.g., 2=2001, 3=2002); 11th is Plant Code; 12th is Month."
 5. Mitsubishi,10th Character,11th Character,
-6. Hyundai,10th Character,19th Character,VIN string may be 19 characters long.
+6. Hyundai,10th Character,19th Character,"Hyundai India uses 19-character VIN (17 chars + * + 19th month letter). WMI: MAL."
 7. Fiat,19th & 20th Characters,18th Character,"e.g., NZ = 2010. String is longer than the standard 17 characters."
 8. Skoda,10th Character,6th Character,
 9. Volkswagen,5th & 6th Characters,4th Character,"10th character represents the MODEL YEAR. 5th/6th together make the calendar year (e.g., 12 = 2012)."
@@ -24,7 +24,7 @@ Manufacturer / Model,Year Character Position,Month Character Position,Additional
 12. Ford,11th Character,12th Character,
 13. Nissan,10th Character,11th Character,
 14. Renault,10th Character,11th Character,
-15. Kia,10th Character,11th Character,Follows standard ISO 3779 for 10th character year.
+15. Kia,10th Character,19th Character,"Kia India uses the same 19-character VIN format as Hyundai (17 chars + * + 19th month letter). WMI: MZB / KNA."
 16. Jeep,10th Character,11th Character,
 17. MG Motor,10th Character,11th Character,
 18. Citroen,10th Character,11th Character,
@@ -48,7 +48,7 @@ N,N/A,,
 P,N/A,(Trailblazer uses P for Nov & Dec),
 ,,,
 ,,,
-SECTION 4: STANDARD YEAR CODES (2010 - 2030),,,
+SECTION 4: STANDARD YEAR CODES (2010 - 2034),,,
 Code,Year,,
 A,2010,,
 B,2011,,
@@ -71,3 +71,7 @@ V,2027,,
 W,2028,,
 X,2029,,
 Y,2030,,
+1,2031,,
+2,2032,,
+3,2033,,
+4,2034,,
