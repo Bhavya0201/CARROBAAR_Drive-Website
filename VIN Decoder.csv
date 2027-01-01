@@ -8,7 +8,7 @@ Important Note,Always count the characters from left to right.,,
 ,,,
 SECTION 2: MANUFACTURER VIN DECODING RULES (ALL 18 BRANDS),,,
 Manufacturer / Model,Year Character Position,Month Character Position,Additional Notes / Exceptions
-1. Tata Motors,10th Character,12th Character,
+1. Tata Motors,10th Character,12th Character,"Prefixes: MAT / MBH (shared with Maruti). Custom month map: A–H, J=Sep, K=Oct, N=Nov, P=Dec (skips I, L, M, O)."
 2. Chevrolet (Pre-Feb 2011),10th Character,9th Character,
 2. Chevrolet (Effective Feb 2011),9th Character,7th Character,"Look for a separate placard near the front left door (bottom right) for a 2-character Month/Year code (e.g., GF = July 2015)."
 2. Chevrolet (Trailblazer),9th Character,4th Character,
@@ -20,10 +20,10 @@ Manufacturer / Model,Year Character Position,Month Character Position,Additional
 8. Skoda,10th Character,6th Character,
 9. Volkswagen,5th & 6th Characters,4th Character,"10th character represents the MODEL YEAR. 5th/6th together make the calendar year (e.g., 12 = 2012)."
 10. Toyota,10th Character,Varies / Check Tags,Toyota VINs often do not encode the month directly; check seatbelt tags or factory placards for exact month.
-11. Maruti Suzuki,10th Character,11th Character,Follows standard decoding.
+11. Maruti Suzuki,10th Character,11th Character,"Prefixes: MA3 / MBH (shared with Tata). Extended (00/11 at chars 10–11): second-to-last is Month, last is Year."
 12. Ford,11th Character,12th Character,
-13. Nissan,10th Character,11th Character,
-14. Renault,10th Character,11th Character,
+13. Nissan,10th Character,11th Character,"Prefix: MDH. Custom numeric month map: 1=Jan..9=Sep, A=Oct, B=Nov, C=Dec."
+14. Renault,10th Character,11th Character,"Prefix: MEE. Custom numeric month map: 1=Jan..9=Sep, A=Oct, B=Nov, C=Dec."
 15. Kia,10th Character,19th Character,"Kia India uses the same 19-character VIN format as Hyundai (17 chars + * + 19th month letter). WMI: MZB / KNA."
 16. Jeep,10th Character,11th Character,
 17. MG Motor,10th Character,11th Character,
