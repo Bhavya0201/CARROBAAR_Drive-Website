@@ -16,14 +16,14 @@
 ## Exact New Car PDI & Used Car Inspection Rates (₹ INR)
 
 ### Vehicle Segment Definitions
-- **Hatchback (Up to ₹9 Lakhs):** Alto, WagonR, i10, i20, Punch, Fronx, etc. (sub-4m hatchbacks)
-- **Sedan (Up to ₹15 Lakhs):** Dzire, Amaze, Aura, etc.
-- **Compact SUV (Up to ₹15 Lakhs):** Nexon, Brezza, Venue, Altroz, XUV 3XO, etc.
-- **SUV — 4.3m Segment (Up to ₹22 Lakhs):** Creta, Seltos, Taigun, Bayon, Sierra, Curvv, Carens, etc.
-- **Premium Sedan (₹15 to ₹35 Lakhs):** City, Virtus, Slavia, Verna, Octavia, etc.
-- **Premium SUV (Up to ₹35 Lakhs):** XUV7XO, Scorpio, Innova, Hycross, etc.
-- **Luxury Vehicles (Above ₹35 Lakhs):** Any vehicle above ₹35 lakhs (BMW, Mercedes, Audi, Fortuner, etc.)
-- **EV (Any Price):** Any electric vehicle (Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD, etc.)
+- **Hatchback:** Alto, S-Presso, Celerio, WagonR, Tiago, Ignis, Swift, Baleno, i10, i20, Exter, Punch, Fronx, etc.
+- **Sedan:** Dzire, Amaze, Aura, Tigor, etc.
+- **Compact SUV:** Nexon, Brezza, Venue, Sonet, Syros, Kiger, Magnite, Altroz, XUV 3XO, Taisor, etc.
+- **SUV (4.3m Segment):** Creta, Seltos, Grand Vitara, Hyryder, Elevate, Taigun, Kushaq, Astor, Basalt, Bayon, Sierra, Curvv, Carens, Ertiga, XL6, etc.
+- **Premium Sedan:** City, Virtus, Slavia, Verna, Octavia, Camry, etc.
+- **Premium SUV:** XUV7XO, XUV700, Scorpio-N, Scorpio Classic, Harrier, Safari, Alcazar, Hector, Innova Crysta, Hycross, Thar Roxx, etc.
+- **Luxury Vehicles:** Fortuner, Gloster, Legender, Kodiaq, Tiguan, BMW, Mercedes-Benz, Audi, Jaguar, Land Rover, Volvo, Lexus, etc.
+- **EV (Electric Vehicle):** Tiago.ev, Punch.ev, Nexon.ev, Curvv.ev, Harrier.ev, Windsor EV, Comet EV, MG ZS EV, Creta Electric, XEV 9e, BE 6, BYD, etc.
 
 ### City-Wise Starting Prices (All-Inclusive + Same-Day Digital Report)
 

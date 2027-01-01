@@ -81,7 +81,6 @@
                             ${config.segments.map(seg => `
                                 <button type="button" class="unified-seg-btn ${state.segment === seg.id ? 'active' : ''}" data-segment="${seg.id}">
                                     <span class="seg-name">${seg.label}</span>
-                                    ${seg.priceBand ? `<span class="seg-band" style="display:inline-block;font-size:0.7rem;font-weight:700;color:#6D28D9;background:#F3E8FF;padding:2px 7px;border-radius:999px;margin:2px 0 4px;">${seg.priceBand}</span>` : ''}
                                     <span class="seg-ex">${seg.examples}</span>
                                 </button>
                             `).join("")}

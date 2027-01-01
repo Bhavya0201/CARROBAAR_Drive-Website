@@ -3,14 +3,14 @@
   "symbol": "₹",
   "whatsappNumber": "917498013236",
   "segments": [
-    { "id": "hatchback", "label": "Hatchback", "priceBand": "Up to ₹9 Lakhs", "examples": "For example: Alto, WagonR, i10, i20, Punch, Fronx, etc." },
-    { "id": "sedan", "label": "Sedan", "priceBand": "Up to ₹15 Lakhs", "examples": "For example: Dzire, Amaze, Aura, etc." },
-    { "id": "compact_suv", "label": "Compact SUV", "priceBand": "Up to ₹15 Lakhs", "examples": "For example: Nexon, Brezza, Venue, Altroz, XUV 3XO, etc." },
-    { "id": "suv", "label": "SUV (4.3m Segment)", "priceBand": "Up to ₹22 Lakhs", "examples": "For example: Creta, Seltos, Taigun, Bayon, Sierra, Curvv, Carens, etc." },
-    { "id": "premium_sedan", "label": "Premium Sedan", "priceBand": "₹15 to ₹35 Lakhs", "examples": "For example: City, Virtus, Slavia, Verna, Octavia, etc." },
-    { "id": "premium_suv", "label": "Premium SUV", "priceBand": "Up to ₹35 Lakhs", "examples": "For example: XUV7XO, Scorpio, Innova, Hycross, etc." },
-    { "id": "luxury", "label": "Luxury Vehicles", "priceBand": "Above ₹35 Lakhs", "examples": "For example: Any vehicle above ₹35 lakhs (BMW, Mercedes, Audi, Fortuner, etc.)" },
-    { "id": "ev", "label": "EV (Electric Vehicle)", "priceBand": "Any Price", "examples": "For example: Any EV (Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD, etc.)" }
+    { "id": "hatchback", "label": "Hatchback", "examples": "Alto, S-Presso, Celerio, WagonR, Tiago, Ignis, Swift, Baleno, i10, i20, Exter, Punch, Fronx, etc." },
+    { "id": "sedan", "label": "Sedan", "examples": "Dzire, Amaze, Aura, Tigor, etc." },
+    { "id": "compact_suv", "label": "Compact SUV", "examples": "Nexon, Brezza, Venue, Sonet, Syros, Kiger, Magnite, Altroz, XUV 3XO, Taisor, etc." },
+    { "id": "suv", "label": "SUV (4.3m Segment)", "examples": "Creta, Seltos, Grand Vitara, Hyryder, Elevate, Taigun, Kushaq, Astor, Basalt, Bayon, Sierra, Curvv, Carens, Ertiga, XL6, etc." },
+    { "id": "premium_sedan", "label": "Premium Sedan", "examples": "City, Virtus, Slavia, Verna, Octavia, Camry, etc." },
+    { "id": "premium_suv", "label": "Premium SUV", "examples": "XUV7XO, XUV700, Scorpio-N, Scorpio Classic, Harrier, Safari, Alcazar, Hector, Innova Crysta, Hycross, Thar Roxx, etc." },
+    { "id": "luxury", "label": "Luxury Vehicles", "examples": "Fortuner, Gloster, Legender, Kodiaq, Tiguan, BMW, Mercedes-Benz, Audi, Jaguar, Land Rover, Volvo, Lexus, etc." },
+    { "id": "ev", "label": "EV (Electric Vehicle)", "examples": "Tiago.ev, Punch.ev, Nexon.ev, Curvv.ev, Harrier.ev, Windsor EV, Comet EV, MG ZS EV, Creta Electric, XEV 9e, BE 6, BYD, etc." }
   ],
   "categories": [
     { "id": "new", "label": "New Car (PDI)" },
