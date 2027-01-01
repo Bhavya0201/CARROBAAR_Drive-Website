@@ -3,11 +3,14 @@
   "symbol": "₹",
   "whatsappNumber": "917498013236",
   "segments": [
-    { "id": "hatchback", "label": "Hatchback / Compact", "examples": "For example: Swift, Baleno, i20, Tiago, Nexon, Sonet, Syros, Brezza, etc." },
-    { "id": "sedan", "label": "Sedan", "examples": "For example: City, Verna, Dzire, Amaze, Slavia, Virtus, etc." },
-    { "id": "suv", "label": "SUV", "examples": "For example: Creta, Taigun, Scorpio-N, XUV700, Safari, Harrier, etc." },
-    { "id": "ev", "label": "EV", "examples": "For example: Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD, etc." },
-    { "id": "luxury", "label": "Premium / Luxury", "examples": "For example: Fortuner, Majestor, Audi, Jaguar, Range Rover, BMW, Mercedes, etc." }
+    { "id": "hatchback", "label": "Hatchback", "priceBand": "Up to ₹9 Lakhs", "examples": "For example: Alto, WagonR, i10, i20, Punch, Fronx, etc." },
+    { "id": "sedan", "label": "Sedan", "priceBand": "Up to ₹15 Lakhs", "examples": "For example: Dzire, Amaze, Aura, etc." },
+    { "id": "compact_suv", "label": "Compact SUV", "priceBand": "Up to ₹15 Lakhs", "examples": "For example: Nexon, Brezza, Venue, Altroz, XUV 3XO, etc." },
+    { "id": "suv", "label": "SUV (4.3m Segment)", "priceBand": "Up to ₹22 Lakhs", "examples": "For example: Creta, Seltos, Taigun, Bayon, Sierra, Curvv, Carens, etc." },
+    { "id": "premium_sedan", "label": "Premium Sedan", "priceBand": "₹15 to ₹35 Lakhs", "examples": "For example: City, Virtus, Slavia, Verna, Octavia, etc." },
+    { "id": "premium_suv", "label": "Premium SUV", "priceBand": "Up to ₹35 Lakhs", "examples": "For example: XUV7XO, Scorpio, Innova, Hycross, etc." },
+    { "id": "luxury", "label": "Luxury Vehicles", "priceBand": "Above ₹35 Lakhs", "examples": "For example: Any vehicle above ₹35 lakhs (BMW, Mercedes, Audi, Fortuner, etc.)" },
+    { "id": "ev", "label": "EV (Electric Vehicle)", "priceBand": "Any Price", "examples": "For example: Any EV (Nexon.ev, Punch.ev, Windsor EV, MG ZS EV, BYD, etc.)" }
   ],
   "categories": [
     { "id": "new", "label": "New Car (PDI)" },
@@ -17,63 +20,87 @@
   "consultationRates": {
     "hatchback": 999,
     "sedan": 999,
+    "compact_suv": 999,
     "suv": 999,
+    "premium_sedan": 999,
+    "premium_suv": 1499,
     "ev": 1999,
     "luxury": 1999
   },
   "tiers": {
-    "tier1": {
-      "label": "Tier 1",
+    "anand_hub": {
+      "label": "Anand Hub",
       "startingPrice": 999,
-      "priceRange": "₹999 - ₹5999",
-      "new": { "hatchback": 999, "sedan": 1499, "suv": 1999, "ev": 2999, "luxury": 4999 },
-      "used": { "hatchback": 1499, "sedan": 1999, "suv": 2499, "ev": 2999, "luxury": 5999 }
+      "priceRange": "₹999 - ₹5499",
+      "new":  { "hatchback": 999,  "sedan": 1499, "compact_suv": 1499, "suv": 1999, "premium_sedan": 1999, "premium_suv": 2499, "luxury": 4999, "ev": 2999 },
+      "used": { "hatchback": 1499, "sedan": 1999, "compact_suv": 1999, "suv": 2499, "premium_sedan": 2499, "premium_suv": 2999, "luxury": 5499, "ev": 3499 }
     },
-    "tier2": {
-      "label": "Tier 2",
+    "central_hub": {
+      "label": "Vadodara / Nadiad / Halol Hub",
       "startingPrice": 1499,
-      "priceRange": "₹1499 - ₹6499",
-      "new": { "hatchback": 1499, "sedan": 1999, "suv": 2499, "ev": 3499, "luxury": 5499 },
-      "used": { "hatchback": 1999, "sedan": 2499, "suv": 2999, "ev": 3499, "luxury": 6499 }
+      "priceRange": "₹1499 - ₹5999",
+      "new":  { "hatchback": 1499, "sedan": 1999, "compact_suv": 1999, "suv": 2499, "premium_sedan": 2499, "premium_suv": 2999, "luxury": 5499, "ev": 3499 },
+      "used": { "hatchback": 1999, "sedan": 2499, "compact_suv": 2499, "suv": 2999, "premium_sedan": 2999, "premium_suv": 3499, "luxury": 5999, "ev": 3999 }
     },
-    "tier3": {
-      "label": "Tier 3",
+    "godhra": {
+      "label": "Godhra",
       "startingPrice": 1999,
-      "priceRange": "₹1999 - ₹6999",
-      "new": { "hatchback": 1999, "sedan": 1999, "suv": 2499, "ev": 3999, "luxury": 5999 },
-      "used": { "hatchback": 2499, "sedan": 2499, "suv": 2999, "ev": 3999, "luxury": 6999 }
+      "priceRange": "₹1999 - ₹6499",
+      "new":  { "hatchback": 1999, "sedan": 2499, "compact_suv": 2499, "suv": 2499, "premium_sedan": 2499, "premium_suv": 2999, "luxury": 5999, "ev": 3999 },
+      "used": { "hatchback": 2499, "sedan": 2999, "compact_suv": 2999, "suv": 2999, "premium_sedan": 2999, "premium_suv": 3499, "luxury": 6499, "ev": 4499 }
     },
-    "tier4": {
-      "label": "Tier 4",
+    "ahmedabad": {
+      "label": "Ahmedabad",
+      "startingPrice": 1999,
+      "priceRange": "₹1999 - ₹6499",
+      "new":  { "hatchback": 1999, "sedan": 2499, "compact_suv": 2499, "suv": 2999, "premium_sedan": 2999, "premium_suv": 3499, "luxury": 5999, "ev": 3999 },
+      "used": { "hatchback": 2499, "sedan": 2999, "compact_suv": 2999, "suv": 3499, "premium_sedan": 3499, "premium_suv": 3999, "luxury": 6499, "ev": 4499 }
+    },
+    "outstation_1999": {
+      "label": "Gujarat Outstation",
+      "startingPrice": 1999,
+      "priceRange": "₹1999 - ₹6499",
+      "new":  { "hatchback": 1999, "sedan": 2499, "compact_suv": 2499, "suv": 2999, "premium_sedan": 2999, "premium_suv": 3999, "luxury": 5999, "ev": 3999 },
+      "used": { "hatchback": 2499, "sedan": 2999, "compact_suv": 2999, "suv": 3499, "premium_sedan": 3499, "premium_suv": 4499, "luxury": 6499, "ev": 4499 }
+    },
+    "himmatnagar": {
+      "label": "Himmatnagar / Mehsana",
       "startingPrice": 2499,
-      "priceRange": "₹2499 - ₹7499",
-      "new": { "hatchback": 2499, "sedan": 2999, "suv": 3499, "ev": 4499, "luxury": 6499 },
-      "used": { "hatchback": 2999, "sedan": 3499, "suv": 3999, "ev": 4499, "luxury": 7499 }
+      "priceRange": "₹2499 - ₹6999",
+      "new":  { "hatchback": 2499, "sedan": 2499, "compact_suv": 2499, "suv": 2999, "premium_sedan": 2999, "premium_suv": 3999, "luxury": 6499, "ev": 4499 },
+      "used": { "hatchback": 2999, "sedan": 2999, "compact_suv": 2999, "suv": 3499, "premium_sedan": 3499, "premium_suv": 4499, "luxury": 6999, "ev": 4999 }
+    },
+    "surat": {
+      "label": "Surat / Bhavnagar",
+      "startingPrice": 2499,
+      "priceRange": "₹2499 - ₹6999",
+      "new":  { "hatchback": 2499, "sedan": 2999, "compact_suv": 2999, "suv": 2999, "premium_sedan": 2999, "premium_suv": 4499, "luxury": 6499, "ev": 4499 },
+      "used": { "hatchback": 2999, "sedan": 3499, "compact_suv": 3499, "suv": 3499, "premium_sedan": 3499, "premium_suv": 4999, "luxury": 6999, "ev": 4999 }
     }
   },
   "cities": [
-    { "name": "Anand / Karamsad", "slug": "car-pdi-anand", "tier": "tier1", "primary": true },
-    { "name": "Vadodara", "slug": "car-pdi-vadodara", "tier": "tier1", "primary": true },
-    { "name": "Nadiad", "slug": "car-pdi-nadiad", "tier": "tier1", "primary": true },
-    { "name": "Halol", "slug": "car-pdi-halol", "tier": "tier1", "primary": true },
-    { "name": "Godhra", "slug": "car-pdi-godhra", "tier": "tier3", "primary": true },
-    { "name": "Ahmedabad", "slug": "car-pdi-ahmedabad", "tier": "tier3", "primary": true },
-    { "name": "Kheda / Petlad / Borsad", "slug": "car-pdi-kheda-petlad-borsad", "tier": "tier3", "primary": false },
-    { "name": "Gandhinagar", "slug": "car-pdi-gandhinagar", "tier": "tier3", "primary": false },
-    { "name": "Lunawada", "slug": "car-pdi-lunawada", "tier": "tier3", "primary": false },
-    { "name": "Bharuch", "slug": "car-pdi-bharuch", "tier": "tier3", "primary": false },
-    { "name": "Ankleshwar", "slug": "car-pdi-ankleshwar", "tier": "tier3", "primary": false },
-    { "name": "Himmatnagar", "slug": "car-pdi-himmatnagar", "tier": "tier3", "primary": false },
-    { "name": "Mehsana", "slug": "car-pdi-mehsana", "tier": "tier3", "primary": false },
-    { "name": "Dahod", "slug": "car-pdi-dahod", "tier": "tier3", "primary": false },
-    { "name": "Surendranagar", "slug": "car-pdi-surendranagar", "tier": "tier3", "primary": false },
-    { "name": "Rajpipla", "slug": "car-pdi-rajpipla", "tier": "tier3", "primary": false },
-    { "name": "Modasa", "slug": "car-pdi-modasa", "tier": "tier3", "primary": false },
-    { "name": "Chhota Udaipur", "slug": "car-pdi-chhota-udaipur", "tier": "tier3", "primary": false },
-    { "name": "Botad", "slug": "car-pdi-botad", "tier": "tier3", "primary": false },
-    { "name": "Patan", "slug": "car-pdi-patan", "tier": "tier3", "primary": false },
-    { "name": "Bhavnagar", "slug": "car-pdi-bhavnagar", "tier": "tier4", "primary": false },
-    { "name": "Surat", "slug": "car-pdi-surat", "tier": "tier4", "primary": false }
+    { "name": "Anand / Karamsad", "slug": "car-pdi-anand", "tier": "anand_hub", "primary": true },
+    { "name": "Vadodara", "slug": "car-pdi-vadodara", "tier": "central_hub", "primary": true },
+    { "name": "Nadiad", "slug": "car-pdi-nadiad", "tier": "central_hub", "primary": true },
+    { "name": "Halol", "slug": "car-pdi-halol", "tier": "central_hub", "primary": true },
+    { "name": "Kheda / Petlad / Borsad", "slug": "car-pdi-kheda-petlad-borsad", "tier": "central_hub", "primary": false },
+    { "name": "Godhra", "slug": "car-pdi-godhra", "tier": "godhra", "primary": true },
+    { "name": "Ahmedabad", "slug": "car-pdi-ahmedabad", "tier": "ahmedabad", "primary": true },
+    { "name": "Gandhinagar", "slug": "car-pdi-gandhinagar", "tier": "outstation_1999", "primary": false },
+    { "name": "Modasa", "slug": "car-pdi-modasa", "tier": "outstation_1999", "primary": false },
+    { "name": "Bharuch", "slug": "car-pdi-bharuch", "tier": "outstation_1999", "primary": false },
+    { "name": "Ankleshwar", "slug": "car-pdi-ankleshwar", "tier": "outstation_1999", "primary": false },
+    { "name": "Lunawada", "slug": "car-pdi-lunawada", "tier": "outstation_1999", "primary": false },
+    { "name": "Dahod", "slug": "car-pdi-dahod", "tier": "outstation_1999", "primary": false },
+    { "name": "Surendranagar", "slug": "car-pdi-surendranagar", "tier": "outstation_1999", "primary": false },
+    { "name": "Rajpipla", "slug": "car-pdi-rajpipla", "tier": "outstation_1999", "primary": false },
+    { "name": "Chhota Udaipur", "slug": "car-pdi-chhota-udaipur", "tier": "outstation_1999", "primary": false },
+    { "name": "Botad", "slug": "car-pdi-botad", "tier": "outstation_1999", "primary": false },
+    { "name": "Patan", "slug": "car-pdi-patan", "tier": "outstation_1999", "primary": false },
+    { "name": "Himmatnagar", "slug": "car-pdi-himmatnagar", "tier": "himmatnagar", "primary": false },
+    { "name": "Mehsana", "slug": "car-pdi-mehsana", "tier": "himmatnagar", "primary": false },
+    { "name": "Surat", "slug": "car-pdi-surat", "tier": "surat", "primary": false },
+    { "name": "Bhavnagar", "slug": "car-pdi-bhavnagar", "tier": "surat", "primary": false }
   ],
   "fartherCities": [
     "Rajkot", "Jamnagar", "Junagadh", "Morbi", "Amreli", "Porbandar", "Veraval",

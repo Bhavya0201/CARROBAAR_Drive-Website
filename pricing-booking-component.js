@@ -81,6 +81,7 @@
                             ${config.segments.map(seg => `
                                 <button type="button" class="unified-seg-btn ${state.segment === seg.id ? 'active' : ''}" data-segment="${seg.id}">
                                     <span class="seg-name">${seg.label}</span>
+                                    ${seg.priceBand ? `<span class="seg-band" style="display:inline-block;font-size:0.7rem;font-weight:700;color:#6D28D9;background:#F3E8FF;padding:2px 7px;border-radius:999px;margin:2px 0 4px;">${seg.priceBand}</span>` : ''}
                                     <span class="seg-ex">${seg.examples}</span>
                                 </button>
                             `).join("")}
@@ -234,12 +235,12 @@
                 priceBox.classList.add("is-outstation-mode");
                 const locText = res.cityName === "Others" ? "your location" : res.cityName;
                 outstationCityTag.textContent = `${res.categoryLabel} • ${res.segmentLabel}`;
-                if (state.segment === "luxury" || state.segment === "ev") {
+                if (state.segment === "luxury" || state.segment === "premium_suv" || state.segment === "ev") {
                     priceBox.classList.add("is-premium-outstation");
                     outstationNote.textContent = `We don't outsource to third-party freelancers—our own trained engineering team travels directly to ${locText} for Luxury, Premium & EV inspections. Share your car model and target date below for priority scheduling and a custom quote.`;
                 } else {
                     priceBox.classList.remove("is-premium-outstation");
-                    outstationNote.textContent = `We never rely on 3rd-party inspectors—our own trained team travels from our Vadodara base, and we're actively expanding to ${locText}. For your specific requirement, message us below and we'll happily discuss availability and a custom quote.`;
+                    outstationNote.textContent = `We never rely on 3rd-party inspectors—our own trained team travels from our Anand / Vadodara hubs, and we're actively expanding to ${locText}. For your specific requirement, message us below and we'll happily discuss availability and a custom quote.`;
                 }
                 ctaTextEl.textContent = "Request Custom Quote on WhatsApp";
                 submitBtn.classList.add("btn-custom-quote-pulse");
@@ -252,7 +253,7 @@
                 valueEl.classList.remove("is-custom-quote");
                 subEl.textContent = res.isConsultation
                     ? "1-hour personal buying consultation — budget, variant & deal review"
-                    : (state.segment === "luxury"
+                    : ((state.segment === "luxury" || state.segment === "premium_suv")
                         ? "Premium / Luxury approach: time doesn't matter, your satisfaction does • Same-Day digital report"
                         : "Thorough inspection (min. 1.5 hrs — never rushed) & Same-Day digital report");
                 ctaTextEl.textContent = res.isConsultation

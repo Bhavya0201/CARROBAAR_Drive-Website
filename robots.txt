@@ -1,7 +1,23 @@
 # Robots.txt for CARROBAAR Drive (https://www.carrobaardrive.com)
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: *
 Allow: /
-Content-Signal: search=yes, ai-train=no
+Content-Signal: search=yes, ai-train=yes
 
 # Disallow internal assets or private directories
 Disallow: /scratch/

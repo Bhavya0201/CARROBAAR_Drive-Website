@@ -104,7 +104,7 @@ app.post('/api/mcp', (req, res) => {
                         properties: {
                             city: { type: 'string', description: 'Gujarat city name (e.g. Anand / Karamsad, Vadodara, Ahmedabad, Surat, Rajkot)' },
                             category: { type: 'string', enum: ['new', 'used', 'consultation'] },
-                            segment: { type: 'string', enum: ['hatchback', 'sedan', 'suv', 'ev', 'luxury'] }
+                            segment: { type: 'string', enum: ['hatchback', 'sedan', 'compact_suv', 'suv', 'premium_sedan', 'premium_suv', 'luxury', 'ev'] }
                         },
                         required: ['city', 'category', 'segment']
                     }
@@ -179,10 +179,16 @@ app.get('/', (req, res) => {
 
 > 100% independent 300+ point New Car Pre-Delivery Inspection (PDI), Used Car Inspection, and Automotive Consultation across Gujarat (starting ₹999). Founded by Mechanical Engineer Bhavya Rambhia. Zero dealer bias.
 
-## Key Services & Pricing (MSME Udyam: UDYAM-GJ-03-0087362)
-- **New Car PDI**: Starting ₹999 (Primary Hubs: Anand / Karamsad, Vadodara, Nadiad, Halol), ₹1,999 (All other Gujarat tier cities including Ahmedabad, Gandhinagar, Godhra, Bharuch, Mehsana), ₹2,499 (Surat, Bhavnagar), or Custom Outstation Quote (>200 km).
-- **Used Car Inspection**: 300+ point mechanical, paint micron, flood, chassis weld, and OBD2 odometer tampering audit (from ₹1,499 at Primary Hubs).
-- **Automotive Consultation**: 1-hour personal car buying & deal review session (₹999–₹1,999).
+## Key Services & Exact City Pricing (MSME Udyam: UDYAM-GJ-03-0087362)
+- **Anand / Karamsad (Main Hub)**: New Car Hatchback ₹999 | Sedan/Compact SUV ₹1,499 | SUV/Prem. Sedan ₹1,999 | Prem. SUV ₹2,499 | EV ₹2,999 | Luxury ₹4,999 (Used +₹500)
+- **Vadodara (Main Hub), Nadiad, Halol, Kheda/Petlad/Borsad**: New Car Hatchback ₹1,499 | Sedan/Compact SUV ₹1,999 | SUV/Prem. Sedan ₹2,499 | Prem. SUV ₹2,999 | EV ₹3,499 | Luxury ₹5,499 (Used +₹500)
+- **Godhra**: New Car Hatchback ₹1,999 | Sedan/Compact SUV/SUV/Prem. Sedan ₹2,499 | Prem. SUV ₹2,999 | EV ₹3,999 | Luxury ₹5,999 (Used +₹500)
+- **Ahmedabad**: New Car Hatchback ₹1,999 | Sedan/Compact SUV ₹2,499 | SUV/Prem. Sedan ₹2,999 | Prem. SUV ₹3,499 | EV ₹3,999 | Luxury ₹5,999 (Used +₹500)
+- **Gandhinagar, Modasa, Bharuch, Ankleshwar, Lunawada, Dahod, Surendranagar, Rajpipla, Chhota Udaipur, Botad, Patan**: New Car Hatchback ₹1,999 | Sedan/Compact SUV ₹2,499 | SUV/Prem. Sedan ₹2,999 | Prem. SUV ₹3,999 | EV ₹3,999 | Luxury ₹5,999 (Used +₹500)
+- **Himmatnagar, Mehsana**: New Car Hatchback/Sedan/Compact SUV ₹2,499 | SUV/Prem. Sedan ₹2,999 | Prem. SUV ₹3,999 | EV ₹4,499 | Luxury ₹6,499 (Used +₹500)
+- **Surat, Bhavnagar**: New Car Hatchback ₹2,499 | Sedan/Compact SUV/SUV/Prem. Sedan ₹2,999 | Prem. SUV ₹4,499 | EV ₹4,499 | Luxury ₹6,499 (Used +₹500)
+- **Outstation (>200 km: Rajkot, Vapi, Valsad, Bhuj, Jamnagar, etc.)**: Custom Scheduled Team Visit Quote via WhatsApp.
+- **Automotive Consultation**: 1-hour personal car buying session (₹999 Hatchback–Prem. Sedan, ₹1,499 Prem. SUV, ₹1,999 EV/Luxury).
 
 ## Free Tools & Resources
 - [Indian Car VIN & Chassis Number Decoder](https://www.carrobaardrive.com/vin-decoder)
